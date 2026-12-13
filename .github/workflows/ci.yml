@@ -200,3 +200,8 @@ jobs:
 
       - name: Check ids, features and fixtures across entries
         run: YQ="$RUNNER_TEMP/yq" scripts/check-corpus.sh
+
+      - name: Test the corpus checks
+        run: |
+          CHECK_JSONSCHEMA="$RUNNER_TEMP/check-jsonschema/bin/check-jsonschema" \
+            YQ="$RUNNER_TEMP/yq" scripts/test-check-corpus.sh
