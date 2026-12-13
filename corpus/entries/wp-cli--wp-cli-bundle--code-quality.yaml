@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: wp-cli--wp-cli-bundle--code-quality
+source:
+  owner: wp-cli
+  repo: wp-cli-bundle
+  commit: 909b0366f61b1478a9dbf019e613c87b3f966443
+workflow: ".github/workflows/code-quality.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - reusable-workflow
+  - conditionals
+  - status-functions
+  - background-steps
+  - workflow-commands
+  - step-outputs
+  - github-path
+  - javascript-action
+  - docker-action
+  - composite-action
+  - expression-functions
+  - hash-files
+  - event-payload
+  - event-filters
+  - cache
+  - github-token-api
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The reusable workflow is taken from another repository's main branch, so a run can differ from the pinned commit."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). A one-job caller of a reusable code-quality workflow from another repository: actionlint from a docker:// image with a problem matcher, PHP linters through setup-php and Composer, typos, and a job that starts Node with background: true and waits with wait-all."

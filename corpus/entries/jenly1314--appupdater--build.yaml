@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: jenly1314--appupdater--build
+source:
+  owner: jenly1314
+  repo: AppUpdater
+  commit: d48a53bb400045e923ed5d2251c79709afc69603
+workflow: ".github/workflows/build.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - reusable-workflow
+  - github-path
+  - javascript-action
+  - event-filters
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Remote reusable workflow given a java-version-file input: setup-java from that file, setup-gradle, and a Gradle command taken from an input default, with GRADLE_OPTS in workflow env."

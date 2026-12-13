@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: koel--koel--test-backend-mariadb
+source:
+  owner: koel
+  repo: koel
+  commit: 7c2b346bba8bed3613a4af4342543869c7598692
+workflow: ".github/workflows/test-backend-mariadb.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - concurrency
+  - permissions
+  - step-outputs
+  - github-path
+  - javascript-action
+  - composite-action
+  - hash-files
+  - event-filters
+  - artifacts
+  - cache
+  - services
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+licence:
+  spdx: MIT
+  file: LICENSE.md
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Laravel backend tests against a MariaDB service with a health check script and an image tag from the matrix; job env points at 127.0.1.1 and the published port, and logs are uploaded only on failure()."

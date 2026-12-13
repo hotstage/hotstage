@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: komira-ai--komira--kpin-update
+source:
+  owner: komira-ai
+  repo: komira
+  commit: d4d4d2db6b95e873126e68878439ef2436dd4a35
+workflow: ".github/workflows/kpin-update.yml"
+jobs: [real-hosts]
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/main"
+  inputs:
+    real_hosts: "true"
+platforms:
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - conditionals
+  - status-functions
+  - timeouts
+  - concurrency
+  - permissions
+  - workflow-commands
+  - step-summary
+  - javascript-action
+  - dispatch-inputs
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The update job is left out: it pushes a branch, opens a pull request and closes older ones; with real_hosts set it is skipped by its own condition."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Run by hand with the real_hosts input so only the read-only job runs: a pinning tool built with the repository's buck2, then checked against npm and nodejs.org downloads, with results in the step summary."

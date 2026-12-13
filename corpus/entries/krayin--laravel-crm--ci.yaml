@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: krayin--laravel-crm--ci
+source:
+  owner: krayin
+  repo: laravel-crm
+  commit: d8f56150214ac5f89f3f6f5fc10e9254e84ec567
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/2.2"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - github-path
+  - javascript-action
+  - services
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Laravel CRM tested with Pest against a MySQL service on a random host port read through job.services.mysql.ports['3306'] into .env with sed; node12 checkout and setup-php with extensions and tools."

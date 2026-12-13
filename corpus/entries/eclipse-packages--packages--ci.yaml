@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: eclipse-packages--packages--ci
+source:
+  owner: eclipse-packages
+  repo: packages
+  commit: d60b1fe69d6aa5310281012d256de23c2358105b
+workflow: ".github/workflows/ci.yaml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - conditionals
+  - status-functions
+  - shell-pwsh
+  - step-outputs
+  - github-path
+  - javascript-action
+  - docker-action
+  - composite-action
+  - event-filters
+  - local-run-guard
+  - git-history
+  - cache
+  - docker-in-job
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+licence:
+  spdx: EPL-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Helm charts checked with a docker:// shellcheck image, chart-testing after a full-history fetch guarded by !env.ACT, kubeval across four Kubernetes versions, and installs into kind clusters created inside the job, with an ingress controller applied from a URL."

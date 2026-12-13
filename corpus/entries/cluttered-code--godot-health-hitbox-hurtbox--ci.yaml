@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: cluttered-code--godot-health-hitbox-hurtbox--ci
+source:
+  owner: cluttered-code
+  repo: godot-health-hitbox-hurtbox
+  commit: c9d21850e6fa60a67f6a3ff0dac889bf803d06ad
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - concurrency
+  - permissions
+  - workflow-commands
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - expression-functions
+  - event-filters
+  - git-lfs
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The action clones the gdUnit4 plugin and downloads Godot at run time; report publishing is turned off."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Godot plugin tested with the gdUnit4 action on nine Godot versions with max-parallel 5 and Git LFS checkout; the composite action copies its own local sub-actions from GITHUB_ACTION_PATH into the workspace and then uses them by relative path, and a final job fails if any matrix job failed or was cancelled."

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: diaspora--diaspora--ci
+source:
+  owner: diaspora
+  repo: diaspora
+  commit: d382e334db882976a42e39a90e00cfe2619c3398
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/develop"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-controls
+  - conditionals
+  - timeouts
+  - github-path
+  - javascript-action
+  - event-filters
+  - cache
+  - services
+  - setup-toolchain
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: AGPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Rails app tested in an 8-entry matrix of Ruby, database and test kind: a PostgreSQL service in every entry, the runner image's MySQL started with systemctl when the matrix asks for it, apt packages, setup-ruby with bundler cache, and a step-level timeout."

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: lichess-org--lila--translation-dest-guard
+source:
+  owner: lichess-org
+  repo: lila
+  commit: eab0a91b911ee3ff50b29743fe017000c4e68932
+workflow: ".github/workflows/translation-dest-guard.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - conditionals
+  - event-payload
+  - event-filters
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The job fails by design whenever it runs: it guards generated files."
+licence:
+  spdx: AGPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Pull request with a path filter whose job is skipped by a condition on the head label from the event payload, and otherwise prints a message and exits 1."

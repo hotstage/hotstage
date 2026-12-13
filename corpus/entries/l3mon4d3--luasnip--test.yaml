@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: l3mon4d3--luasnip--test
+source:
+  owner: L3MON4D3
+  repo: LuaSnip
+  commit: 8f449f085441b134cc7c14f7b4cb55b881f6871a
+workflow: ".github/workflows/test.yaml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - permissions
+  - javascript-action
+  - composite-action
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Tests run in a Nix development shell after nix-quick-install, with a node16 checkout pinned by SHA."

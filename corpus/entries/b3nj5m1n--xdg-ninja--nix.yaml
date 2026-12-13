@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: b3nj5m1n--xdg-ninja--nix
+source:
+  owner: b3nj5m1n
+  repo: xdg-ninja
+  commit: ebf481aee21326cacb87bcb628b19be53b00db82
+workflow: ".github/workflows/nix.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - github-path
+  - javascript-action
+  - composite-action
+  - event-filters
+  - github-token-api
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). nix flake check and nix build after an older install-nix-action release and a node16 checkout, on push and pull request with **.nix path filters."

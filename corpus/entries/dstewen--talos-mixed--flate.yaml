@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: dstewen--talos-mixed--flate
+source:
+  owner: dstewen
+  repo: talos-mixed
+  commit: 6aa2bf959297ee54e34b574597e9b0370183292d
+workflow: ".github/workflows/flate.yaml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - conditionals
+  - status-functions
+  - concurrency
+  - permissions
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - expression-functions
+  - event-filters
+  - git-history
+  - cache
+  - github-token-api
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The changed-files action reads the pull request's files from the API, so the run needs a real pull request in the reference repository."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Kubernetes manifests tested with Flate after a job that lists changed files through job outputs, then a summary job that reads needs.*.result with contains and toJSON after !cancelled()."

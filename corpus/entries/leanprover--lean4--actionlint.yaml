@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: leanprover--lean4--actionlint
+source:
+  owner: leanprover
+  repo: lean4
+  commit: 345a0dfb005e8ece9c062edbc9950a1ba9e72aaf
+workflow: ".github/workflows/actionlint.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - conditionals
+  - step-outputs
+  - javascript-action
+  - composite-action
+  - expression-functions
+  - event-filters
+  - cache
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Workflow lint with a composite action that downloads actionlint through github-script and the tool cache, run on pushes and pull requests that change .github."

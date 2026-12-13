@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: ghivert--gloogle--test
+source:
+  owner: ghivert
+  repo: gloogle
+  commit: 55d099811a49ed62bf00b0e3a2076e9d8d1cbbfd
+workflow: ".github/workflows/test.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-controls
+  - run-defaults
+  - github-path
+  - javascript-action
+  - event-filters
+  - services
+  - docker-in-job
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: Apache-2.0
+  file: LICENCE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Gleam application and packages: one job loads a schema into a PostgreSQL service by running a second postgres image with docker run --network host, and two matrices run gleam tests with working-directory taken from the matrix in run defaults."

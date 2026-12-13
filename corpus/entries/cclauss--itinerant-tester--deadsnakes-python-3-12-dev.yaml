@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: cclauss--itinerant-tester--deadsnakes-python-3-12-dev
+source:
+  owner: cclauss
+  repo: itinerant-tester
+  commit: 477ef599a39e977ad3cd1f0f1868eca22b7d4228
+workflow: ".github/workflows/deadsnakes_python_3_12-dev.yml"
+jobs: all
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - composite-action
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "Installs a development Python from a package archive with apt."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). A composite action installs Python 3.12-dev from the deadsnakes archive, then prints python3 and python versions, with no checkout."

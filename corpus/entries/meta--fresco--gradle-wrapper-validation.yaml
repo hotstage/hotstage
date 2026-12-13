@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: meta--fresco--gradle-wrapper-validation
+source:
+  owner: meta
+  repo: fresco
+  commit: 1676055074dc4d2b95e262285cf74450f014f33f
+workflow: ".github/workflows/gradle-wrapper-validation.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - javascript-action
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Gradle wrapper validation action on push and pull request."

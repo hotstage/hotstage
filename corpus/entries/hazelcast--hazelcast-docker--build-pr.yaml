@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: hazelcast--hazelcast-docker--build-pr
+source:
+  owner: hazelcast
+  repo: hazelcast-docker
+  commit: b1f6b2fd65ce14c301634843e5fb04572df0958b
+workflow: ".github/workflows/build-pr.yml"
+jobs: [prepare, verify-reproducibility]
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - reusable-workflow
+  - workflow-commands
+  - step-outputs
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - git-history
+  - docker-in-job
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The two test-push jobs are left out: their nested reusable workflows push images and use cloud credentials."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Docker image repository: a script test, and a local reusable workflow that sets up QEMU and Buildx through a local composite action and checks with remote composite actions from a moving branch that image layers build reproducibly for the open-source and enterprise contexts."

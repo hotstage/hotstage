@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: mxcl--path-swift--checks
+source:
+  owner: mxcl
+  repo: Path.swift
+  commit: fa5b9736888588d8c458f05cb7e252bd89a5be28
+workflow: ".github/workflows/checks.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - javascript-action
+  - event-filters
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: Unlicense
+  file: LICENSE.md
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). swift test --parallel on Linux with the preinstalled Swift, after a node12 checkout; the workflow has no name."

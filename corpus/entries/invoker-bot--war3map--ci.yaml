@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: invoker-bot--war3map--ci
+source:
+  owner: invoker-bot
+  repo: war3map
+  commit: 0b560618b0c8dc493712006be2a97b26b2a5a101
+workflow: ".github/workflows/ci.yml"
+jobs: [test]
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - permissions
+  - github-path
+  - javascript-action
+  - event-filters
+  - git-lfs
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The publish job is left out: it publishes to npm."
+licence:
+  spdx: MIT
+  file: LICENSE.md
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Node library tested on Node 10 and 14 with npm caching from setup-node and a Git LFS checkout."

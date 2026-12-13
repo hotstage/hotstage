@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: elixir-ecto--ecto--ci
+source:
+  owner: elixir-ecto
+  repo: ecto
+  commit: fdf5a7cc3aa72bc67a68aea75268a028ca0eaba3
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - permissions
+  - github-path
+  - javascript-action
+  - hash-files
+  - event-filters
+  - cache
+  - services
+  - docker-in-job
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: Apache-2.0
+  file: LICENSE.md
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Elixir database library: unit tests on five Elixir and OTP pairs from matrix include with a lint flag, and integration tests that check out a second repository and run against PostgreSQL, MySQL and SQL Server service containers, waiting on SQL Server with docker exec into the service container by its job.services id."

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: hummingbird-project--hummingbird--validate
+source:
+  owner: hummingbird-project
+  repo: hummingbird
+  commit: 336ae3ef1bb1360e7ca3f7c77aaca82f2243702f
+workflow: ".github/workflows/validate.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - reusable-workflow
+  - concurrency
+  - permissions
+  - javascript-action
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Remote reusable workflow pinned by SHA that checks out the caller and runs a validation script, with a concurrency group that includes the ref."

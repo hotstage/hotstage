@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: libera-chat--libera-chat-github-io--lint
+source:
+  owner: Libera-Chat
+  repo: libera-chat.github.io
+  commit: 92ab1836f1c63ef4427ebf56179ecbee118e01dc
+workflow: ".github/workflows/lint.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - conditionals
+  - status-functions
+  - workflow-commands
+  - github-path
+  - javascript-action
+  - hash-files
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE-code.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Website lint: markdownlint with a problem matcher added and removed by an action, and a Jekyll build checked by htmlproofer with a matcher registered from a file and removed with ::remove-matcher, Ruby gems cached by setup-ruby."

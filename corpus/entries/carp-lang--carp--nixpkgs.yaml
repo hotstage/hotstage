@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: carp-lang--carp--nixpkgs
+source:
+  owner: carp-lang
+  repo: Carp
+  commit: ad5a96ee3cde068e97246cc251a64667bb446ce6
+workflow: ".github/workflows/nixpkgs.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - github-path
+  - javascript-action
+  - composite-action
+  - event-filters
+  - github-token-api
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). nix-build of a Haskell project with Nix installed by a composite action and NIX_PATH set to a channel, on a node12 checkout and a one-entry runner matrix."

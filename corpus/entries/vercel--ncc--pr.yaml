@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: vercel--ncc--pr
+source:
+  owner: vercel
+  repo: ncc
+  commit: fe287da29f33df4a84b99a26d5b2fd902f8827b3
+workflow: ".github/workflows/pr.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - permissions
+  - javascript-action
+  - event-filters
+  - github-token-api
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The check reads the pull request title, which must follow Conventional Commits."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Semantic pull request title check by a JavaScript action given GITHUB_TOKEN through env, with pull-requests: read and activity types that include edited."

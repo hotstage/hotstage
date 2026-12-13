@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: juliatrustworthyai--energysamplers-jl--formatcheck
+source:
+  owner: JuliaTrustworthyAI
+  repo: EnergySamplers.jl
+  commit: e395d3f1a04a9c0c78f51ce3a0618d7924c4718d
+workflow: ".github/workflows/FormatCheck.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - custom-shell
+  - github-path
+  - javascript-action
+  - event-filters
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Julia formatting check: Julia set up before the checkout, JuliaFormatter installed and run in steps whose shell is julia --color=yes {0}, then git diff to fail on changes; the push trigger gives tags as a single string."

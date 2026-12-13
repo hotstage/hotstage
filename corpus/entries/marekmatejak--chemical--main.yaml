@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: marekmatejak--chemical--main
+source:
+  owner: MarekMatejak
+  repo: Chemical
+  commit: 33474b4f04f7767fd5a40c4880200d44e32a884b
+workflow: ".github/workflows/main.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - timeouts
+  - workflow-commands
+  - javascript-action
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: BSD-3-Clause
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Modelica library checks: a syntax checker cloned from another repository, encoding and BOM checks in quoted run strings, and a problem matcher added from a file and removed by owner."

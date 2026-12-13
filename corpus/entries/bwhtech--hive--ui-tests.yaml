@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: bwhtech--hive--ui-tests
+source:
+  owner: bwhtech
+  repo: hive
+  commit: 4fef58e4785ca56cf088770ae002004bb6023f47
+workflow: ".github/workflows/ui-tests.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/develop"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - conditionals
+  - status-functions
+  - timeouts
+  - concurrency
+  - step-outputs
+  - github-path
+  - javascript-action
+  - hash-files
+  - event-filters
+  - artifacts
+  - cache
+  - services
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: AGPL-3.0
+  file: license.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Frappe application tested with Playwright against two Redis services and a MariaDB service with health checks: the job adds a hosts entry with sudo, builds a bench and site, starts the server in the background and waits for it, then uploads reports on failure."

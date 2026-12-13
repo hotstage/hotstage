@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: briannesbitt--carbon--laravel
+source:
+  owner: briannesbitt
+  repo: Carbon
+  commit: 70d3c3388fbb80189869a74e7a291e8730bce960
+workflow: ".github/workflows/laravel.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - permissions
+  - step-outputs
+  - github-path
+  - javascript-action
+  - hash-files
+  - cache
+  - github-token-api
+  - services
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The install step's condition reads a step id that does not exist, so it is always true; the test step reads the MySQL port with a numeric index, job.services.mysql.ports[3306]."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Date library tested against several Laravel versions with four services (Memcached, MySQL, Redis with an entrypoint override, DynamoDB Local), setup-php with many extensions, apt locales, a composer cache keyed on hashFiles and a retried install."

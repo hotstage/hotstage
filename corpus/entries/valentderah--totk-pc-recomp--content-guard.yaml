@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: valentderah--totk-pc-recomp--content-guard
+source:
+  owner: valentderah
+  repo: totk-pc-recomp
+  commit: a08476d1d70f9b88148bf60b630d14201d849fcb
+workflow: ".github/workflows/content-guard.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - github-path
+  - javascript-action
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). A Python script checks the repository's content after setup-python 3.12, on every push and pull request."

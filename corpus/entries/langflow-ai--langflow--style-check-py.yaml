@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: langflow-ai--langflow--style-check-py
+source:
+  owner: langflow-ai
+  repo: langflow
+  commit: cd11f71272941a78ba40f7139026988d90a47eaf
+workflow: ".github/workflows/style-check-py.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - workflow-commands
+  - github-path
+  - javascript-action
+  - event-filters
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Ruff check on pull requests with a Python path filter: setup-uv with a cache keyed on uv.lock and a Python version from a one-entry matrix, a problem matcher registered from a file, and ruff's GitHub output format."

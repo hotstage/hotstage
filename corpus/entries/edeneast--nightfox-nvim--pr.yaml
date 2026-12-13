@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: edeneast--nightfox-nvim--pr
+source:
+  owner: EdenEast
+  repo: nightfox.nvim
+  commit: 4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a
+workflow: ".github/workflows/pr.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - github-path
+  - javascript-action
+  - composite-action
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). StyLua format check run inside nix-shell, with Nix from an older install-nix-action release and NIX_PATH set to nixos-unstable."

@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: phpmyadmin--phpmyadmin--test-selenium
+source:
+  owner: phpmyadmin
+  repo: phpmyadmin
+  commit: bd06cd1f4ec31b68b0db8fcdc7d5e8f1f6943e83
+workflow: ".github/workflows/test-selenium.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - matrix
+  - matrix-include-exclude
+  - dynamic-matrix
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - permissions
+  - step-outputs
+  - github-path
+  - javascript-action
+  - composite-action
+  - expression-functions
+  - hash-files
+  - event-payload
+  - artifacts
+  - cache
+  - services
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The matrix has one job per end-to-end test file: 21 at the pinned commit."
+licence:
+  spdx: GPL-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). PHP web application's end-to-end tests: a job lists the test files into a dynamic matrix include, and each job runs MySQL, Selenium Chrome and a host-bridge container as services, starts nginx and PHP-FPM on the runner, and drives them through the bridge."

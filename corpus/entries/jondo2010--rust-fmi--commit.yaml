@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: jondo2010--rust-fmi--commit
+source:
+  owner: jondo2010
+  repo: rust-fmi
+  commit: 2ffb3e69a15f442f64817eb9129b614236a1f85b
+workflow: ".github/workflows/commit.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - github-path
+  - javascript-action
+  - composite-action
+  - event-filters
+  - github-token-api
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The commits checked come from the event payload or the API, so a push must carry Conventional Commits messages."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE-APACHE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Commitlint composite action with no checkout: it sets up Python, installs itself from github.action_path and reads the commits with the default github.token input."

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: netty--netty--check-jdk-ea-version
+source:
+  owner: netty
+  repo: netty
+  commit: 21826d6172131871ee1660d3cc4f35e391417b5b
+workflow: ".github/workflows/check-jdk.ea-version.yml"
+jobs: all
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/4.2"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - javascript-action
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The script was read at the pinned commit: it installs SDKMAN with curl and compares the newest JDK early-access version with a fixed one, so the result changes over time."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Manual run of a script by path that installs SDKMAN and checks the latest JDK early-access version; the workflow name is its file name."

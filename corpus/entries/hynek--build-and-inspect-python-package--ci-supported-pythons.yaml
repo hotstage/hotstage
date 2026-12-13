@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: hynek--build-and-inspect-python-package--ci-supported-pythons
+source:
+  owner: hynek
+  repo: build-and-inspect-python-package
+  commit: 694fd8ad52707d1338c3fc33b2b66b2aa89d932b
+workflow: ".github/workflows/ci-supported-pythons.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - matrix
+  - dynamic-matrix
+  - concurrency
+  - permissions
+  - step-outputs
+  - github-env
+  - github-path
+  - step-summary
+  - javascript-action
+  - composite-action
+  - local-action
+  - expression-functions
+  - event-filters
+  - git-history
+  - git-submodules
+  - artifacts
+  - cache
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The action is this repository's own root action.yml, checked out into ./action at run time, so screening could not read its metadata: it was read by hand at the pinned commit. Build provenance attestation is off by default and not enabled here."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Self-test of a Python packaging action: it checks out two other repositories, runs the action from a path checked out in the same job, and builds job matrices from the action's JSON outputs with fromJson, including free-threaded Python versions."

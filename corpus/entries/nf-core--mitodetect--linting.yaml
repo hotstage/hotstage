@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: nf-core--mitodetect--linting
+source:
+  owner: nf-core
+  repo: mitodetect
+  commit: d5e687dc55609ec12f483840e3ed941ea2adac7d
+workflow: ".github/workflows/linting.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/dev"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - conditionals
+  - status-functions
+  - step-outputs
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - event-payload
+  - event-filters
+  - artifacts
+  - github-token-api
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The lint steps receive GITHUB_TOKEN and the pull request comments URL; on a push the URL is empty, so nothing is posted."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). nf-core pipeline lint: pre-commit, then Nextflow installed by a composite action, a YAML file read by an action whose output is used with bracket syntax, and the lint step chosen by github.base_ref, with results uploaded as artifacts after always()."

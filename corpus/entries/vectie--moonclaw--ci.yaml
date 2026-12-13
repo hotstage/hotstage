@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: vectie--moonclaw--ci
+source:
+  owner: vectie
+  repo: moonclaw
+  commit: c3580a3f3d925510e17347765ab22c9ab1dcf010
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-controls
+  - conditionals
+  - continue-on-error
+  - timeouts
+  - concurrency
+  - permissions
+  - shell-powershell
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - event-filters
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). MoonBit project checked and tested on the latest and nightly toolchains, with per-job concurrency groups from the matrix and continue-on-error for nightly; a local composite action installs MoonBit with branches for Linux, macOS and Windows PowerShell."

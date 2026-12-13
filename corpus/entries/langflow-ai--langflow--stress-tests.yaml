@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: langflow-ai--langflow--stress-tests
+source:
+  owner: langflow-ai
+  repo: langflow
+  commit: cd11f71272941a78ba40f7139026988d90a47eaf
+workflow: ".github/workflows/stress-tests.yml"
+jobs: all
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - github-path
+  - javascript-action
+  - cache
+  - services
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Manual stress test against a PostgreSQL service with uv and Python 3.12; the checkout ref falls back from an unset workflow_call input to github.sha."

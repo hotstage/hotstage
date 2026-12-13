@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: kong--kong--changelog-validation
+source:
+  owner: Kong
+  repo: kong
+  commit: e329db8a35cce33dd88c74ca08dcd9bc8b8ed137
+workflow: ".github/workflows/changelog-validation.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - javascript-action
+  - composite-action
+  - event-filters
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The changelog action is pinned by SHA to a commit of the owner's main branch."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Changelog YAML files checked against a schema by a composite action that runs a JavaScript action, with a files glob input."

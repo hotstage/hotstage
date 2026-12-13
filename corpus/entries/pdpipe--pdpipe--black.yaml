@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: pdpipe--pdpipe--black
+source:
+  owner: pdpipe
+  repo: pdpipe
+  commit: 055d59f8ca40acb9154ae1bad3735307be6df720
+workflow: ".github/workflows/black.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - step-summary
+  - javascript-action
+  - composite-action
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Black's own composite action at the stable ref checks formatting, on every push and pull request."

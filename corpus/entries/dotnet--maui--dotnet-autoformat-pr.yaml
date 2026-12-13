@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: dotnet--maui--dotnet-autoformat-pr
+source:
+  owner: dotnet
+  repo: maui
+  commit: a026c2dad5feaf227f118ea4b48aceada990c8b0
+workflow: ".github/workflows/dotnet-autoformat-pr.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - permissions
+  - javascript-action
+  - composite-action
+  - event-payload
+  - git-history
+  - artifacts
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The action runs dotnet format on files the pull request changed and uploads a patch as an artifact; it does not push."
+licence:
+  spdx: MIT
+  file: LICENSE.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Composite format action that checks out with history, runs a dotnet format script restricted to the pull request's files, and uploads the resulting patch."
