@@ -38,10 +38,10 @@ To install yamllint at the version CI uses: `pip install --require-hashes -r .gi
 
 - **Actions** are pinned to full commit SHAs, with the version in a comment. [Dependabot](../.github/dependabot.yml) proposes updates weekly, as one pull request.
 - **actionlint and editorconfig-checker** are downloaded from their GitHub releases and checked against a SHA-256. To update one, change its URL and SHA-256 together in `ci.yml`. Take the SHA-256 from the release's checksums file.
-- **yamllint** is installed from `.github/requirements/yamllint.txt`, which pins every package by hash. To update it, change the version in `.github/requirements/yamllint.in`. Then, in that folder, run the `uv pip compile` command at the top of `yamllint.txt`.
+- **yamllint** is installed from `.github/requirements/yamllint.txt`, which pins every package by hash. Dependabot proposes updates weekly, as one pull request, and regenerates the file with `uv pip compile`. To update it by hand, change the version in `.github/requirements/yamllint.in`. Then, in that folder, run the `uv pip compile` command at the top of `yamllint.txt`.
 - **lychee** is installed by lychee-action, which pins its own lychee version.
 
-Dependabot doesn't update the downloads or yamllint. Check them when you update the actions.
+Dependabot doesn't update the downloads. Check them when you update the actions.
 
 ## Exemptions and exclusions
 
