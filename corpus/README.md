@@ -25,7 +25,7 @@ This is [`entries/brianc--node-postgres--ci.yaml`](entries/brianc--node-postgres
 
 ```yaml
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.0"
+schema-version: "1.1"
 id: brianc--node-postgres--ci
 source:
   owner: brianc
@@ -69,21 +69,22 @@ Every field is required unless it says otherwise. No field may hold a username, 
 
 ### `schema-version`
 
-**String**, `MAJOR.MINOR`. Today only `"1.0"`. Write it in quotes, so that YAML doesn't read it as a number.
+**String**, `MAJOR.MINOR`. Today `"1.0"` or `"1.1"`; write `"1.1"` in new entries. Write it in quotes, so that YAML doesn't read it as a number.
 
 The format version the entry is written in. Tools use it to tell whether they can read the entry: see [Versions and changes](#versions-and-changes).
 
 ### `id`
 
-**String.** The entry's permanent id, derived from `source` and `workflow`:
+**String.** The entry's permanent id, derived from `source`, `workflow` and `variant`:
 
 1. Take the owner, the repository name and the workflow file name without its `.yml` or `.yaml` extension.
 2. Lowercase each, and replace every run of characters other than `a` to `z` and `0` to `9` with one hyphen. Remove hyphens at either end.
 3. Join the three with two hyphens.
+4. If the entry has a [`variant`](#variant), add two hyphens and the variant.
 
-For example, `.github/workflows/ci.yml` in `brianc/node-postgres` gives `brianc--node-postgres--ci`. The entry's file is `entries/<id>.yaml`.
+For example, `.github/workflows/ci.yml` in `brianc/node-postgres` gives `brianc--node-postgres--ci`, and the same workflow with the variant `windows` gives `brianc--node-postgres--ci--windows`. The entry's file is `entries/<id>.yaml`.
 
-The id names the entry in results and reports, so it never changes, even when the entry moves to a new commit. Because each part has no double hyphens, the id always splits back into its three parts. An id is never reused: retire an entry instead of deleting it (see [`status`](#status)).
+The id names the entry in results and reports, so it never changes, even when the entry moves to a new commit. Because each part has no double hyphens, the id always splits back into its three parts, or four with a variant. An id is never reused: retire an entry instead of deleting it (see [`status`](#status)).
 
 ### `source`
 
@@ -100,6 +101,14 @@ Pinning to a full SHA makes every run use the same workflow and code. Branches a
 ### `workflow`
 
 **String.** The workflow file's path in the repository, such as `.github/workflows/ci.yml`. GitHub only runs workflows directly in `.github/workflows/`, so the schema requires that folder.
+
+### `variant`
+
+**String**, optional, from format 1.1. Lowercase letters and digits, in words joined by single hyphens, at most 40 characters, such as `dispatch` or `windows`.
+
+Tells apart several entries for the same workflow, for example one entry per event, or one per subset of `jobs`. Leave it out when a workflow has only one entry. The variant is the last part of the [`id`](#id), so like the id it never changes. Name it after what sets the entry apart from the workflow's other entries, not after a number.
+
+An entry with a variant must state `schema-version` `"1.1"` or later.
 
 ### `jobs`
 
@@ -238,7 +247,7 @@ You need the [GitHub CLI](https://cli.github.com/) (`gh`), signed in, and the to
 
    The first value is `licence.file`, the second `licence.spdx`.
 
-5. **Work out the id** from the owner, repository and workflow file name (see [`id`](#id)), and copy an existing file in `entries/` to `entries/<id>.yaml`.
+5. **Work out the id** from the owner, repository and workflow file name, and the variant if the workflow already has an entry or needs more than one (see [`id`](#id) and [`variant`](#variant)). Copy an existing file in `entries/` to `entries/<id>.yaml`.
 
 6. **Fill in each field** from the workflow at the pinned commit, using the reference above. Read the whole workflow, and any local actions or reusable workflows it uses, before you choose `features` and `requirements`.
 
@@ -271,12 +280,18 @@ scripts/check-corpus.sh
 `scripts/check-corpus.sh` checks the rules that span files:
 
 - each file in `entries/` is named `<id>.yaml` from its own `id`;
-- each `id` is the one derived from its `source` and `workflow`;
+- each `id` is the one derived from its `source`, `workflow` and `variant`;
 - no two entries have the same `id`;
 - every `features` value is in `features.yaml`;
 - every `trigger.payload` file exists;
 - feature ids in `features.yaml` are unique; and
 - every `census` value in `features.yaml` is a category in the [census taxonomy](../tools/census/taxonomy.csv).
+
+[`scripts/test-check-corpus.sh`](../scripts/test-check-corpus.sh) tests the schema and that script against small corpora, some valid and some not. Run it after you change either; it needs the same tools:
+
+```sh
+CHECK_JSONSCHEMA="$venv/bin/check-jsonschema" scripts/test-check-corpus.sh
+```
 
 ## The feature vocabulary
 
@@ -299,7 +314,12 @@ Feature ids are permanent: never rename, reuse or remove one, because results an
 
 ## Versions and changes
 
-The format has a version, `MAJOR.MINOR`, which each entry states in `schema-version`. It covers the entry schema and the meaning of every field. Today's version is **1.0**.
+The format has a version, `MAJOR.MINOR`, which each entry states in `schema-version`. It covers the entry schema and the meaning of every field. Today's version is **1.1**.
+
+| Version | Change |
+| --- | --- |
+| 1.0 | The first format |
+| 1.1 | Adds the optional [`variant`](#variant), so that one workflow can have several entries. The id gains the variant as a fourth part |
 
 - **Backwards-compatible additions bump the minor version**, for example 1.0 to 1.1. These are a new optional field, or a new allowed value such as a new event name or operating system. The schema's `schema-version` enum gains the new version, and existing entries stay valid without change. A tool that reads 1.N reads every entry from 1.0 to 1.N. An entry that uses an addition must state the version that added it.
 - **Anything else needs a new major version**, for example 1.x to 2.0. That includes removing or renaming a field, adding a required field, narrowing what a field allows, or changing a field's meaning. The same pull request migrates every entry to the new version, so that all entries always share one major version.
