@@ -1,0 +1,226 @@
+slice,category,items,items_incl_secondary,reactions,hn_points,comments,score,ambiguous
+all,act-guards,10,17,5,0,33,18.371,4
+all,action-runtime,123,199,307,0,656,289.339,37
+all,artifacts-cache,58,74,295,0,287,137.571,8
+all,cli-ux,130,205,163,0,278,243.472,54
+all,container-engines,63,99,186,0,309,148.717,15
+all,cpu-arch,34,71,29,0,119,66.892,10
+all,debugging,15,35,31,0,46,31.476,5
+all,docker-in-job,36,58,60,0,125,77.170,12
+all,env-drift,241,315,441,0,862,492.057,98
+all,event-payloads,44,78,63,0,145,94.320,3
+all,expressions-contexts,109,179,110,0,319,207.276,17
+all,forge-compat,7,32,1,0,32,11.884,3
+all,host-os,32,89,61,0,192,75.287,10
+all,matrix-strategy,35,58,162,0,152,85.702,4
+all,oidc-auth,9,12,66,0,32,25.791,3
+all,os-jobs,25,41,114,0,178,55.987,8
+all,other,4,4,9,0,17,9.886,4
+all,performance,16,35,5,0,31,24.711,7
+all,push-and-wait,76,89,0,7,6,80.990,39
+all,reusable-composite,67,93,227,0,253,155.504,11
+all,runner-semantics,72,120,210,0,256,150.909,11
+all,runner-service,32,51,13,0,131,56.224,6
+all,secrets-vars,40,62,62,0,162,77.845,13
+all,services-networking,42,77,168,0,174,85.082,20
+all,setup-images,73,114,155,0,257,153.878,42
+all,stability,56,123,31,0,259,113.097,25
+all,tokens-api,23,47,46,0,77,51.355,10
+all,workflow-controls,11,22,12,0,22,18.612,1
+all,workflow-parsing,71,103,301,0,241,140.503,16
+all,workspace-files,83,127,132,0,335,180.768,23
+last-24-months,act-guards,0,1,0,0,0,0.000,0
+last-24-months,action-runtime,23,37,78,0,83,55.098,10
+last-24-months,artifacts-cache,18,22,24,0,35,34.825,4
+last-24-months,cli-ux,25,41,7,0,38,37.648,11
+last-24-months,container-engines,14,22,19,0,33,25.040,4
+last-24-months,cpu-arch,10,17,4,0,20,16.545,2
+last-24-months,debugging,4,16,3,0,5,7.237,2
+last-24-months,docker-in-job,8,14,14,0,20,17.731,2
+last-24-months,env-drift,46,66,34,0,50,66.552,26
+last-24-months,event-payloads,2,7,0,0,7,3.498,0
+last-24-months,expressions-contexts,17,26,6,0,25,25.756,2
+last-24-months,forge-compat,6,13,1,0,29,10.191,3
+last-24-months,host-os,5,16,0,0,27,9.153,1
+last-24-months,matrix-strategy,6,10,0,0,18,9.681,1
+last-24-months,oidc-auth,1,1,0,0,13,2.320,1
+last-24-months,os-jobs,8,13,3,0,24,14.233,3
+last-24-months,other,1,1,0,0,5,1.896,1
+last-24-months,performance,7,11,2,0,13,10.983,2
+last-24-months,push-and-wait,30,36,0,5,2,32.852,16
+last-24-months,reusable-composite,12,15,8,0,20,21.502,2
+last-24-months,runner-semantics,11,24,14,0,13,18.679,1
+last-24-months,runner-service,4,8,1,0,9,6.688,0
+last-24-months,secrets-vars,7,13,0,0,14,10.146,2
+last-24-months,services-networking,11,25,0,0,32,17.454,4
+last-24-months,setup-images,13,23,11,0,32,24.758,9
+last-24-months,stability,12,23,5,0,49,22.476,6
+last-24-months,tokens-api,4,10,0,0,7,5.792,1
+last-24-months,workflow-controls,1,4,0,0,2,1.549,0
+last-24-months,workflow-parsing,19,29,13,0,41,35.017,2
+last-24-months,workspace-files,6,14,12,0,12,14.339,1
+before,act-guards,10,16,5,0,33,18.371,4
+before,action-runtime,100,162,229,0,573,234.241,27
+before,artifacts-cache,40,52,271,0,252,102.746,4
+before,cli-ux,105,164,156,0,240,205.825,43
+before,container-engines,49,77,167,0,276,123.676,11
+before,cpu-arch,24,54,25,0,99,50.348,8
+before,debugging,11,19,28,0,41,24.239,3
+before,docker-in-job,28,44,46,0,105,59.439,10
+before,env-drift,195,249,407,0,812,425.505,72
+before,event-payloads,42,71,63,0,138,90.823,3
+before,expressions-contexts,92,153,104,0,294,181.520,15
+before,forge-compat,1,19,0,0,3,1.693,0
+before,host-os,27,73,61,0,165,66.134,9
+before,matrix-strategy,29,48,162,0,134,76.021,3
+before,oidc-auth,8,11,66,0,19,23.472,2
+before,os-jobs,17,28,111,0,154,41.754,5
+before,other,3,3,9,0,12,7.990,3
+before,performance,9,24,3,0,18,13.729,5
+before,push-and-wait,46,53,0,2,4,48.138,23
+before,reusable-composite,55,78,219,0,233,134.003,9
+before,runner-semantics,61,96,196,0,243,132.230,10
+before,runner-service,28,43,12,0,122,49.537,6
+before,secrets-vars,33,49,62,0,148,67.699,11
+before,services-networking,31,52,168,0,142,67.628,16
+before,setup-images,60,91,144,0,225,129.120,33
+before,stability,44,100,26,0,210,90.621,19
+before,tokens-api,19,37,46,0,70,45.563,9
+before,workflow-controls,10,18,12,0,20,17.063,1
+before,workflow-parsing,52,74,288,0,200,105.486,14
+before,workspace-files,77,113,120,0,323,166.430,22
+group:act,act-guards,10,15,5,0,33,18.371,4
+group:act,action-runtime,105,168,272,0,594,253.758,28
+group:act,artifacts-cache,43,54,293,0,263,116.013,4
+group:act,cli-ux,102,165,160,0,251,206.611,41
+group:act,container-engines,58,87,184,0,308,142.271,14
+group:act,cpu-arch,22,50,21,0,80,45.106,6
+group:act,debugging,10,15,28,0,38,22.892,2
+group:act,docker-in-job,26,42,55,0,107,59.662,7
+group:act,env-drift,156,192,369,0,752,363.401,56
+group:act,event-payloads,36,68,63,0,135,83.894,2
+group:act,expressions-contexts,95,159,110,0,292,187.704,14
+group:act,forge-compat,1,5,0,0,6,1.973,0
+group:act,host-os,29,78,61,0,183,70.292,9
+group:act,matrix-strategy,31,50,162,0,152,81.702,3
+group:act,oidc-auth,6,8,66,0,32,22.791,3
+group:act,os-jobs,19,30,114,0,171,48.667,4
+group:act,other,4,4,9,0,17,9.886,4
+group:act,performance,13,28,5,0,31,21.711,6
+group:act,reusable-composite,55,73,223,0,237,137.554,8
+group:act,runner-semantics,58,98,209,0,223,130.571,9
+group:act,runner-service,1,1,8,0,13,4.517,1
+group:act,secrets-vars,33,50,62,0,145,68.046,11
+group:act,services-networking,33,62,168,0,159,72.393,16
+group:act,setup-images,45,69,137,0,166,101.546,22
+group:act,stability,43,94,25,0,191,87.838,18
+group:act,tokens-api,21,40,46,0,75,48.805,9
+group:act,workflow-controls,3,10,12,0,9,7.501,1
+group:act,workflow-parsing,60,82,296,0,233,123.840,16
+group:act,workspace-files,76,115,126,0,318,167.826,20
+group:act forks,action-runtime,4,8,2,0,3,5.792,1
+group:act forks,artifacts-cache,0,1,0,0,0,0.000,0
+group:act forks,cli-ux,1,2,0,0,0,1.000,0
+group:act forks,cpu-arch,1,1,3,0,1,2.733,0
+group:act forks,docker-in-job,2,2,0,0,1,2.347,1
+group:act forks,env-drift,1,3,0,0,1,1.347,0
+group:act forks,event-payloads,3,3,0,0,6,4.386,0
+group:act forks,expressions-contexts,2,2,0,0,7,3.445,1
+group:act forks,forge-compat,2,11,1,0,23,5.218,1
+group:act forks,host-os,1,2,0,0,2,1.549,0
+group:act forks,os-jobs,3,3,0,0,1,3.347,2
+group:act forks,push-and-wait,1,1,0,0,3,1.693,1
+group:act forks,reusable-composite,1,2,0,0,3,1.693,0
+group:act forks,runner-semantics,0,2,0,0,0,0.000,0
+group:act forks,runner-service,0,4,0,0,0,0.000,0
+group:act forks,secrets-vars,2,4,0,0,5,2.896,0
+group:act forks,services-networking,5,7,0,0,9,7.191,2
+group:act forks,setup-images,1,1,0,0,5,1.896,0
+group:act forks,stability,3,3,0,0,5,4.242,2
+group:act forks,tokens-api,1,1,0,0,0,1.000,1
+group:act forks,workflow-parsing,1,1,0,0,1,1.347,0
+group:act forks,workspace-files,0,1,0,0,0,0.000,0
+group:runner services,action-runtime,7,9,0,0,36,12.545,2
+group:runner services,artifacts-cache,10,11,0,0,21,14.767,2
+group:runner services,cli-ux,19,22,0,0,22,24.540,9
+group:runner services,container-engines,2,5,0,0,1,2.347,1
+group:runner services,cpu-arch,4,10,0,0,23,7.188,3
+group:runner services,debugging,1,2,0,0,5,1.896,0
+group:runner services,docker-in-job,0,1,0,0,0,0.000,0
+group:runner services,env-drift,1,3,0,0,0,1.000,1
+group:runner services,event-payloads,5,6,0,0,4,6.040,1
+group:runner services,expressions-contexts,11,16,0,0,19,14.780,2
+group:runner services,forge-compat,1,3,0,0,3,1.693,0
+group:runner services,host-os,1,4,0,0,2,1.549,1
+group:runner services,matrix-strategy,2,4,0,0,0,2.000,0
+group:runner services,oidc-auth,3,4,0,0,0,3.000,0
+group:runner services,os-jobs,1,6,0,0,6,1.973,1
+group:runner services,performance,2,3,0,0,0,2.000,1
+group:runner services,reusable-composite,3,6,0,0,4,4.040,1
+group:runner services,runner-semantics,10,11,0,0,29,14.604,1
+group:runner services,runner-service,30,44,5,0,118,50.707,4
+group:runner services,secrets-vars,3,4,0,0,12,4.903,1
+group:runner services,services-networking,1,4,0,0,4,1.805,0
+group:runner services,setup-images,7,10,0,0,35,12.476,5
+group:runner services,stability,9,20,2,0,60,17.714,5
+group:runner services,tokens-api,1,5,0,0,2,1.549,0
+group:runner services,workflow-controls,8,11,0,0,13,11.111,0
+group:runner services,workflow-parsing,1,4,0,0,2,1.549,0
+group:runner services,workspace-files,4,6,0,0,8,5.589,1
+group:images,act-guards,0,1,0,0,0,0.000,0
+group:images,action-runtime,5,8,32,0,21,14.001,4
+group:images,container-engines,0,2,0,0,0,0.000,0
+group:images,cpu-arch,4,5,5,0,15,8.865,0
+group:images,docker-in-job,7,8,4,0,17,13.468,4
+group:images,env-drift,40,52,71,0,107,82.067,7
+group:images,forge-compat,0,3,0,0,0,0.000,0
+group:images,host-os,0,2,0,0,0,0.000,0
+group:images,performance,0,2,0,0,0,0.000,0
+group:images,reusable-composite,0,1,0,0,0,0.000,0
+group:images,services-networking,2,3,0,0,2,2.693,2
+group:images,setup-images,14,23,13,0,45,28.160,9
+group:images,stability,0,2,0,0,0,0.000,0
+group:images,workspace-files,2,4,5,0,7,5.111,2
+group:wrkflw,action-runtime,2,6,1,0,2,3.242,2
+group:wrkflw,artifacts-cache,1,1,2,0,3,2.792,0
+group:wrkflw,cli-ux,5,9,3,0,5,8.322,1
+group:wrkflw,container-engines,2,4,2,0,0,3.099,0
+group:wrkflw,debugging,2,5,3,0,3,4.688,1
+group:wrkflw,docker-in-job,1,1,1,0,0,1.693,0
+group:wrkflw,env-drift,2,4,1,0,2,3.242,1
+group:wrkflw,event-payloads,0,1,0,0,0,0.000,0
+group:wrkflw,expressions-contexts,1,1,0,0,1,1.347,0
+group:wrkflw,forge-compat,1,1,0,0,0,1.000,0
+group:wrkflw,host-os,1,3,0,0,5,1.896,0
+group:wrkflw,matrix-strategy,1,2,0,0,0,1.000,0
+group:wrkflw,performance,1,1,0,0,0,1.000,0
+group:wrkflw,reusable-composite,7,8,4,0,9,11.218,1
+group:wrkflw,runner-semantics,4,8,1,0,4,5.733,1
+group:wrkflw,setup-images,3,4,5,0,6,6.800,3
+group:wrkflw,stability,1,3,4,0,3,3.303,0
+group:wrkflw,workflow-parsing,8,13,5,0,5,12.767,0
+group:wrkflw,workspace-files,1,1,1,0,2,2.242,0
+group:Hacker News,act-guards,0,1,0,0,0,0.000,0
+group:Hacker News,artifacts-cache,4,7,0,0,0,4.000,2
+group:Hacker News,cli-ux,3,7,0,0,0,3.000,3
+group:Hacker News,container-engines,1,1,0,0,0,1.000,0
+group:Hacker News,cpu-arch,3,5,0,0,0,3.000,1
+group:Hacker News,debugging,2,13,0,0,0,2.000,2
+group:Hacker News,docker-in-job,0,4,0,0,0,0.000,0
+group:Hacker News,env-drift,41,61,0,0,0,41.000,33
+group:Hacker News,expressions-contexts,0,1,0,0,0,0.000,0
+group:Hacker News,forge-compat,2,9,0,0,0,2.000,2
+group:Hacker News,matrix-strategy,1,2,0,0,0,1.000,1
+group:Hacker News,os-jobs,2,2,0,0,0,2.000,1
+group:Hacker News,performance,0,1,0,0,0,0.000,0
+group:Hacker News,push-and-wait,75,88,0,7,3,79.297,38
+group:Hacker News,reusable-composite,1,3,0,0,0,1.000,1
+group:Hacker News,runner-semantics,0,1,0,0,0,0.000,0
+group:Hacker News,runner-service,1,2,0,0,0,1.000,1
+group:Hacker News,secrets-vars,2,4,0,0,0,2.000,1
+group:Hacker News,services-networking,1,1,0,0,0,1.000,0
+group:Hacker News,setup-images,3,7,0,0,0,3.000,3
+group:Hacker News,stability,0,1,0,0,0,0.000,0
+group:Hacker News,tokens-api,0,1,0,0,0,0.000,0
+group:Hacker News,workflow-controls,0,1,0,0,0,0.000,0
+group:Hacker News,workflow-parsing,1,3,0,0,0,1.000,0
