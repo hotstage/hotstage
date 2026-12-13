@@ -171,6 +171,17 @@ git push --force-with-lease
 
 `git rebase --signoff` adds a sign-off to every commit on your branch that comes after `main`. Replace `upstream/main` with `main` if your local `main` is up to date.
 
+## Using coding agents and AI tools
+
+You may use coding agents and AI tools when you contribute. These rules apply to every contribution, including issues, comments, reviews, pull requests and RFCs, and to people in every role, maintainers included.
+
+- **You are responsible for what you submit.** You are fully responsible for every change you submit, however it was produced. Before you submit it, review it and understand it. You must be able to explain it and to maintain it. It is held to the same standard as any other contribution.
+- **Only a person can sign off.** A [DCO sign-off](#dco-sign-off) is a personal certification, made by a person. Sign off only work you have the right to submit, whatever tools helped produce it.
+- **Credit people, not tools.** Don't add tool attribution to commits or pull requests: no `Co-authored-by` or similar trailers for tools, and no "generated with" footers. Describe the change, not the tools used to make it. If a reviewer asks how a change was produced, answer honestly.
+- **Keep secrets out of third-party tools.** Never paste secrets, credentials or details of an undisclosed vulnerability into a third-party tool. Undisclosed vulnerabilities are handled only as set out in [SECURITY.md](SECURITY.md).
+- **Low-effort contributions may be closed.** Maintainers may close issues and pull requests that are low-effort, unreviewed or bulk-generated, without a detailed review.
+- **Maintainers answer for their agents.** A maintainer who lets an agent act under their account is accountable for everything it does there, as if they had done it themselves.
+
 ## Review
 
 Reviewers check that a change:

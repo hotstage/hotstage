@@ -51,7 +51,7 @@ People in every role follow the [code of conduct](CODE_OF_CONDUCT.md), and sign 
 
 Anyone who opens an issue, comments, reviews, takes part in an RFC or sends a pull request is a contributor. Nothing is needed to become one.
 
-- **Responsibilities:** follow the code of conduct and [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Responsibilities:** follow the code of conduct and [CONTRIBUTING.md](CONTRIBUTING.md), including its policy on [using coding agents and AI tools](CONTRIBUTING.md#using-coding-agents-and-ai-tools).
 - **Privileges:** open issues and pull requests, comment and review anywhere, propose RFCs, and be credited for their work.
 
 ### Reviewer
