@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hotstage conformance corpus entry",
+  "description": "One real public workflow, pinned to a commit, in format version 1. See corpus/README.md for the full reference. scripts/check-corpus.sh checks what a schema can't: the id against the file name and source, unique ids, feature ids against corpus/features.yaml, and that payload fixtures exist.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema-version", "id", "source", "workflow", "jobs", "trigger", "platforms", "features", "requirements", "licence", "status", "provenance"],
+  "properties": {
+    "schema-version": {
+      "description": "The format version the entry is written in, as MAJOR.MINOR. A reader for version 1.N reads every entry from 1.0 to 1.N.",
+      "enum": ["1.0"]
+    },
+    "id": {
+      "description": "The entry's permanent id: owner, repository and workflow file name without its extension, each lowercased with every run of other characters than a-z and 0-9 replaced by one hyphen, joined by two hyphens. The entry's file is corpus/entries/<id>.yaml.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 200
+    },
+    "source": {
+      "description": "The public GitHub repository and the exact commit the entry is pinned to.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "repo", "commit"],
+      "properties": {
+        "owner": {
+          "description": "The user or organisation that owns the repository, as GitHub spells it.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]([A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+        },
+        "repo": {
+          "description": "The repository name, as GitHub spells it.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,100}$",
+          "not": { "enum": [".", ".."] }
+        },
+        "commit": {
+          "description": "The full 40-character commit SHA, in lowercase hexadecimal.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "workflow": {
+      "description": "The workflow file's path within the repository.",
+      "type": "string",
+      "pattern": "^\\.github/workflows/[^/]+\\.ya?ml$"
+    },
+    "jobs": {
+      "description": "The jobs the entry covers: all, or a list of job ids as they appear under jobs: in the workflow.",
+      "oneOf": [
+        { "const": "all" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_-]*$" }
+        }
+      ]
+    },
+    "trigger": {
+      "description": "The event to simulate.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event", "ref"],
+      "properties": {
+        "event": {
+          "description": "The event name, as in the workflow's on: key. workflow_call is not allowed: a reusable workflow is covered through an entry for a workflow that calls it.",
+          "enum": ["branch_protection_rule", "check_run", "check_suite", "create", "delete", "deployment", "deployment_status", "discussion", "discussion_comment", "fork", "gollum", "image_version", "issue_comment", "issues", "label", "merge_group", "milestone", "page_build", "project", "project_card", "project_column", "public", "pull_request", "pull_request_review", "pull_request_review_comment", "pull_request_target", "push", "registry_package", "release", "repository_dispatch", "schedule", "status", "watch", "workflow_dispatch", "workflow_run"]
+        },
+        "activity-type": {
+          "description": "The event's activity type (github.event.action), for events that have them, such as opened for pull_request.",
+          "type": "string",
+          "pattern": "^[a-z_]+$"
+        },
+        "ref": {
+          "description": "The full git ref the event is for (github.ref), such as refs/heads/main.",
+          "type": "string",
+          "pattern": "^refs/(heads|tags|pull)/[^\\s]+$"
+        },
+        "inputs": {
+          "description": "workflow_dispatch inputs, by name. Inputs left out take their defaults.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_-]*$" },
+          "additionalProperties": { "type": ["string", "number", "boolean"] }
+        },
+        "payload": {
+          "description": "A payload fixture, as a path relative to corpus/ under payloads/. Leave it out when the event needs no more than the defaults. The fixture format is not defined yet.",
+          "type": "string",
+          "pattern": "^payloads/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$"
+        }
+      },
+      "if": { "properties": { "event": { "not": { "const": "workflow_dispatch" } } } },
+      "then": { "not": { "required": ["inputs"] } }
+    },
+    "platforms": {
+      "description": "Each distinct runner the covered jobs ask for, after matrix expansion.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["labels", "os", "arch", "runner-type"],
+        "properties": {
+          "labels": {
+            "description": "The runs-on labels, with expressions resolved.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1, "pattern": "^[^$]*$" }
+          },
+          "os": {
+            "description": "The operating system the labels imply (runner.os, lowercased).",
+            "enum": ["linux", "macos", "windows"]
+          },
+          "arch": {
+            "description": "The CPU architecture the labels imply (runner.arch, lowercased).",
+            "enum": ["x64", "arm64"]
+          },
+          "runner-type": {
+            "description": "standard for GitHub-hosted runners available to every public repository; larger for GitHub's larger runners, which an organisation sets up and pays for.",
+            "enum": ["standard", "larger"]
+          }
+        }
+      }
+    },
+    "features": {
+      "description": "What the covered jobs exercise: ids from corpus/features.yaml. Empty if they exercise none.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "requirements": {
+      "description": "What the covered jobs need to run, beyond a standard runner.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["secrets", "variables", "network"],
+      "properties": {
+        "secrets": {
+          "description": "Names of the secrets the jobs read, never values. GITHUB_TOKEN is always available, so it is not listed.",
+          "$ref": "#/$defs/names",
+          "items": { "not": { "const": "GITHUB_TOKEN" } }
+        },
+        "variables": {
+          "description": "Names of the configuration variables (vars context) the jobs read, never values.",
+          "$ref": "#/$defs/names"
+        },
+        "network": {
+          "description": "The network access the jobs need: none; github for GitHub's own services only; internet for any other host, such as a package registry.",
+          "enum": ["none", "github", "internet"]
+        },
+        "other": {
+          "description": "Anything else that makes the entry hard to run, one sentence per item.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 10 }
+        }
+      }
+    },
+    "licence": {
+      "description": "The repository's licence at the pinned commit, and how it was checked.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spdx", "file", "method", "checked"],
+      "properties": {
+        "spdx": {
+          "description": "The SPDX id of the licence. It must be approved by the Open Source Initiative.",
+          "$ref": "osi-licences.schema.json"
+        },
+        "file": {
+          "description": "The licence file's path within the repository at the pinned commit.",
+          "type": "string",
+          "pattern": "^[^/\\s][^\\s]*$"
+        },
+        "method": {
+          "description": "github-api: the licence GitHub detects, from GET /repos/{owner}/{repo}/license?ref={commit}. manual: a person read the licence file, because GitHub detects none or the wrong one; note says why.",
+          "enum": ["github-api", "manual"]
+        },
+        "checked": {
+          "description": "The date the licence was checked, as YYYY-MM-DD.",
+          "$ref": "#/$defs/date"
+        },
+        "note": {
+          "description": "Why the licence was checked by hand, or anything else a reviewer needs to know about it.",
+          "type": "string",
+          "minLength": 10
+        }
+      },
+      "if": { "properties": { "method": { "const": "manual" } } },
+      "then": { "required": ["note"] }
+    },
+    "status": {
+      "description": "Whether the entry is in use.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": {
+          "description": "active: in use. quarantined: kept, but left out of runs until the reason is fixed. retired: no longer used, kept so that its id is never reused.",
+          "enum": ["active", "quarantined", "retired"]
+        },
+        "reason": {
+          "description": "Why the entry is quarantined or retired.",
+          "type": "string",
+          "minLength": 10
+        },
+        "since": {
+          "description": "The date the entry entered its current state, as YYYY-MM-DD.",
+          "$ref": "#/$defs/date"
+        },
+        "issue": {
+          "description": "The issue that tracks the quarantine or retirement.",
+          "type": "string",
+          "pattern": "^https://github\\.com/hotstage/hotstage/issues/[1-9][0-9]*$"
+        }
+      },
+      "if": { "properties": { "state": { "const": "active" } } },
+      "then": {
+        "properties": { "reason": false, "since": false, "issue": false }
+      },
+      "else": { "required": ["reason", "since"] }
+    },
+    "provenance": {
+      "description": "Where the entry came from.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["added", "selection"],
+      "properties": {
+        "added": {
+          "description": "The date the entry was added, as YYYY-MM-DD.",
+          "$ref": "#/$defs/date"
+        },
+        "selection": {
+          "description": "How and why the workflow was chosen. No usernames or other personal data.",
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    }
+  },
+  "$defs": {
+    "names": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" }
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    }
+  }
+}
