@@ -14,6 +14,7 @@ No check needs a secret, so the checks run the same way on pull requests from fo
 | `workflows` | [actionlint](https://github.com/rhysd/actionlint) | Workflow files are valid, including the shell in `run:` steps (through shellcheck). Settings: `.github/actionlint.yaml` |
 | `editorconfig` | [editorconfig-checker](https://github.com/editorconfig-checker/editorconfig-checker) | Files follow `.editorconfig`: UTF-8, LF line endings, final newline, no trailing spaces, indentation. Settings: `.editorconfig-checker.json` |
 | `file-length` | [`scripts/check-file-length.sh`](../scripts/check-file-length.sh) | Every handwritten text file is at most 500 lines |
+| `corpus` | [check-jsonschema](https://check-jsonschema.readthedocs.io/) and [`scripts/check-corpus.sh`](../scripts/check-corpus.sh), which uses [yq](https://github.com/mikefarah/yq) | The conformance corpus: the schemas are valid JSON Schema, `corpus/features.yaml` and every entry match their schemas, and the rules across files hold (ids, feature ids, fixtures). See [corpus/README.md](../corpus/README.md) |
 
 A separate workflow, [`.github/workflows/scorecard.yml`](../.github/workflows/scorecard.yml), runs [OpenSSF Scorecard](https://scorecard.dev/) on each push to `main` and weekly. It publishes the results and uploads them to the repository's code scanning alerts. It doesn't run on pull requests.
 
@@ -30,15 +31,17 @@ editorconfig-checker              # editorconfig
 scripts/check-file-length.sh      # file-length
 ```
 
+The `corpus` check needs check-jsonschema and yq; [corpus/README.md](../corpus/README.md#validating-locally) gives the commands.
+
 The `links` check reads [lychee's configuration](../lychee.toml). Set `GITHUB_TOKEN` to avoid GitHub's rate limits; a token with no scopes is enough. The `--remap` option checks links to files on `main`, such as those in issue forms, against your checkout instead. A pull request can then link to a file or section that it adds.
 
-To install yamllint at the version CI uses: `pip install --require-hashes -r .github/requirements/yamllint.txt`.
+To install yamllint at the version CI uses: `pip install --require-hashes -r .github/requirements/yamllint.txt`. check-jsonschema installs the same way from `.github/requirements/check-jsonschema.txt`.
 
 ## Updating tool versions
 
 - **Actions** are pinned to full commit SHAs, with the version in a comment. [Dependabot](../.github/dependabot.yml) proposes updates weekly, as one pull request.
-- **actionlint and editorconfig-checker** are downloaded from their GitHub releases and checked against a SHA-256. To update one, change its URL and SHA-256 together in `ci.yml`. Take the SHA-256 from the release's checksums file.
-- **yamllint** is installed from `.github/requirements/yamllint.txt`, which pins every package by hash. Dependabot proposes updates weekly, as one pull request, and regenerates the file with `uv pip compile`. To update it by hand, change the version in `.github/requirements/yamllint.in`. Then, in that folder, run the `uv pip compile` command at the top of `yamllint.txt`.
+- **actionlint, editorconfig-checker and yq** are downloaded from their GitHub releases and checked against a SHA-256. To update one, change its URL and SHA-256 together in `ci.yml`. Take the SHA-256 from the release's checksums file (for yq, `checksums-bsd`).
+- **yamllint and check-jsonschema** are installed from `.github/requirements/yamllint.txt` and `.github/requirements/check-jsonschema.txt`, which pin every package by hash. Dependabot proposes updates weekly, as one pull request for both, and regenerates the files with `uv pip compile`. To update one by hand, change the version in its `.in` file in `.github/requirements/`. Then, in that folder, run the `uv pip compile` command at the top of its `.txt` file.
 - **lychee** is installed by lychee-action, which pins its own lychee version.
 
 Dependabot doesn't update the downloads. Check them when you update the actions.
@@ -49,7 +52,7 @@ Each exemption has a comment that says why it exists. Keep the lists short, and 
 
 ### File length
 
-`scripts/file-length-exemptions.txt` lists the files that may be over 500 lines. Only two kinds of file belong there: verbatim third-party texts, such as `LICENSE`, and generated files. Add one path or shell glob per line, with a comment above it saying what the file is. The script warns about entries that match no file; remove them.
+`scripts/file-length-exemptions.txt` lists the files that may be over 500 lines. Only two kinds of file belong there: verbatim third-party texts, such as `LICENSE`, and generated files, such as the census data and `check-jsonschema.txt`. Add one path or shell glob per line, with a comment above it saying what the file is. The script warns about entries that match no file; remove them.
 
 Any other file that grows past the limit must be split.
 
