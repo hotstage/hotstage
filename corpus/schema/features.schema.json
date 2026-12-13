@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hotstage conformance corpus feature vocabulary",
+  "description": "The format of corpus/features.yaml. See corpus/README.md. scripts/check-corpus.sh also checks that ids are unique and that census values are categories in tools/census/taxonomy.csv.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["features"],
+  "properties": {
+    "features": {
+      "description": "One item per feature.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/feature" }
+    }
+  },
+  "$defs": {
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "description", "census"],
+      "properties": {
+        "id": {
+          "description": "The feature's permanent id, in kebab-case. Entries list it in their features field.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 40
+        },
+        "description": {
+          "description": "One sentence that says when an entry has the feature.",
+          "type": "string",
+          "minLength": 10,
+          "pattern": "^[A-Z].*\\.$"
+        },
+        "census": {
+          "description": "The complaint census categories (tools/census/taxonomy.csv) that the feature relates to, most relevant first.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+        },
+        "syntax": {
+          "description": "The workflow keys that signal the feature, as paths in GitHub's workflow syntax. Absent when no key does, for example for behaviour inside run steps.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
