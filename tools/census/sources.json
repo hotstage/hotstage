@@ -1,0 +1,24 @@
+{
+  "comment": "Every query the census runs. collect.py reads this file; see README.md. Change it only together with a new collection date.",
+  "until": "2026-12-13T00:00:00Z",
+  "github": [
+    {"repo": "nektos/act", "why": "The most used local runner for GitHub Actions."},
+    {"repo": "actions-oss/act-cli", "why": "Fork of act, named in the unit brief. Low activity: last push 2026-03-01."},
+    {"repo": "ChristopherHX/github-act-runner", "why": "Self-hosted runner built on act's executor."},
+    {"repo": "ChristopherHX/runner.server", "why": "Local GitHub Actions server that runs the official runner."},
+    {"repo": "catthehacker/docker_images", "why": "The runner images most act users pull; its issues are about image drift and size."},
+    {"repo": "bahdotsh/wrkflw", "why": "Newer local runner for GitHub Actions, the most starred one after act."}
+  ],
+  "gitea": [
+    {"host": "gitea.com", "repo": "gitea/act", "why": "Gitea's fork of act, used by Gitea Actions."}
+  ],
+  "hn": [
+    {"tags": "story", "query": "nektos"},
+    {"tags": "comment", "query": "nektos"},
+    {"tags": "story", "query": "\"github actions\" locally"},
+    {"tags": "comment", "query": "\"github actions\" locally"},
+    {"tags": "story", "query": "act \"github actions\""},
+    {"tags": "comment", "query": "act \"github actions\""},
+    {"tags": "comment", "query": "run \"actions locally\""}
+  ]
+}
