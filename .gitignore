@@ -1,0 +1,37 @@
+# Language-neutral ignores only. Add language-specific entries once the
+# implementation language is chosen.
+
+# OS files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*~
+.directory
+.Trash-*
+
+# Editor and IDE folders and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.code-workspace
+.fleet/
+.zed/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Common build output and temporary folders
+build/
+dist/
+out/
+bin/
+tmp/
+*.log

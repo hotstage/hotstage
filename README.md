@@ -1,0 +1,28 @@
+# Hotstage
+
+A high-fidelity local runner for GitHub Actions workflows.
+
+**Status: early planning (pre-alpha).** No code exists yet and there is nothing to install. The goals below describe what we intend to build, not what works today.
+
+## Goals
+
+- **The official runner, unmodified.** Jobs run on GitHub's own Actions runner, not a reimplementation.
+- **A fresh VM per job.** Every job gets its own clean virtual machine, as on GitHub-hosted runners.
+- **Linux, macOS and Windows jobs.** All three job platforms, not just Linux containers.
+- **Measured parity.** How closely local runs match GitHub is measured by a conformance suite, never just claimed.
+- **A fidelity report on every run.** Each run tells you where it may differ from GitHub.
+
+## Links
+
+- Website: <https://hotstage.dev>
+- Licence: [Apache License 2.0](LICENSE)
+
+## Contributing
+
+Hotstage uses the [Developer Certificate of Origin](DCO) (DCO); there is no CLA. Every commit must be signed off to certify that you have the right to submit it under the project's licence:
+
+```sh
+git commit -s
+```
+
+This adds a `Signed-off-by: Your Name <you@example.com>` line to the commit message. Pull requests with commits that aren't signed off can't be merged.

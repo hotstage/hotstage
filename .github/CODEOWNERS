@@ -1,0 +1,4 @@
+# Code owners for hotstage/hotstage.
+# For now the only maintainer owns everything. Once more maintainers join,
+# this moves to a maintainers team (e.g. @hotstage/maintainers).
+* @thomasbernier97
