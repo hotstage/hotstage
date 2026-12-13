@@ -1,0 +1,25 @@
+# Dependabot keeps the actions used by the workflows up to date, including
+# the commit SHAs they are pinned to and the version comments next to them.
+# Reference: https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+#
+# Commit messages: Dependabot follows the style of the repository's history,
+# so subjects read "Bump <action> from <old> to <new>" (imperative, under 72
+# characters, no prefix), and it signs off its commits for the DCO check.
+
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Wait a week after a release before proposing it, so that a broken or
+    # compromised release is more likely to be caught first. Security
+    # updates are not delayed.
+    cooldown:
+      default-days: 7
+    # One pull request a week for all actions, instead of one per action.
+    groups:
+      github-actions:
+        patterns: ["*"]
