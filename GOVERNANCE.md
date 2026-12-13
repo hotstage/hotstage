@@ -145,7 +145,7 @@ A governance or policy change is a change to any of these:
 
 - [CHARTER.md](CHARTER.md), this document, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md), [LICENSE](LICENSE), [NOTICE](NOTICE) or [DCO](DCO);
 - the policy sections of [CONTRIBUTING.md](CONTRIBUTING.md): [Pull requests](CONTRIBUTING.md#pull-requests) and [Licensing](CONTRIBUTING.md#licensing) (the contribution requirements), [DCO sign-off](CONTRIBUTING.md#dco-sign-off), and [Using coding agents and AI tools](CONTRIBUTING.md#using-coding-agents-and-ai-tools);
-- the RFC and ADR process documents, `docs/rfcs/README.md` and `docs/adr/README.md`; or
+- the RFC and ADR process documents, [docs/rfcs/README.md](docs/rfcs/README.md) and [docs/adr/README.md](docs/adr/README.md); or
 - the repository's rulesets and security settings.
 
 Maintainers merge pull requests with rebase merges, so each commit lands on `main` as written.
@@ -164,7 +164,7 @@ These changes need an RFC (request for comments):
 
 If you're not sure whether a change needs an RFC, ask in an issue. A maintainer will decide.
 
-An RFC is a pull request that adds a document to the `docs/rfcs/` folder, using the template there. The folder and template are not in the repository yet. Until they are, propose an RFC as a GitHub issue whose title starts with "RFC:", and follow the same lifecycle.
+An RFC is a pull request that adds a document to the `docs/rfcs/` folder, using the template there. How to write, submit and follow an RFC is set out in [docs/rfcs/README.md](docs/rfcs/README.md).
 
 #### RFC lifecycle
 
@@ -176,7 +176,7 @@ An RFC is a pull request that adds a document to the `docs/rfcs/` folder, using 
    - **Rejected:** the change will not be made.
    - **Postponed:** a good idea, but not now. It may be proposed again later.
 
-The decision and its reasons are written into the RFC. Every RFC that reaches a decision is merged into `docs/rfcs/`, whatever the outcome, so the record stays in the repository. Until that folder exists, the RFC's issue is closed with the decision recorded in it. An author can withdraw an RFC at any time before the decision.
+The decision and its reasons are written into the RFC. Every RFC that reaches a decision is merged into `docs/rfcs/`, whatever the outcome, so the record stays in the repository. RFCs proposed as issues before that folder existed are handled as set out in [docs/rfcs/README.md](docs/rfcs/README.md#rfcs-proposed-as-issues). An author can withdraw an RFC at any time before the decision.
 
 An accepted RFC is a decision to make a change, not the change itself. The change is made in ordinary pull requests that link to the RFC.
 
@@ -315,7 +315,7 @@ Everyone in the project follows the [code of conduct](CODE_OF_CONDUCT.md). Maint
 The project communicates through:
 
 - **GitHub issues:** bugs, ideas, questions and plans.
-- **GitHub pull requests:** changes, and RFCs once the `docs/rfcs/` folder exists.
+- **GitHub pull requests:** changes, and [RFCs](docs/rfcs/README.md).
 - **RFCs:** significant changes, as set out in [Significant changes (RFCs)](#significant-changes-rfcs).
 
 Decisions are recorded there. A decision reached anywhere else is not final until it is recorded on GitHub, with its reasons.
