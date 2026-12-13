@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/hotstage/hotstage/security/advisories/new
+    about: Report vulnerabilities privately, through GitHub private vulnerability reporting. Never report a vulnerability in an issue.
+  - name: Report a code of conduct concern
+    url: https://github.com/hotstage/hotstage/blob/main/CODE_OF_CONDUCT.md#hotstage-reporting-and-enforcement
+    about: Report a possible breach of the code of conduct privately, as set out in CODE_OF_CONDUCT.md.
