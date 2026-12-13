@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.0"
+id: cli--cli--lint
+source:
+  owner: cli
+  repo: cli
+  commit: 402901daf95f1035868ff9b3ca73ed4e5a9c9e5c
+workflow: .github/workflows/lint.yml
+jobs: all
+trigger:
+  event: push
+  ref: refs/heads/trunk
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - event-filters
+  - permissions
+  - javascript-action
+  - setup-toolchain
+  - github-path
+  - cache
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - The push trigger has path filters, so the simulated push must change a Go file or another listed path, or the workflow doesn't run.
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: Example entry for the format (P0-10). A simple Linux workflow, two independent jobs, from a widely used Go project; it sets up Go, runs golangci-lint and a vulnerability check.
