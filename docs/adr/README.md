@@ -49,7 +49,7 @@ A maintainer may ask for an ADR on a pull request that makes a significant decis
 3. **Commit with a sign-off** (`git commit -s`), as set out in [CONTRIBUTING.md](../../CONTRIBUTING.md#dco-sign-off).
 4. **Open a pull request** titled `ADR NNNN: <title>`. Link the related RFC or issue in the description. A maintainer labels it [`kind/adr`](../../CONTRIBUTING.md#labels).
 5. **Answer review.** Update the ADR in the pull request.
-6. **On approval,** set `status: accepted`, set `date:` to the day of approval, list the `deciders:`, and add the ADR to the [index](#index). The pull request is then merged.
+6. **On approval,** set `status: accepted`, set `date:` to the day of approval, list the `deciders:`, and add the ADR to the [index](index.md). The pull request is then merged.
 
 If the decision is not accepted, the pull request is closed without merging, and its discussion is the record. Its number is not used.
 
@@ -88,7 +88,7 @@ To change a decision, write a new ADR that supersedes the old one:
 
 1. In the new ADR, set `supersedes:` to the old ADR's number and explain in "Context and problem" what has changed.
 2. In the same pull request, set the old ADR's `status: superseded`, its `superseded-by:` to the new number and its `date:` to the day of approval.
-3. Update both rows in the [index](#index).
+3. Update both rows in the [index](index.md).
 
 If the decision needs an RFC to change, that RFC must be accepted first.
 
@@ -96,9 +96,7 @@ To deprecate an ADR without replacing it, open a pull request that sets `status:
 
 ## Index
 
-| ADR | Title | Status | Date | Related RFC | Superseded by |
-| --- | --- | --- | --- | --- | --- |
-<!-- | [0001](0001-short-title.md) | Short title | accepted | 2027-01-15 | [0042](../rfcs/0042-short-title.md) | | -->
+The index of ADRs is in [index.md](index.md). It is updated in the pull request that adds an ADR or changes its status.
 
 ## Acknowledgements
 

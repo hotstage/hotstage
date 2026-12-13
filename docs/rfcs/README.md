@@ -151,13 +151,13 @@ To record the decision, a maintainer, or the author at a maintainer's request:
 1. **Writes the decision into the RFC,** in its "Decision" section: the outcome, the date, how it was reached (consensus, the result of a vote, or the founding maintainer's decision), and the reasons. Links the comment or vote where it was made.
 2. **Updates the front matter:** `status:` to `accepted`, `rejected` or `postponed`, and `decided:` to the date.
 3. **Numbers the RFC.** Its number is the pull request's number, written with four digits: pull request 42 becomes RFC 0042. Rename the file from `0000-short-title.md` to `0042-short-title.md`, and any supporting folder to match, and set `rfc:` to `"0042"`.
-4. **Updates the [index](#index):** moves the RFC from "Pending" to "Decided".
+4. **Updates the [index](index.md):** moves the RFC from "Pending" to "Decided".
 5. **Posts the decision** as a comment on the pull request, with a link to the "Decision" section, and removes the `status/final-comment-period` label.
 6. **Merges the pull request** with a rebase merge. Every RFC that reaches a decision is merged, whatever the outcome, so the record stays in the repository. Every commit, including the maintainer's, is signed off.
 
 A rejected or postponed RFC can be proposed again later in a new RFC. The new RFC links the earlier one and says what has changed since.
 
-**Withdrawing.** The author can withdraw an RFC at any time before the decision. Say so in a comment, with your reasons if you want to give them, and close the pull request. A maintainer adds it to the "Withdrawn" table in the [index](#index). A withdrawn RFC isn't merged; its pull request is the record.
+**Withdrawing.** The author can withdraw an RFC at any time before the decision. Say so in a comment, with your reasons if you want to give them, and close the pull request. A maintainer adds it to the "Withdrawn" table in the [index](index.md). A withdrawn RFC isn't merged; its pull request is the record.
 
 ## After the decision
 
@@ -176,40 +176,18 @@ An accepted RFC records a decision, so it isn't rewritten.
 
 - **Corrections that don't change the meaning,** such as typos, broken links and filling in the `tracking-issue:` field, are made in an ordinary pull request. A maintainer decides whether a change alters the meaning. If in doubt, it does.
 - **A change in substance needs a new RFC,** which goes through the whole process. If it replaces the old RFC entirely, it **supersedes** it. If it changes only part of it, it says which parts, and the old RFC stays accepted.
-- **When the new RFC is accepted,** its pull request also updates the old RFC: for a replacement, `status: superseded` and `superseded-by:` the new RFC's number; for a partial change, a note at the top of the old RFC that links to the new one. The new RFC's `supersedes:` field names the old one. Update the [index](#index) in the same pull request.
+- **When the new RFC is accepted,** its pull request also updates the old RFC: for a replacement, `status: superseded` and `superseded-by:` the new RFC's number; for a partial change, a note at the top of the old RFC that links to the new one. The new RFC's `supersedes:` field names the old one. Update the [index](index.md) in the same pull request.
 
 ## RFCs proposed as issues
 
 Before this folder existed, GOVERNANCE.md allowed an RFC to be proposed as a GitHub issue whose title starts with "RFC:", following the same lifecycle. Such an issue maps onto this process as follows.
 
 - **An issue that is still open** moves to a pull request. The author copies the template, fills it in from the issue, and links the issue in the `discussion:` field. Dates already reached in the issue carry over: if the issue was ready for discussion, set `discussion-started:` to that date, and if a final comment period had started, it continues. The issue is closed with a link to the pull request.
-- **An issue that was already decided** stays the record of that RFC. Its number is the issue's number. A maintainer adds it to the [index](#index), linking the issue.
+- **An issue that was already decided** stays the record of that RFC. Its number is the issue's number. A maintainer adds it to the [index](index.md), linking the issue.
 
 ## Index
 
-Live list of open RFCs: [pull requests labelled `kind/rfc`](https://github.com/hotstage/hotstage/pulls?q=is%3Apr+is%3Aopen+label%3Akind%2Frfc).
-
-### Pending
-
-RFCs in discussion or in their final comment period. A maintainer adds a row when an RFC enters discussion, and moves it to "Decided" when recording the decision.
-
-| Pull request | Title | Authors | Discussion started |
-| --- | --- | --- | --- |
-<!-- | [#42](https://github.com/hotstage/hotstage/pull/42) | Local OIDC issuer | @handle | 2027-01-04 | -->
-
-### Decided
-
-Accepted, rejected and postponed RFCs, and accepted RFCs that were later superseded.
-
-| RFC | Title | Status | Decided | Superseded by |
-| --- | --- | --- | --- | --- |
-<!-- | [0042](0042-local-oidc-issuer.md) | Local OIDC issuer | accepted | 2027-01-29 | | -->
-
-### Withdrawn
-
-| Pull request | Title | Withdrawn |
-| --- | --- | --- |
-<!-- | [#57](https://github.com/hotstage/hotstage/pull/57) | Short title | 2027-02-10 | -->
+The index of pending, decided and withdrawn RFCs is in [index.md](index.md). It is updated at the steps set out above.
 
 ## Acknowledgements
 
