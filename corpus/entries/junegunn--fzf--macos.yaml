@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.0"
+id: junegunn--fzf--macos
+source:
+  owner: junegunn
+  repo: fzf
+  commit: 9fe00e0d787d792deabfc246bb9b8a6aa94f8c04
+workflow: .github/workflows/macos.yml
+jobs: all
+trigger:
+  event: push
+  ref: refs/heads/master
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+features:
+  - event-filters
+  - permissions
+  - git-history
+  - javascript-action
+  - setup-toolchain
+  - github-path
+  - cache
+  - system-packages
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: Example entry for the format (P0-10). A single macOS job that sets up Go and Ruby, installs packages with Homebrew, and runs unit and integration tests under tmux, with full git history.

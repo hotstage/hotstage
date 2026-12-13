@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.0"
+id: brianc--node-postgres--ci
+source:
+  owner: brianc
+  repo: node-postgres
+  commit: 2a5850fb0db18f5e40a642bbb4a4743de412ab54
+workflow: .github/workflows/ci.yml
+jobs: all
+trigger:
+  event: push
+  ref: refs/heads/master
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - services
+  - timeouts
+  - permissions
+  - javascript-action
+  - setup-toolchain
+  - github-path
+  - cache
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: Example entry for the format (P0-10). A PostgreSQL service container on a published port, an 11-combination matrix built from include, and a job that needs another; the build job uses the psql client from the runner image.
