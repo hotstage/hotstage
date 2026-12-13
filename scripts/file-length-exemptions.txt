@@ -1,0 +1,17 @@
+# Files exempt from the 500-line limit checked by scripts/check-file-length.sh.
+#
+# Only two kinds of file may be listed here (CONTRIBUTING.md, "Pull
+# requests"):
+#   - verbatim third-party texts, which we must not split or reword; and
+#   - generated files, which nobody edits by hand.
+# Everything else that grows past the limit is split into smaller files.
+#
+# One path or shell glob per line, relative to the repository root. Say on
+# the line above each entry what it is and why it is exempt. Remove an entry
+# when its file goes away; the script warns about entries that match nothing.
+
+# Apache License 2.0, verbatim.
+LICENSE
+
+# Developer Certificate of Origin 1.1, verbatim.
+DCO
