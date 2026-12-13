@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: swiftyjson--swiftyjson--ci
+source:
+  owner: SwiftyJSON
+  repo: SwiftyJSON
+  commit: 3d2544101a03f22b2217d464dc7d359eeb86e159
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+features:
+  - javascript-action
+  - event-filters
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Swift package built and tested with xcrun swift on macOS."

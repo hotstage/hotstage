@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: npgsql--efcore-pg--build
+source:
+  owner: npgsql
+  repo: efcore.pg
+  commit: 047bc51c1526c833efe9f8963a320b3c188f96fa
+workflow: ".github/workflows/build.yml"
+jobs: [build]
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-26.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-2022]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - permissions
+  - background-steps
+  - step-outputs
+  - github-path
+  - javascript-action
+  - expression-functions
+  - event-filters
+  - oidc
+  - services
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The publish-ci and release jobs are left out: they push packages to MyGet and nuget.org."
+licence:
+  spdx: PostgreSQL
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). EF Core provider for PostgreSQL tested against five PostgreSQL versions: on Linux a PostGIS or PostgreSQL service whose image is chosen by an expression and published on a random port read back through job.services, on Windows an empty service image and PostgreSQL started in a background step while the build runs, then a wait-all step before the tests."

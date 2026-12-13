@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: fsprojects--paket--ci
+source:
+  owner: fsprojects
+  repo: Paket
+  commit: 3cee2be9e5db68b0c945bfbee3afbb8186b98dc3
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-26.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - shell-pwsh
+  - shell-cmd
+  - github-path
+  - javascript-action
+  - hash-files
+  - event-filters
+  - git-history
+  - artifacts
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). .NET package manager: formatting check, three Linux build and test variants from matrix include that export an extra variable, documentation, and a Windows build through build.cmd with the cmd shell, extra .NET runtimes installed from a script, and test results uploaded with always()."

@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: pumasai--summarytables-jl--ci
+source:
+  owner: PumasAI
+  repo: SummaryTables.jl
+  commit: f74b2a6a8665bd2fb5463cf828e6ddf6606bc6c2
+workflow: ".github/workflows/ci.yml"
+jobs: [test, readme]
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - reusable-workflow
+  - conditionals
+  - status-functions
+  - concurrency
+  - permissions
+  - custom-shell
+  - workflow-commands
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - expression-functions
+  - event-filters
+  - cache
+  - github-token-api
+  - oidc
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The docs job and the finalize job that needs it are left out: docs/make.jl builds and deploys the documentation with Documenter."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Julia package: tests through a local reusable workflow on the minimum and latest Julia on Linux and Windows with the julia-actions composite actions, and a README check through a second reusable workflow that installs Quarto and a Rust tool from a release."

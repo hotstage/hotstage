@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: libsdl-org--sdl-shadercross--main
+source:
+  owner: libsdl-org
+  repo: SDL_shadercross
+  commit: 2397ead46af80e99ee859d07738b06075d93f930
+workflow: ".github/workflows/main.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - run-defaults
+  - shell-pwsh
+  - shell-sh
+  - custom-shell
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - expression-functions
+  - git-submodules
+  - artifacts
+  - cache
+  - container-job
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: Zlib
+  file: LICENSE.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). C library built on Windows with MSVC and with MSYS2, whose shell comes from the matrix as msys2 {0} through defaults.run.shell, on Ubuntu, inside the Steam Linux runtime container from another registry, and on macOS as a universal binary; a local composite action downloads Ninja with PowerShell and caches it, and later steps run always() on earlier steps' outcomes."

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: dupitydumb--audion--build-ipa
+source:
+  owner: dupitydumb
+  repo: Audion
+  commit: c439449eec1ff33f832ca50b60f9fee267beae27
+workflow: ".github/workflows/build-ipa.yml"
+jobs: all
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/master"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+features:
+  - conditionals
+  - continue-on-error
+  - timeouts
+  - permissions
+  - workflow-commands
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - dispatch-inputs
+  - artifacts
+  - cache
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: GPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Tauri music player built as an unsigned iOS IPA on Apple silicon macOS: a local composite action sets up Node, a pinned Rust toolchain with an iOS target and a Rust cache, then the job patches Info.plist with PlistBuddy, edits the Xcode project from an inline Python heredoc and runs xcodebuild without code signing."

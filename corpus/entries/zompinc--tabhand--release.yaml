@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: zompinc--tabhand--release
+source:
+  owner: zompinc
+  repo: tabhand
+  commit: 98c42fb3e31427e49a65ba47c4ed554e61b6d044
+workflow: ".github/workflows/release.yml"
+jobs: [version, build, extension, android, notes-preview]
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - permissions
+  - shell-pwsh
+  - custom-shell
+  - workflow-commands
+  - step-outputs
+  - github-env
+  - github-path
+  - step-summary
+  - javascript-action
+  - composite-action
+  - event-filters
+  - local-run-guard
+  - git-history
+  - artifacts
+  - cache
+  - secrets
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: [AZURE_SIGNER_CLIENT_SECRET, AZURE_TENANT_ID, AZURE_SIGNER_CLIENT_ID, TRUSTED_SIGNING_ENDPOINT, TRUSTED_SIGNING_ACCOUNT, TRUSTED_SIGNING_CERTIFICATE_PROFILE, ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD]
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "Every secret is optional on a pull request: Windows signing is skipped when the signing secret is empty, and an unsigned Android build is allowed."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Pull-request path of a release workflow that guards cache and Gradle steps with !env.ACT, the guard users add for local runners. Rust cross-builds with Zig, an Android build with the SDK's sdkmanager, a browser extension, and a step summary. The publishing and Firefox signing jobs are left out."

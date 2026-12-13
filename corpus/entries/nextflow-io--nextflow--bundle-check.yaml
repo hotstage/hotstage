@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: nextflow-io--nextflow--bundle-check
+source:
+  owner: nextflow-io
+  repo: nextflow
+  commit: 148551893f5e38bb6de2c52b1f3ab3865ea55e19
+workflow: ".github/workflows/bundle-check.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [macos-15]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [ubuntu-24.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+features:
+  - reusable-workflow
+  - conditionals
+  - concurrency
+  - permissions
+  - step-outputs
+  - github-env
+  - github-path
+  - step-summary
+  - javascript-action
+  - expression-functions
+  - event-payload
+  - event-filters
+  - artifacts
+  - variables
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: [NXF_BUNDLE_JRE_VERSION]
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The NXF_BUNDLE_JRE_VERSION variable is optional: when it is empty the latest Temurin 25 runtime is used."
+licence:
+  spdx: Apache-2.0
+  file: COPYING
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Pull-request check that calls a local reusable workflow with an input from a repository variable: one job resolves a Java runtime with Gradle and passes it on through outputs, then a matrix on Linux x64 and arm64 and macOS builds a bundled distribution and runs workflow tests with it."

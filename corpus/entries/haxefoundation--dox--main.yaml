@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: haxefoundation--dox--main
+source:
+  owner: HaxeFoundation
+  repo: dox
+  commit: 3ef9fb960a6101895cc99c7d30862665490f7470
+workflow: ".github/workflows/main.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-controls
+  - conditionals
+  - run-defaults
+  - github-path
+  - javascript-action
+  - event-filters
+  - local-run-guard
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+licence:
+  spdx: MIT
+  file: LICENSE.md
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Haxe documentation generator built for many targets on Linux and Windows with bash as the default shell: Node, Python, PHP and Java set up by actions, Haxe nightly and the .haxerc version in the matrix, and a PHP setup env value that switches on env.ACT."

@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: chef--chef--func-spec
+source:
+  owner: chef
+  repo: chef
+  commit: 4c7f14ecb084714c0aac744d72eed45fd3572c0d
+workflow: ".github/workflows/func_spec.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [ubuntu-24.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-2022]
+    os: windows
+    arch: x64
+    runner-type: standard
+  - labels: [windows-2025]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - matrix
+  - matrix-include-exclude
+  - dynamic-matrix
+  - matrix-controls
+  - conditionals
+  - timeouts
+  - concurrency
+  - permissions
+  - shell-pwsh
+  - shell-powershell
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - expression-functions
+  - event-filters
+  - container-job
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The functional tests change the runner machine itself: they manage packages, users and services, configure WinRM on Windows and run as root on macOS."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Ruby configuration-management tool whose functional tests run on Linux, Windows and macOS, and inside privileged Rocky and Debian container jobs on x64 and arm64 whose image tags come from another job's outputs; Ruby is installed with rbenv inside the containers."

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: k1tbyte--wand-enhancer--validate-release-metadata
+source:
+  owner: k1tbyte
+  repo: Wand-Enhancer
+  commit: e8aecad4f9ea26c3820dfebda6371c6fef0f3035
+workflow: ".github/workflows/validate-release-metadata.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - permissions
+  - shell-pwsh
+  - javascript-action
+  - event-filters
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: Apache-2.0
+  file: LICENSE.md
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). A PowerShell script checks that the version and changelog agree, in a shell: pwsh step on Windows."

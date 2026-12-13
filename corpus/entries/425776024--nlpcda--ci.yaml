@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: 425776024--nlpcda--ci
+source:
+  owner: "425776024"
+  repo: nlpcda
+  commit: e7ec0c7ca78521d9761cac665f391d2b0e1fc8cd
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - permissions
+  - shell-pwsh
+  - shell-python
+  - github-path
+  - javascript-action
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Python package tested on five Python versions on Linux plus Windows and macOS added by matrix include, with the tests run from a shell: python step outside the source tree, and a packaging job with ruff, build and twine check."

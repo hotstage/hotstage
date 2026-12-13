@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: danielgavin--ols--release
+source:
+  owner: DanielGavin
+  repo: ols
+  commit: 9ac67ef71176477798ce19af9fbbd6a795b64a99
+workflow: ".github/workflows/release.yml"
+jobs: [dist-arm64-darwin, dist-x86_64-darwin, dist-x86_64-unknown-linux-gnu, dist-arm64-unknown-linux-gnu, dist-x86_64-pc-windows-msvc]
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/master"
+platforms:
+  - labels: [macos-15-intel]
+    os: macos
+    arch: x64
+    runner-type: standard
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - conditionals
+  - timeouts
+  - shell-pwsh
+  - shell-cmd
+  - github-env
+  - github-path
+  - javascript-action
+  - docker-action
+  - local-action
+  - expression-functions
+  - artifacts
+  - github-token-api
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The publish job is left out: it creates a GitHub release through a local Docker action. The Windows job calls a Visual Studio 2019 vcvars64.bat path that current images may not have."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Odin language server built for five targets: Apple silicon and Intel macOS with Homebrew LLVM, Linux x64 and an arm64 cross-build with apt LLVM, and Windows with cmd steps and GITHUB_ENV written from PowerShell; every job uses actions/checkout@v1, which is a runner plugin rather than a JavaScript action."

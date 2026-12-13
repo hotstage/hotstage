@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: ruvnet--qudag--ci
+source:
+  owner: ruvnet
+  repo: QuDAG
+  commit: b53466814554737c93f916d458783f7dff6c8acd
+workflow: ".github/workflows/ci.yml"
+jobs: [build, dag-consensus-tests, docker, lint, network-tests, quantum-crypto-tests, security, test, wasm-build]
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-15]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-24.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - continue-on-error
+  - run-defaults
+  - shell-pwsh
+  - custom-shell
+  - workflow-commands
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - hash-files
+  - event-filters
+  - artifacts
+  - cache
+  - github-token-api
+  - docker-in-job
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Rust project with a stable and nightly test matrix on three operating systems, release binaries cross-built for Linux x64 and arm64, macOS and Windows, a wasm-pack build tested in Node, and a Docker image built without pushing, with the cache in GitHub's cache service. The coverage job, which uploads to Codecov, is left out."

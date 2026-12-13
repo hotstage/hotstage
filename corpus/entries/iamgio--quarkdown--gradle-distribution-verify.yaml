@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: iamgio--quarkdown--gradle-distribution-verify
+source:
+  owner: iamgio
+  repo: quarkdown
+  commit: 890a7a16dcc5ddfb8cd3625346112bf51eab232b
+workflow: ".github/workflows/gradle-distribution-verify.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-24.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - shell-pwsh
+  - shell-powershell
+  - shell-cmd
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - event-filters
+  - artifacts
+  - cache
+  - github-token-api
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The verify jobs remove the runner's preinstalled Java and strip the tool cache from PATH before testing the bundled runtime."
+licence:
+  spdx: GPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). A Kotlin tool builds per-platform distributions with a Gradle cache action, then a matrix on Linux x64 and arm64, macOS and Windows downloads the artifact, removes the preinstalled Java, and runs the bundled launcher through bash, Windows PowerShell and cmd."

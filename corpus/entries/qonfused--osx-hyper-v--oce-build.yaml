@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: qonfused--osx-hyper-v--oce-build
+source:
+  owner: Qonfused
+  repo: OSX-Hyper-V
+  commit: 05a6922e2c7cafe96c208babd527df1a57e61fac
+workflow: ".github/workflows/oce-build.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - conditionals
+  - status-functions
+  - timeouts
+  - concurrency
+  - shell-pwsh
+  - shell-sh
+  - step-outputs
+  - javascript-action
+  - hash-files
+  - event-filters
+  - artifacts
+  - github-token-api
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+licence:
+  spdx: BSD-3-Clause
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). OpenCore EFI build on Windows: a PowerShell build script with GH_TOKEN, a validator whose output is searched with Select-String, and a POSIX sh step that writes a hashFiles value to GITHUB_OUTPUT and archives with tar.exe; the push path filters start with negated patterns."

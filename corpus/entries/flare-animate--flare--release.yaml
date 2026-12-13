@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: flare-animate--flare--release
+source:
+  owner: Flare-Animate
+  repo: Flare
+  commit: a18232bb546f3fa73d90261f0a4c781ee5ed019b
+workflow: ".github/workflows/release.yml"
+jobs: [assemble, build, version]
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [macos-15]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [macos-15-intel]
+    os: macos
+    arch: x64
+    runner-type: standard
+  - labels: [ubuntu-22.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [ubuntu-22.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+  - labels: [windows-11-arm]
+    os: windows
+    arch: arm64
+    runner-type: standard
+  - labels: [windows-2022]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - reusable-workflow
+  - conditionals
+  - status-functions
+  - continue-on-error
+  - concurrency
+  - permissions
+  - shell-pwsh
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - event-filters
+  - git-history
+  - git-submodules
+  - artifacts
+  - cache
+  - secrets
+  - github-token-api
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: [DISCORD_APP_ID]
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The build job reads the DISCORD_APP_ID secret as a build setting; without it the build is expected to work but the value is empty."
+licence:
+  spdx: BSD-3-Clause
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Pull-request path of a release pipeline: a local reusable workflow builds and packages a Rust desktop app on six platforms, with submodules, full history, Linux packages, a Flatpak, a Windows MSI, rust-cache and artifacts passed between jobs. The job that publishes the release is left out."

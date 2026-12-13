@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: iftech--nim-libp2p--daily-test-all-latest-deps
+source:
+  owner: iftech
+  repo: nim-libp2p
+  commit: 4eff02c127b7a1dc4cd768c2428c539e6990640e
+workflow: ".github/workflows/daily_test_all_latest_deps.yml"
+jobs: all
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-22.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-2022]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - reusable-workflow
+  - conditionals
+  - continue-on-error
+  - concurrency
+  - permissions
+  - shell-pwsh
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - expression-functions
+  - event-payload
+  - event-filters
+  - git-submodules
+  - cache
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The Windows jobs try to turn off Defender's real-time scanning, and carry on if they can't."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE-APACHEv2
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Networking library tested through a local reusable workflow with the latest dependencies: Nim releases and devel on Linux with gcc 13 and 14 and on Windows with clang and with MSYS2, where the job's default shell comes from the matrix, including msys2 {0}; a local composite action passes that shell on to its steps. Run by hand, because on a pull request the job needs a label."

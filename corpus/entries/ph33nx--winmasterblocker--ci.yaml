@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: ph33nx--winmasterblocker--ci
+source:
+  owner: ph33nx
+  repo: WinMasterBlocker
+  commit: 242e21ffec88071ce8e937c1eee02c0cd91b2a18
+workflow: ".github/workflows/ci.yml"
+jobs: [lint, integration]
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - concurrency
+  - permissions
+  - shell-pwsh
+  - shell-cmd
+  - github-env
+  - javascript-action
+  - event-filters
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The release job is left out: it creates a GitHub release."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Batch file checked by bash scripts on Linux, then a Windows integration run that stages a fake directory tree in pwsh, writes GITHUB_ENV, runs the .bat in a cmd step and checks its transcript in pwsh."

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: flycheck--flycheck--test
+source:
+  owner: flycheck
+  repo: flycheck
+  commit: 246857406d3f1b95fe96b8822928599b0295acca
+workflow: ".github/workflows/test.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - continue-on-error
+  - timeouts
+  - concurrency
+  - permissions
+  - shell-pwsh
+  - github-path
+  - javascript-action
+  - composite-action
+  - hash-files
+  - event-filters
+  - cache
+  - github-token-api
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: GPL-3.0
+  file: COPYING
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Emacs package tested on three Emacs releases and a snapshot across Linux, macOS and Windows, with continue-on-error taken from the matrix for the snapshot and Emacs installed by composite actions that call other actions from moving branches."

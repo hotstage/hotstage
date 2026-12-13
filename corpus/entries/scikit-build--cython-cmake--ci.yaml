@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: scikit-build--cython-cmake--ci
+source:
+  owner: scikit-build
+  repo: cython-cmake
+  commit: acabd9e5780fd4030e10c6919c8c4b77036b93cb
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - timeouts
+  - concurrency
+  - permissions
+  - shell-pwsh
+  - github-path
+  - javascript-action
+  - composite-action
+  - expression-functions
+  - hash-files
+  - event-filters
+  - git-history
+  - cache
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). CMake helper for Cython tested on Python 3.10 to the 3.15 pre-release, free-threaded builds and PyPy across three operating systems, with matrix-chosen CMake versions, pre-commit, and a final job that judges toJSON(needs) with a composite action."

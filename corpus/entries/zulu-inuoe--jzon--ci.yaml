@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: zulu-inuoe--jzon--ci
+source:
+  owner: Zulu-Inuoe
+  repo: jzon
+  commit: 18959fbef1af5dde022f45f91c24f94e99e6abcb
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/develop"
+platforms:
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - conditionals
+  - shell-pwsh
+  - shell-cmd
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - event-filters
+  - cache
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Common Lisp JSON library tested on Windows: SBCL installed from an MSI with PowerShell, GITHUB_ENV and GITHUB_PATH written with Out-File, two caches that share one key, and tests run from cmd steps; it still uses checkout@v2 and cache@v3."

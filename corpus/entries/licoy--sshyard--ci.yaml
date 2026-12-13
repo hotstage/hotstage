@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: licoy--sshyard--ci
+source:
+  owner: Licoy
+  repo: sshyard
+  commit: 239ecbb2c8027a9775aeb76fa4f2db74173b19dd
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-24.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-11-arm]
+    os: windows
+    arch: arm64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - timeouts
+  - concurrency
+  - permissions
+  - run-defaults
+  - shell-pwsh
+  - workflow-commands
+  - step-outputs
+  - github-path
+  - javascript-action
+  - expression-functions
+  - hash-files
+  - event-payload
+  - event-filters
+  - artifacts
+  - cache
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+licence:
+  spdx: AGPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Go project whose plan job decides from the push payload's head commit message whether later jobs run, passing outputs on; a build matrix with an array value joined in names and scripts, on Linux and Windows x64 and arm64 and macOS, with NSIS cached on Windows."

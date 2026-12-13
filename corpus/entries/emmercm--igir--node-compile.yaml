@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: emmercm--igir--node-compile
+source:
+  owner: emmercm
+  repo: igir
+  commit: a0bce1c0a33b25b344263a06612cff837b0d6ee9
+workflow: ".github/workflows/node-compile.yml"
+jobs: [compile-status-check, node-compile, path-filter]
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [macos-15-intel]
+    os: macos
+    arch: x64
+    runner-type: standard
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-24.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-11-arm]
+    os: windows
+    arch: arm64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - timeouts
+  - concurrency
+  - permissions
+  - shell-pwsh
+  - step-outputs
+  - github-env
+  - github-path
+  - step-summary
+  - javascript-action
+  - docker-action
+  - composite-action
+  - local-action
+  - expression-functions
+  - hash-files
+  - artifacts
+  - cache
+  - docker-in-job
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The node-compile job runs only if the pull request changes one of the paths the path-filter job lists; otherwise it is skipped."
+licence:
+  spdx: GPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Six platforms in one include-only matrix, including Linux, Windows and macOS on arm64; a local Docker action that runs docker run on the host's Docker socket with fixed runner paths; Bun and Node toolchains, cache, artifacts and the alls-green status check. The release upload job is left out."

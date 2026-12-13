@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: snowdreamtech--frp--ci
+source:
+  owner: snowdreamtech
+  repo: frp
+  commit: 205b60d08786d369f984f6a0c4ed2a29e16eb8af
+workflow: ".github/workflows/ci.yml"
+jobs: [dependency-review, lint, test]
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-controls
+  - conditionals
+  - timeouts
+  - concurrency
+  - permissions
+  - environments
+  - shell-sh
+  - github-path
+  - javascript-action
+  - hash-files
+  - event-filters
+  - cache
+  - secrets
+  - github-token-api
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "Every read of WORKFLOW_SECRET falls back to GITHUB_TOKEN through a logical or, so the entry runs without it."
+    - "The audit job is left out: it uploads SARIF results to code scanning."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Shell scripts linted and tested on Linux, macOS and Windows through a tool manager installed by an action, after a dependency review on pull requests; jobs use a deployment environment, per-job concurrency groups with the matrix OS, and the POSIX sh shell on every platform."
