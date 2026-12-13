@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.0"
+schema-version: "1.1"
 id: brianc--node-postgres--ci
 source:
   owner: brianc

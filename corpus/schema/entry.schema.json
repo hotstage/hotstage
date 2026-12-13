@@ -1,19 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Hotstage conformance corpus entry",
-  "description": "One real public workflow, pinned to a commit, in format version 1. See corpus/README.md for the full reference. scripts/check-corpus.sh checks what a schema can't: the id against the file name and source, unique ids, feature ids against corpus/features.yaml, and that payload fixtures exist.",
+  "description": "One real public workflow, pinned to a commit, in format version 1. See corpus/README.md for the full reference. scripts/check-corpus.sh checks what a schema can't: the id against the file name, source, workflow and variant, unique ids, feature ids against corpus/features.yaml, and that payload fixtures exist.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema-version", "id", "source", "workflow", "jobs", "trigger", "platforms", "features", "requirements", "licence", "status", "provenance"],
+  "if": { "required": ["variant"] },
+  "then": {
+    "properties": { "schema-version": { "not": { "const": "1.0" } } }
+  },
   "properties": {
     "schema-version": {
       "description": "The format version the entry is written in, as MAJOR.MINOR. A reader for version 1.N reads every entry from 1.0 to 1.N.",
-      "enum": ["1.0"]
+      "enum": ["1.0", "1.1"]
     },
     "id": {
-      "description": "The entry's permanent id: owner, repository and workflow file name without its extension, each lowercased with every run of other characters than a-z and 0-9 replaced by one hyphen, joined by two hyphens. The entry's file is corpus/entries/<id>.yaml.",
+      "description": "The entry's permanent id: owner, repository and workflow file name without its extension, each lowercased with every run of other characters than a-z and 0-9 replaced by one hyphen, joined by two hyphens, then two hyphens and the variant if the entry has one. The entry's file is corpus/entries/<id>.yaml.",
       "type": "string",
-      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*$",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*(--[a-z0-9]+(-[a-z0-9]+)*)?$",
       "maxLength": 200
     },
     "source": {
@@ -44,6 +48,12 @@
       "description": "The workflow file's path within the repository.",
       "type": "string",
       "pattern": "^\\.github/workflows/[^/]+\\.ya?ml$"
+    },
+    "variant": {
+      "description": "Optional, from format 1.1. Tells apart several entries for the same workflow, for example with different events or job subsets: lowercase letters and digits in hyphen-separated words. It is the last part of the id.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 40
     },
     "jobs": {
       "description": "The jobs the entry covers: all, or a list of job ids as they appear under jobs: in the workflow.",

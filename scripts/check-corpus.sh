@@ -13,7 +13,7 @@
 #   - every census value in corpus/features.yaml is a category in
 #     tools/census/taxonomy.csv;
 #   - every file in corpus/entries/ is named <id>.yaml, from its own id;
-#   - every id is the one derived from its source and workflow;
+#   - every id is the one derived from its source, workflow and variant;
 #   - entry ids are unique;
 #   - every feature an entry lists is in corpus/features.yaml; and
 #   - every payload fixture an entry names exists.
@@ -95,7 +95,8 @@ declare -A seen_ids=()
 if ((${#entry_files[@]} > 0)); then
   # One yq process reads every entry: one line per file. Tabs are
   # whitespace to read, so empty fields would merge: yq writes "-" instead.
-  while IFS=$'\t' read -r path id owner repo workflow payload entry_features; do
+  while IFS=$'\t' read -r path id owner repo workflow variant payload \
+    entry_features; do
     name=${path##*/}
     if [[ $name != "$id.yaml" ]]; then
       problem "$path" "file name doesn't match id \"$id\"; name it $id.yaml"
@@ -105,8 +106,11 @@ if ((${#entry_files[@]} > 0)); then
     stem=${stem%.yaml}
     stem=${stem%.yml}
     expected="$(normalise "$owner")--$(normalise "$repo")--$(normalise "$stem")"
+    # From format 1.1, an optional variant tells apart several entries for
+    # one workflow. The schema keeps it to the characters an id part allows.
+    if [[ $variant != - ]]; then expected+="--$variant"; fi
     if [[ $id != "$expected" ]]; then
-      problem "$path" "id \"$id\" should be \"$expected\", from its source and workflow"
+      problem "$path" "id \"$id\" should be \"$expected\", from its source, workflow and variant"
     fi
 
     if [[ -n ${seen_ids[$id]:-} ]]; then
@@ -127,7 +131,7 @@ if ((${#entry_files[@]} > 0)); then
       problem "$path" "payload fixture corpus/$payload doesn't exist"
     fi
   done < <("$yq" -r '[filename, .id, .source.owner, .source.repo, .workflow,
-      (.trigger.payload // "-"),
+      (.variant // "-"), (.trigger.payload // "-"),
       ((.features // []) | join(" ") | sub("^$"; "-"))] | @tsv' \
     "${entry_files[@]}")
 fi
