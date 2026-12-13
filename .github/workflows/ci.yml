@@ -1,0 +1,143 @@
+# Baseline checks for every pull request and every push to main.
+# Each job's name is a status check; see docs/ci.md before renaming one.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Every job only reads the repository. No job needs a secret, so the checks
+# run the same way on pull requests from forks.
+permissions:
+  contents: read
+
+# No job uses the Actions cache, so block all access to it.
+cache-mode: none
+
+# A new push to a pull request cancels the run it supersedes. Runs on main
+# are not cancelled, so that every commit on main gets a result.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  markdown:
+    name: markdown
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Settings are in .markdownlint-cli2.jsonc.
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7  # v25.1.0
+        with:
+          globs: "**/*.md"
+
+  links:
+    name: links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Settings are in lychee.toml. The remap checks links to files on this
+      # repository's main branch against this checkout instead, so a pull
+      # request can link to a file or section that it adds.
+      - name: Check links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8  # v2.9.0
+        with:
+          args: >-
+            --no-progress
+            --remap '^https?://github\.com/hotstage/hotstage/(?:blob|tree)/main/(.*)$ file://${{ github.workspace }}/$1'
+            .
+          fail: true
+
+  yaml:
+    name: yaml
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install yamllint
+        run: |
+          python3 -m venv "$RUNNER_TEMP/yamllint"
+          "$RUNNER_TEMP/yamllint/bin/pip" install --quiet --disable-pip-version-check \
+            --require-hashes --only-binary :all: \
+            -r .github/requirements/yamllint.txt
+
+      # Settings are in .yamllint.yml.
+      - name: Lint YAML
+        run: '"$RUNNER_TEMP/yamllint/bin/yamllint" --strict --format github .'
+
+  workflows:
+    name: workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # To update actionlint, change both lines: the release archive and the
+    # SHA-256 for it from that release's checksums file.
+    env:
+      ACTIONLINT_URL: https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install actionlint
+        run: |
+          archive="$RUNNER_TEMP/actionlint.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$archive" "$ACTIONLINT_URL"
+          echo "${ACTIONLINT_SHA256}  $archive" | sha256sum --check --strict -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
+
+      # Settings are in .github/actionlint.yaml. actionlint also runs
+      # shellcheck, which the runner image provides, on every run: step.
+      - name: Lint workflows
+        run: '"$RUNNER_TEMP/actionlint" -color'
+
+  editorconfig:
+    name: editorconfig
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # To update editorconfig-checker, change both lines: the release archive
+    # and the SHA-256 for it from that release's checksums file.
+    env:
+      EC_URL: https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v4.0.2/editorconfig-checker-linux-amd64.tar.gz
+      EC_SHA256: 44efaef3ed14c6ab52eb87481d78e5e5c204796dccf26e2f4598a61ba17f8003
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install editorconfig-checker
+        run: |
+          archive="$RUNNER_TEMP/ec.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$archive" "$EC_URL"
+          echo "${EC_SHA256}  $archive" | sha256sum --check --strict -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" editorconfig-checker
+
+      # Settings are in .editorconfig and .editorconfig-checker.json.
+      - name: Check files against .editorconfig
+        run: '"$RUNNER_TEMP/editorconfig-checker"'
+

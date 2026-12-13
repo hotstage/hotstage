@@ -1,0 +1,33 @@
+// markdownlint-cli2 configuration. See docs/ci.md.
+// Rules: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+{
+  "config": {
+    "default": true,
+
+    // Documents put each paragraph on one line, so line length is not
+    // limited.
+    "MD013": false,
+
+    // The Contributor Covenant text in CODE_OF_CONDUCT.md is kept verbatim
+    // and separates its sections with two blank lines. Three or more are
+    // still an error.
+    "MD012": { "maximum": 2 },
+
+    // GitHub links bare URLs and email addresses, and the documents use
+    // bare email addresses such as security@hotstage.dev.
+    "MD034": false,
+
+    // Inline HTML is an error, except <short>: SECURITY.md writes
+    // "<short summary>" as a placeholder, which GitHub drops when it
+    // renders the page. Remove this exception once SECURITY.md escapes it.
+    "MD033": { "allowed_elements": ["short"] },
+
+    // The `title` field in RFC and ADR front matter is metadata, not a
+    // heading, so it doesn't count as the document's first heading.
+    "MD025": { "front_matter_title": "" },
+    "MD041": { "front_matter_title": "" }
+  },
+
+  "globs": ["**/*.md"],
+  "gitignore": true
+}
