@@ -39,5 +39,5 @@ Otherwise write "None".
 - [ ] Every commit is signed off ([DCO](https://github.com/hotstage/hotstage/blob/main/CONTRIBUTING.md#dco-sign-off)).
 - [ ] Documentation affected by the change is updated.
 - [ ] Every handwritten file is at most 500 lines.
-- [ ] Commits and this description have no tool attribution ([policy](https://github.com/hotstage/hotstage/blob/main/CONTRIBUTING.md#using-coding-agents-and-ai-tools)).
+- [ ] Commits and this description have no automated tool attribution ([policy](https://github.com/hotstage/hotstage/blob/main/CONTRIBUTING.md#using-coding-agents-and-ai-tools)).
 - [ ] The pull request contains no unrelated changes.
