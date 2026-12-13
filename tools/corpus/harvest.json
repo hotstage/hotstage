@@ -1,0 +1,357 @@
+{
+  "$comment": "Every query and setting of the corpus v1 harvest. See tools/corpus/README.md. Changing anything here changes the harvest: record why in docs/research/corpus-v1.md.",
+  "harvested": "2026-12-13",
+  "active_since": "2025-12-13",
+  "max_workflow_lines": 400,
+  "max_jobs": 30,
+  "per_repo": 2,
+  "per_owner": 5,
+  "entries": 200,
+  "code_search": {
+    "qualifiers": "path:.github/workflows",
+    "per_page": 100,
+    "queries": [
+      {
+        "id": "os-windows",
+        "q": "\"runs-on: windows-latest\"",
+        "pages": 1
+      },
+      {
+        "id": "os-windows-2025",
+        "q": "\"windows-2025\"",
+        "pages": 1
+      },
+      {
+        "id": "os-macos",
+        "q": "\"runs-on: macos-latest\"",
+        "pages": 1
+      },
+      {
+        "id": "os-macos-15",
+        "q": "\"macos-15\"",
+        "pages": 1
+      },
+      {
+        "id": "os-macos-intel",
+        "q": "\"macos-15-intel\"",
+        "pages": 1
+      },
+      {
+        "id": "os-linux-arm",
+        "q": "\"ubuntu-24.04-arm\"",
+        "pages": 2
+      },
+      {
+        "id": "os-windows-arm",
+        "q": "\"windows-11-arm\"",
+        "pages": 1
+      },
+      {
+        "id": "os-matrix",
+        "q": "\"os: [ubuntu-latest, windows-latest, macos-latest]\"",
+        "pages": 1
+      },
+      {
+        "id": "shell-cmd",
+        "q": "\"shell: cmd\"",
+        "pages": 1
+      },
+      {
+        "id": "shell-powershell",
+        "q": "\"shell: powershell\"",
+        "pages": 1
+      },
+      {
+        "id": "shell-pwsh",
+        "q": "\"shell: pwsh\"",
+        "pages": 1
+      },
+      {
+        "id": "shell-python",
+        "q": "\"shell: python\"",
+        "pages": 2
+      },
+      {
+        "id": "shell-sh",
+        "q": "\"shell: sh\"",
+        "pages": 1
+      },
+      {
+        "id": "custom-shell",
+        "q": "\"shell:\" \"{0}\"",
+        "pages": 2
+      },
+      {
+        "id": "run-defaults",
+        "q": "\"defaults:\" \"working-directory:\"",
+        "pages": 1
+      },
+      {
+        "id": "background-steps",
+        "q": "\"background: true\"",
+        "pages": 2
+      },
+      {
+        "id": "wait-all",
+        "q": "\"wait-all\"",
+        "pages": 1
+      },
+      {
+        "id": "step-summary",
+        "q": "\"GITHUB_STEP_SUMMARY\"",
+        "pages": 1
+      },
+      {
+        "id": "add-matcher",
+        "q": "\"::add-matcher::\"",
+        "pages": 1
+      },
+      {
+        "id": "github-env",
+        "q": "\"GITHUB_ENV\"",
+        "pages": 1
+      },
+      {
+        "id": "github-path",
+        "q": "\"GITHUB_PATH\"",
+        "pages": 1
+      },
+      {
+        "id": "job-outputs",
+        "q": "\"outputs:\" \"needs.\" \"outputs.\"",
+        "pages": 1
+      },
+      {
+        "id": "docker-uses",
+        "q": "\"uses: docker://\"",
+        "pages": 2
+      },
+      {
+        "id": "local-action",
+        "q": "\"uses: ./.github/actions\"",
+        "pages": 1
+      },
+      {
+        "id": "reusable-local",
+        "q": "\"uses: ./.github/workflows/\"",
+        "pages": 1
+      },
+      {
+        "id": "dynamic-matrix",
+        "q": "\"fromJSON(needs.\"",
+        "pages": 2
+      },
+      {
+        "id": "hash-files",
+        "q": "\"hashFiles(\"",
+        "pages": 1
+      },
+      {
+        "id": "dispatch-inputs",
+        "q": "\"workflow_dispatch:\" \"inputs:\" \"inputs.\"",
+        "pages": 1
+      },
+      {
+        "id": "event-payload",
+        "q": "\"github.event.pull_request\"",
+        "pages": 1
+      },
+      {
+        "id": "act-guard",
+        "q": "\"env.ACT\"",
+        "pages": 2
+      },
+      {
+        "id": "act-guard-actor",
+        "q": "\"nektos/act\"",
+        "pages": 1
+      },
+      {
+        "id": "git-lfs",
+        "q": "\"lfs: true\"",
+        "pages": 2
+      },
+      {
+        "id": "git-submodules",
+        "q": "\"submodules: recursive\"",
+        "pages": 1
+      },
+      {
+        "id": "git-history",
+        "q": "\"fetch-depth: 0\"",
+        "pages": 1
+      },
+      {
+        "id": "artifacts",
+        "q": "\"actions/download-artifact\"",
+        "pages": 1
+      },
+      {
+        "id": "cache",
+        "q": "\"actions/cache@\"",
+        "pages": 1
+      },
+      {
+        "id": "variables",
+        "q": "\"${{ vars.\"",
+        "pages": 2
+      },
+      {
+        "id": "oidc",
+        "q": "\"id-token: write\"",
+        "pages": 1
+      },
+      {
+        "id": "environments",
+        "q": "\"environment:\" \"runs-on:\" \"pull_request\"",
+        "pages": 1
+      },
+      {
+        "id": "services",
+        "q": "\"services:\" \"postgres\"",
+        "pages": 1
+      },
+      {
+        "id": "services-redis",
+        "q": "\"services:\" \"redis\"",
+        "pages": 1
+      },
+      {
+        "id": "container-job",
+        "q": "\"container:\" \"image:\"",
+        "pages": 1
+      },
+      {
+        "id": "docker-compose",
+        "q": "\"docker compose\"",
+        "pages": 1
+      },
+      {
+        "id": "brew",
+        "q": "\"brew install\"",
+        "pages": 1
+      },
+      {
+        "id": "choco",
+        "q": "\"choco install\"",
+        "pages": 1
+      },
+      {
+        "id": "msys2",
+        "q": "\"msys2/setup-msys2\"",
+        "pages": 1
+      },
+      {
+        "id": "apt",
+        "q": "\"sudo apt-get install\"",
+        "pages": 1
+      },
+      {
+        "id": "max-parallel",
+        "q": "\"max-parallel\"",
+        "pages": 1
+      },
+      {
+        "id": "continue-on-error",
+        "q": "\"continue-on-error: true\"",
+        "pages": 1
+      },
+      {
+        "id": "concurrency",
+        "q": "\"cancel-in-progress\"",
+        "pages": 1
+      }
+    ]
+  },
+  "repo_search": {
+    "qualifiers": "is:public archived:false fork:false pushed:>=2025-12-13",
+    "per_page": 40,
+    "star_bands": [
+      "50..999",
+      "1000..9999",
+      ">=10000"
+    ],
+    "languages": [
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "Go",
+      "Rust",
+      "Java",
+      "Kotlin",
+      "C",
+      "C++",
+      "C#",
+      "Ruby",
+      "PHP",
+      "Swift",
+      "Shell",
+      "Haskell",
+      "Elixir",
+      "Scala",
+      "Dart",
+      "Lua",
+      "Zig",
+      "Julia",
+      "R",
+      "Perl",
+      "OCaml",
+      "Clojure",
+      "Erlang",
+      "Nim",
+      "Crystal",
+      "PowerShell",
+      "Objective-C",
+      "F#",
+      "Fortran",
+      "Gleam",
+      "Nix",
+      "Vim Script",
+      "Emacs Lisp",
+      "D",
+      "V",
+      "Elm",
+      "Groovy"
+    ]
+  },
+  "targets": {
+    "os": {
+      "macos": 30,
+      "windows": 30,
+      "arm64-linux-windows": 15
+    },
+    "feature_default": 5,
+    "features": {
+      "setup-toolchain": 100,
+      "preinstalled-tools": 60,
+      "system-packages": 30,
+      "github-path": 60,
+      "javascript-action": 150,
+      "composite-action": 30,
+      "docker-action": 15,
+      "expression-functions": 40,
+      "hash-files": 25,
+      "conditionals": 60,
+      "git-history": 25,
+      "git-submodules": 15,
+      "local-action": 15,
+      "git-lfs": 5,
+      "reusable-workflow": 15,
+      "cache": 60,
+      "artifacts": 25,
+      "event-filters": 60,
+      "event-payload": 15,
+      "matrix": 80,
+      "matrix-include-exclude": 30,
+      "matrix-controls": 30,
+      "dynamic-matrix": 10,
+      "services": 20,
+      "container-job": 10,
+      "docker-in-job": 10
+    },
+    "star_band_min_share": 0.2,
+    "ecosystems_min": 15,
+    "ecosystem_max_share": 0.15,
+    "secrets_free_min_share": 0.9
+  }
+}
