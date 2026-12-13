@@ -11,7 +11,7 @@ Hotstage is in early planning (pre-alpha). It has no releases yet, and nothing i
 Report them privately, in one of these two ways:
 
 1. **GitHub private vulnerability reporting (preferred).** Go to the repository's [Security tab](https://github.com/hotstage/hotstage/security) and select **Report a vulnerability**, or open the [report form](https://github.com/hotstage/hotstage/security/advisories/new) directly. Only you and the maintainers can see the report. GitHub's documentation explains [how private reporting works](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately).
-2. **Email security@hotstage.dev.** Use a clear subject line, such as "Vulnerability: <short summary>".
+2. **Email security@hotstage.dev.** Use a clear subject line, such as "Vulnerability: `<short summary>`".
 
 Use either channel for any repository in the [hotstage GitHub organisation](https://github.com/hotstage).
 
