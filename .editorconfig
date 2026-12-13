@@ -11,3 +11,8 @@ indent_size = 2
 
 [{Makefile,makefile,GNUmakefile,*.mk}]
 indent_style = tab
+
+# Markdown indents list item content to line up with the text after the
+# list marker ("1. " is three characters), so no fixed indent size applies.
+[*.md]
+indent_size = unset

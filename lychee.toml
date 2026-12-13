@@ -1,0 +1,48 @@
+# lychee link checker configuration. See docs/ci.md.
+# Options: https://lychee.cli.rs/guides/config/
+
+# Check anchors (#section) in links to local files and remote pages.
+include_fragments = "full"
+
+# Avoid flaky failures: retry slow or failing hosts, and give each request time.
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_concurrency = 16
+host_concurrency = 4
+
+# 429 (Too Many Requests) means the link exists but the host is rate limiting
+# us, so it is accepted.
+accept = ["200..=299", "429"]
+
+# Files to check when lychee is given a directory: Markdown documents, and
+# YAML (workflows, issue forms and configs), whose links are found as text.
+extensions = ["md", "yml", "yaml"]
+
+# Check files in hidden folders too, such as .github/.
+hidden = true
+
+# Email addresses are not checked (lychee's default): a mail server's answer
+# says little about whether an address works.
+
+exclude = [
+  # hotstage.dev is registered but does not resolve yet. Remove this
+  # exclusion once it does.
+  '^https?://([a-z0-9-]+\.)*hotstage\.dev',
+  # Placeholder in the RFC template (docs/rfcs/0000-template.md), replaced
+  # with the real pull request number when an RFC is written.
+  '^https://github\.com/hotstage/hotstage/pull/NNNN$',
+  # Placeholders in the parity gap issue form
+  # (.github/ISSUE_TEMPLATE/parity_gap.yml), showing the shape of a link.
+  '^https://github\.com/owner/repo/',
+]
+
+# Links to files on this repository's main branch are not excluded: CI
+# remaps them to the checkout under test (see docs/ci.md), so a pull request
+# can link to a file or section it adds.
+
+exclude_path = [
+  # Local tool state, never committed.
+  '(^|/)\.git/',
+  '(^|/)node_modules/',
+]

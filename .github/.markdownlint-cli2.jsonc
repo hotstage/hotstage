@@ -1,0 +1,10 @@
+// Settings for Markdown files under .github/, merged with the root
+// .markdownlint-cli2.jsonc. See docs/ci.md.
+{
+  "config": {
+    // Pull request and issue templates are fragments that GitHub inserts
+    // into a page that already has a title, so they start with a
+    // second-level heading.
+    "MD041": false
+  }
+}

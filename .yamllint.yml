@@ -1,0 +1,20 @@
+# yamllint configuration. See docs/ci.md.
+# Rules: https://yamllint.readthedocs.io/en/stable/rules.html
+extends: default
+
+ignore-from-file: .gitignore
+
+rules:
+  # Issue forms keep each description on one line, like the Markdown
+  # documents, so line length is not limited.
+  line-length: disable
+
+  # A "---" document start marker is optional; GitHub's own examples of
+  # workflows and issue forms leave it out.
+  document-start: disable
+
+  # Only true and false are booleans. Keys are not checked, because the
+  # `on:` key of a workflow is not a boolean.
+  truthy:
+    allowed-values: ["true", "false"]
+    check-keys: false

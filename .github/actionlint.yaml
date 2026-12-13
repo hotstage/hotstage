@@ -1,0 +1,13 @@
+# actionlint configuration. See docs/ci.md.
+# Reference: https://github.com/rhysd/actionlint/blob/main/docs/config.md
+
+# The workflows use no configuration variables (vars.*), so any use of one
+# is reported.
+config-variables: []
+
+paths:
+  .github/workflows/**/*.{yml,yaml}:
+    ignore:
+      # GitHub added the cache-mode key in September 2026, after actionlint
+      # 1.7.12 was released. Remove this once actionlint knows the key.
+      - 'unexpected key "cache-mode"'
