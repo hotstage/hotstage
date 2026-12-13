@@ -29,9 +29,11 @@ Before you open an issue, search the [open and closed issues](https://github.com
 
 Write in English. Use one issue for each problem or idea.
 
+Open an issue with one of the [issue forms](https://github.com/hotstage/hotstage/issues/new/choose): **Bug report**, **Parity gap**, **Feature request**, or **Documentation, question or feedback**. Each form asks for the details listed below. Use the last one for documentation errors and gaps, questions, and feedback on the charter and plans.
+
 ### Reporting a workflow that runs differently
 
-Include:
+Use the **Parity gap** form. Include:
 
 - **The workflow:** a link to it in a public repository, at a specific commit, or a minimal copy that shows the problem.
 - **The tool:** its name and version, and how you ran it, including the command and options.
@@ -43,7 +45,7 @@ Remove secrets, tokens and private data from anything you paste.
 
 ### Reporting a bug
 
-Once Hotstage has code, a good bug report contains:
+Once Hotstage has code, use the **Bug report** form. A good bug report contains:
 
 - the Hotstage version, or the commit you built from;
 - your operating system and architecture;
@@ -53,7 +55,7 @@ Once Hotstage has code, a good bug report contains:
 
 ### Requesting a feature
 
-A good feature request contains:
+Use the **Feature request** form. A good feature request contains:
 
 - the problem you want solved, and who has it;
 - the solution you suggest;
@@ -62,13 +64,32 @@ A good feature request contains:
 
 A request outside the charter's scope needs an RFC that changes the charter (see [Significant changes](#significant-changes)).
 
+### Labels
+
+Maintainers and reviewers label issues and pull requests; today that is the founding maintainer. The issue forms add a `kind/` label and `status/needs-triage` for you. Each issue or pull request has one `kind/` label, and as many `area/` labels as apply.
+
+| Group | Labels | Meaning |
+| --- | --- | --- |
+| `kind/` | `bug`, `feature`, `parity-gap`, `docs`, `rfc`, `adr`, `chore` | What the issue or pull request is. `parity-gap` is a workflow that runs differently locally than on GitHub. `docs` also covers questions and feedback. `rfc` and `adr` mark [RFC](docs/rfcs/README.md) and [ADR](docs/adr/README.md) pull requests, and RFC tracking issues. |
+| `area/` | `governance`, `conformance`, `orchestrator`, `protocol`, `vm`, `images`, `services`, `identity`, `cli`, `docs-site`, `release` | The part of the project it concerns. Each label's description on GitHub says what it covers. |
+| `priority/` | `critical`, `high`, `medium`, `low` | How soon it should be dealt with. Set during triage. |
+| `status/` | `needs-triage` | Not yet looked at by a maintainer or reviewer. |
+| | `needs-info` | Waiting for more information from the person who opened it. |
+| | `accepted` | Agreed as worth doing; a pull request is welcome. On a tracking issue, the RFC was accepted. |
+| | `blocked` | Can't move until something else is done. The issue or pull request says what. |
+| | `final-comment-period` | An RFC in its [final comment period](docs/rfcs/README.md#final-comment-period). |
+| Newcomers | `good first issue`, `help wanted` | A good first contribution, or an issue where help is welcome. GitHub lists issues with these labels to new contributors. |
+
+The full list, with descriptions, is on the [labels page](https://github.com/hotstage/hotstage/labels).
+
 ## Pull requests
 
 1. **Open an issue first for non-trivial work,** and wait for a maintainer to agree with the approach. This saves you from doing work that can't be accepted. Small fixes, such as typos and broken links, don't need an issue.
 2. **Keep it small and focused.** One pull request makes one change. Split unrelated changes into separate pull requests.
-3. **Describe it clearly.** Say what the pull request changes and why. Link the issue it addresses, for example "Fixes #123" or "Refs #123".
-4. **Sign off every commit,** as set out in [DCO sign-off](#dco-sign-off). The DCO check fails otherwise, and the pull request can't be merged.
-5. **Keep it up to date by rebasing,** not by merging `main` into your branch:
+3. **Keep every file at most 500 lines.** This applies to every handwritten file, whatever its type. Split longer content into well-named files. Verbatim third-party texts, such as licences, and generated files are exempt. CI enforces this limit. Exempt files are listed, with reasons, in [`scripts/file-length-exemptions.txt`](scripts/file-length-exemptions.txt).
+4. **Describe it clearly.** Say what the pull request changes and why. Link the issue it addresses, for example "Fixes #123" or "Refs #123".
+5. **Sign off every commit,** as set out in [DCO sign-off](#dco-sign-off). The DCO check fails otherwise, and the pull request can't be merged.
+6. **Keep it up to date by rebasing,** not by merging `main` into your branch:
 
    ```sh
    # Once per clone: git remote add upstream https://github.com/hotstage/hotstage.git
@@ -77,9 +98,11 @@ A request outside the charter's scope needs an RFC that changes the charter (see
    git push --force-with-lease
    ```
 
-6. **Respond to review.** Push changes as new commits while the review is in progress if that helps reviewers. Before the merge, tidy your branch so that each commit is one logical change with a clear message.
+7. **Respond to review.** Push changes as new commits while the review is in progress if that helps reviewers. Before the merge, tidy your branch so that each commit is one logical change with a clear message.
 
 Open a draft pull request if you want early feedback.
+
+Every pull request runs the checks described in [docs/ci.md](docs/ci.md). Run them locally before you push.
 
 Maintainers merge pull requests with rebase merges. Each of your commits lands on `main` as you wrote it, so every commit must stand on its own and be signed off. The rules for merging are in [GOVERNANCE.md](GOVERNANCE.md#day-to-day-changes).
 
@@ -171,6 +194,17 @@ git push --force-with-lease
 
 `git rebase --signoff` adds a sign-off to every commit on your branch that comes after `main`. Replace `upstream/main` with `main` if your local `main` is up to date.
 
+## Using coding agents and AI tools
+
+You may use coding agents and AI tools when you contribute. These rules apply to every contribution, including issues, comments, reviews, pull requests and RFCs, and to people in every role, maintainers included.
+
+- **You are responsible for what you submit.** You are fully responsible for every change you submit, however it was produced. Before you submit it, review it and understand it. You must be able to explain it and to maintain it. It is held to the same standard as any other contribution.
+- **Only a person can sign off.** A [DCO sign-off](#dco-sign-off) is a personal certification, made by a person. Sign off only work you have the right to submit, whatever tools helped produce it.
+- **No automated tool attribution.** Don't add automated tool attribution, such as `Co-Authored-By` trailers or "generated with" footers, to commits or pull requests. You may mention tool use in a pull request description if it helps reviewers, but you don't have to. If a reviewer asks how a change was produced, answer honestly.
+- **Keep secrets out of third-party tools.** Never paste secrets, credentials or details of an undisclosed vulnerability into a third-party tool. Undisclosed vulnerabilities are handled only as set out in [SECURITY.md](SECURITY.md).
+- **Low-effort contributions may be closed.** Maintainers may close issues and pull requests that are low-effort, unreviewed or bulk-generated, without a detailed review.
+- **Maintainers answer for their agents.** A maintainer who lets an agent act under their account is accountable for everything it does there, as if they had done it themselves.
+
 ## Review
 
 Reviewers check that a change:
@@ -196,7 +230,7 @@ If you've had no response after these times, add a comment to the issue or pull 
 
 Significant changes, such as changes to the charter, architecture, scope, licence, governance, security policy or telemetry, or a major new dependency, need an RFC. The full list, the process and its timelines are in [GOVERNANCE.md](GOVERNANCE.md#significant-changes-rfcs).
 
-RFCs will live in the `docs/rfcs/` folder, with a template. That folder is not in the repository yet. Until it is, propose an RFC as a GitHub issue whose title starts with "RFC:".
+How to write, submit and follow an RFC, step by step, is in [docs/rfcs/README.md](docs/rfcs/README.md). Technical decisions are recorded as architecture decision records, as set out in [docs/adr/README.md](docs/adr/README.md).
 
 ## Documentation style
 

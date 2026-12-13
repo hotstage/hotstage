@@ -1,0 +1,95 @@
+name: Bug report
+description: Report something in Hotstage that doesn't work as documented.
+labels: ["kind/bug", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug. Please fill in as much as you can.
+
+        - **Never report a security vulnerability in an issue.** Follow the [security policy](https://github.com/hotstage/hotstage/blob/main/SECURITY.md) instead.
+        - If a workflow runs differently locally than on GitHub, use the **Parity gap** form instead.
+        - Remove secrets, tokens and private data from everything you paste.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Existing issues
+      options:
+        - label: I have searched the [open and closed issues](https://github.com/hotstage/hotstage/issues?q=is%3Aissue), and this bug has not been reported.
+          required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What Hotstage did, as precisely as you can.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: What you expected Hotstage to do instead, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The shortest steps that show the bug, including the commands you ran and their options.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow
+      description: If the bug involves a workflow, paste the workflow file, or a minimal version that still shows the bug. You can link to it instead, in a public repository at a specific commit.
+      render: yaml
+  - type: input
+    id: hotstage-version
+    attributes:
+      label: Hotstage version
+      description: The output of the version command, or the commit you built from.
+    validations:
+      required: true
+  - type: dropdown
+    id: host-os
+    attributes:
+      label: Host operating system
+      description: The operating system of the machine you ran Hotstage on.
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: host-os-version
+    attributes:
+      label: Host operating system version
+      description: For example "Ubuntu 24.04", "macOS 15.2" or "Windows 11 24H2".
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: Host architecture
+      options:
+        - x86-64 (amd64)
+        - Arm64 (aarch64)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The relevant logs or output. Remove secrets, tokens and private data first.
+      render: text
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Anything else that might help, such as what you have already tried.

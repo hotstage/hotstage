@@ -17,11 +17,6 @@
     // bare email addresses such as security@hotstage.dev.
     "MD034": false,
 
-    // Inline HTML is an error, except <short>: SECURITY.md writes
-    // "<short summary>" as a placeholder, which GitHub drops when it
-    // renders the page. Remove this exception once SECURITY.md escapes it.
-    "MD033": { "allowed_elements": ["short"] },
-
     // The `title` field in RFC and ADR front matter is metadata, not a
     // heading, so it doesn't count as the document's first heading.
     "MD025": { "front_matter_title": "" },
