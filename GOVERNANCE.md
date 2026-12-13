@@ -139,7 +139,14 @@ An objection must give reasons, and the author or a maintainer must answer it. I
 
 Once there are two or more maintainers, the approving maintainer must not be the pull request's author.
 
-While there is only one maintainer, the founding maintainer may merge their own pull requests. Any that change documents, behaviour or project settings stay open for at least 48 hours first, so others can comment. Fixes for typos, broken links and broken builds, and security fixes, can be merged sooner.
+While there is only one maintainer, the founding maintainer may merge their own pull requests. Any that make a governance or policy change stay open for at least 48 hours first, so others can comment. Fixes for typos, broken links and broken builds, and security fixes, can be merged sooner. All other pull requests may be merged once every required check has passed and no review comment is unresolved.
+
+A governance or policy change is a change to any of these:
+
+- [CHARTER.md](CHARTER.md), this document, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md), [LICENSE](LICENSE), [NOTICE](NOTICE) or [DCO](DCO);
+- the policy sections of [CONTRIBUTING.md](CONTRIBUTING.md): [Pull requests](CONTRIBUTING.md#pull-requests) and [Licensing](CONTRIBUTING.md#licensing) (the contribution requirements), [DCO sign-off](CONTRIBUTING.md#dco-sign-off), and [Using coding agents and AI tools](CONTRIBUTING.md#using-coding-agents-and-ai-tools);
+- the RFC and ADR process documents, `docs/rfcs/README.md` and `docs/adr/README.md`; or
+- the repository's rulesets and security settings.
 
 Maintainers merge pull requests with rebase merges, so each commit lands on `main` as written.
 
