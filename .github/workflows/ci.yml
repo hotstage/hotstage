@@ -154,3 +154,49 @@ jobs:
       # Exemptions are in scripts/file-length-exemptions.txt.
       - name: Check file lengths
         run: scripts/check-file-length.sh
+
+  corpus:
+    name: corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # To update yq, change both lines: the release binary and the SHA-256
+    # for it from that release's checksums-bsd file.
+    env:
+      YQ_URL: https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64
+      YQ_SHA256: 129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install check-jsonschema
+        run: |
+          python3 -m venv "$RUNNER_TEMP/check-jsonschema"
+          "$RUNNER_TEMP/check-jsonschema/bin/pip" install --quiet --disable-pip-version-check \
+            --require-hashes --only-binary :all: \
+            -r .github/requirements/check-jsonschema.txt
+
+      - name: Install yq
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$RUNNER_TEMP/yq" "$YQ_URL"
+          echo "${YQ_SHA256}  $RUNNER_TEMP/yq" | sha256sum --check --strict -
+          chmod +x "$RUNNER_TEMP/yq"
+
+      # The format is described in corpus/README.md.
+      - name: Check the schemas against the JSON Schema metaschema
+        run: '"$RUNNER_TEMP/check-jsonschema/bin/check-jsonschema" --check-metaschema corpus/schema/*.json'
+
+      - name: Validate the feature vocabulary
+        run: |
+          "$RUNNER_TEMP/check-jsonschema/bin/check-jsonschema" \
+            --schemafile corpus/schema/features.schema.json corpus/features.yaml
+
+      - name: Validate the entries
+        run: |
+          "$RUNNER_TEMP/check-jsonschema/bin/check-jsonschema" \
+            --schemafile corpus/schema/entry.schema.json corpus/entries/*.yaml
+
+      - name: Check ids, features and fixtures across entries
+        run: YQ="$RUNNER_TEMP/yq" scripts/check-corpus.sh

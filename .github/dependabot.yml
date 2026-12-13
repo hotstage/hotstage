@@ -1,6 +1,7 @@
 # Dependabot keeps the actions used by the workflows up to date, including
 # the commit SHAs they are pinned to and the version comments next to them,
-# and the hash-pinned yamllint requirements in .github/requirements/.
+# and the hash-pinned Python tool requirements in .github/requirements/
+# (yamllint and check-jsonschema).
 # Reference: https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
 #
 # Commit messages: Dependabot follows the style of the repository's history,
@@ -25,10 +26,12 @@ updates:
       github-actions:
         patterns: ["*"]
 
-  # yamllint.txt is generated from yamllint.in by `uv pip compile` with
-  # --generate-hashes and --universal. The uv ecosystem regenerates it with
-  # the same tool and options and keeps the hashes and the file's header.
-  # (The pip ecosystem would regenerate it with pip-tools' pip-compile.)
+  # Each .txt file in .github/requirements/ (yamllint.txt and
+  # check-jsonschema.txt) is generated from the .in file of the same name by
+  # `uv pip compile` with --generate-hashes and --universal. The uv ecosystem
+  # regenerates them with the same tool and options and keeps the hashes and
+  # each file's header. (The pip ecosystem would regenerate them with
+  # pip-tools' pip-compile.)
   - package-ecosystem: uv
     directory: /.github/requirements
     schedule:
@@ -36,11 +39,11 @@ updates:
       day: monday
     cooldown:
       default-days: 7
-    # Also update yamllint's own dependencies, which are pinned in
-    # yamllint.txt but not listed in yamllint.in.
+    # Also update the tools' own dependencies, which are pinned in the .txt
+    # files but not listed in the .in files.
     allow:
       - dependency-type: all
-    # One pull request a week for yamllint and its dependencies.
+    # One pull request a week for the Python tools and their dependencies.
     groups:
-      yamllint:
+      python-tools:
         patterns: ["*"]

@@ -1,0 +1,4 @@
+# check-jsonschema for the "corpus" CI job. check-jsonschema.txt is
+# generated from this file, pinned by hash: see docs/ci.md for how to
+# update it.
+check-jsonschema==0.40.0
