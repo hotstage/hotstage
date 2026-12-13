@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: drache93--smyana--macos-build
+source:
+  owner: Drache93
+  repo: smyana
+  commit: 78621c0a30ef027c40527438ccc713fb0926a7ea
+workflow: ".github/workflows/macos-build.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+features:
+  - timeouts
+  - permissions
+  - javascript-action
+  - event-filters
+  - git-submodules
+  - artifacts
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: GPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). macOS game build: the Lobster toolchain fetched by a script, a headless run of the route check piped through grep, then a packaged zip uploaded as an artifact."

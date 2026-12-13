@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: reasonml--reason--opam-ci
+source:
+  owner: reasonml
+  repo: reason
+  commit: 02024f3641892afa2fd26a10e4ad9bf74904cb71
+workflow: ".github/workflows/opam-ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [macos-26-intel]
+    os: macos
+    arch: x64
+    runner-type: standard
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-controls
+  - conditionals
+  - concurrency
+  - shell-pwsh
+  - step-outputs
+  - github-path
+  - javascript-action
+  - expression-functions
+  - hash-files
+  - event-filters
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The release steps, which read a token, only run for tags."
+licence:
+  spdx: MIT
+  file: LICENSE.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). OCaml parser tested on sixteen compiler versions across Linux, Intel and arm64 macOS and Windows with setup-ocaml, opam repositories chosen with || from the matrix, and cache restore and save split into separate steps with different keys per platform."

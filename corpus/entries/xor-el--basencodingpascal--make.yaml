@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: xor-el--basencodingpascal--make
+source:
+  owner: Xor-el
+  repo: BaseNcodingPascal
+  commit: 5da10a3d09e27280a102364bfd929dd5ead11913
+workflow: ".github/workflows/make.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - conditionals
+  - timeouts
+  - concurrency
+  - shell-powershell
+  - javascript-action
+  - event-filters
+  - git-submodules
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE.md
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Pascal library built on Linux by sourcing a bash script and running instantfpc, and on Windows from a Windows PowerShell step that starts pwsh, with recursive submodules."

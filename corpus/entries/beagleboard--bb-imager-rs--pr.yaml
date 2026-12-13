@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: beagleboard--bb-imager-rs--pr
+source:
+  owner: beagleboard
+  repo: bb-imager-rs
+  commit: b634680fb7305ac25da377af54b31d224f59920e
+workflow: ".github/workflows/pr.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [macos-26-intel]
+    os: macos
+    arch: x64
+    runner-type: standard
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-22.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [ubuntu-24.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-11-arm]
+    os: windows
+    arch: arm64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - continue-on-error
+  - concurrency
+  - shell-pwsh
+  - custom-shell
+  - workflow-commands
+  - github-path
+  - javascript-action
+  - docker-action
+  - composite-action
+  - expression-functions
+  - event-filters
+  - git-lfs
+  - cache
+  - github-token-api
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "cargo release runs without --execute, so the release-check job only does a dry run."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Rust disk imager tested on Linux, Windows and macOS on x64 and arm64 with Git LFS checkouts, a Docker action for cargo-deny whose continue-on-error is an expression on the matrix, and a dry-run release on a local branch."

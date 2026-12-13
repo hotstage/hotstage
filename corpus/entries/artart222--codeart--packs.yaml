@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: artart222--codeart--packs
+source:
+  owner: artart222
+  repo: CodeArt
+  commit: b60793c865116be8a212381bb29b9937242e2118
+workflow: ".github/workflows/packs.yml"
+jobs: all
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/main"
+  inputs:
+    packs: "lua python go"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - matrix
+  - matrix-include-exclude
+  - dynamic-matrix
+  - matrix-controls
+  - conditionals
+  - timeouts
+  - concurrency
+  - permissions
+  - run-defaults
+  - shell-pwsh
+  - workflow-commands
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - expression-functions
+  - hash-files
+  - event-payload
+  - event-filters
+  - git-history
+  - cache
+  - github-token-api
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: GPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Neovim configuration whose language packs are chosen by a job that writes a JSON list for a dynamic matrix; run by hand with three packs, so the Linux matrix comes from fromJSON and the macOS and Windows matrix skips the packs not chosen at step level. Many setup actions appear behind matrix conditions."

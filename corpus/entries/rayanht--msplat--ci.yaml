@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: rayanht--msplat--ci
+source:
+  owner: rayanht
+  repo: msplat
+  commit: 6b819711fa7c90f054567cb4fb4937743367afdd
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-15]
+    os: macos
+    arch: arm64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-controls
+  - permissions
+  - workflow-commands
+  - github-path
+  - javascript-action
+  - hash-files
+  - event-filters
+  - git-lfs
+  - artifacts
+  - cache
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Metal library on Apple silicon macOS: a version check gates a CMake build, Python wheels built and tested with uv on two versions, and a Swift package built from an XCFramework, with Git LFS checkout and a shared CMake dependency cache."

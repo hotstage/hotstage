@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: belfryscad--bosl2--main
+source:
+  owner: BelfrySCAD
+  repo: BOSL2
+  commit: 8158a70535ac09fd6d84235a168610f941e10217
+workflow: ".github/workflows/main.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - timeouts
+  - workflow-commands
+  - github-path
+  - javascript-action
+  - event-filters
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: BSD-2-Clause
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). OpenSCAD library checks: regression tests, a coverage threshold checked with inline Python, and tutorial and documentation generation on Linux and macOS that clone the project wiki as a second checkout and register problem matchers with ::add-matcher."

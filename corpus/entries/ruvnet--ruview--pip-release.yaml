@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: ruvnet--ruview--pip-release
+source:
+  owner: ruvnet
+  repo: RuView
+  commit: ac573401e290f894bae13bf01d4b7cbda71b5995
+workflow: ".github/workflows/pip-release.yml"
+jobs: [build-wheels, build-sdist, build-ruview]
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/main"
+  inputs:
+    target: v2-wheels
+platforms:
+  - labels: [macos-15]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [macos-15-intel]
+    os: macos
+    arch: x64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - permissions
+  - shell-pwsh
+  - shell-python
+  - workflow-commands
+  - step-outputs
+  - github-path
+  - javascript-action
+  - composite-action
+  - expression-functions
+  - dispatch-inputs
+  - git-submodules
+  - artifacts
+  - docker-in-job
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The two publish jobs are left out: they upload to TestPyPI or PyPI."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Python wheels for a Rust extension built with cibuildwheel on Linux x64 and aarch64 under QEMU, Intel and Apple silicon macOS and Windows, plus an sdist with maturin and a meta-package whose versions are checked in a shell: python step."

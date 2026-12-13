@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: pkill37--linuxify--test
+source:
+  owner: pkill37
+  repo: linuxify
+  commit: e22143241e6f4884c25875f613fc1cdf0ec7be00
+workflow: ".github/workflows/test.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+features:
+  - javascript-action
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). A bash test script run on macOS on every push and pull request."

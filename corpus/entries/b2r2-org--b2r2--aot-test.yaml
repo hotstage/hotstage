@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: b2r2-org--b2r2--aot-test
+source:
+  owner: B2R2-org
+  repo: B2R2
+  commit: 139e1f63e8e667bd9d13eb3999397592918dfb92
+workflow: ".github/workflows/aot-test.yml"
+jobs: [publish]
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - shell-pwsh
+  - github-path
+  - javascript-action
+  - hash-files
+  - event-payload
+  - event-filters
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The notify-failure job, which posts to a chat webhook when the build fails, is left out."
+licence:
+  spdx: MIT
+  file: LICENSE.md
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). F# binary-analysis framework compiled ahead of time with .NET on Linux, Windows and macOS, with a NuGet cache keyed on hashFiles over several patterns and a job condition that tells pushes from pull requests from forks."

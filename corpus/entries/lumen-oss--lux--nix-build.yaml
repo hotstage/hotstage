@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: lumen-oss--lux--nix-build
+source:
+  owner: lumen-oss
+  repo: lux
+  commit: fceb1e13b30817e9e6da5d68dd81c50fb868a529
+workflow: ".github/workflows/nix-build.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [macos-15]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-controls
+  - conditionals
+  - permissions
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - hash-files
+  - event-payload
+  - event-filters
+  - cache
+  - github-token-api
+  - oidc
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "On a push the job condition compares a missing draft field with false, which is true under the expression coercion rules; the pull request trigger is used because the Nix cache action saves and purges caches only on push."
+licence:
+  spdx: LGPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Nix builds of a Rust and Lua project on Linux x64 and macOS arm64 from a matrix of objects: a local composite action installs Nix and restores the store cache with keys from hashFiles over two globs, then nix build steps, some only on Linux."

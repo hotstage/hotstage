@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: fluent--fluentd--test
+source:
+  owner: fluent
+  repo: fluentd
+  commit: a3f033430e3c6a39c26a4779fb6fe8d51e6b74b1
+workflow: ".github/workflows/test.yml"
+jobs: [ruby-versions, test-windows-service]
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-include-exclude
+  - dynamic-matrix
+  - matrix-controls
+  - reusable-workflow
+  - concurrency
+  - permissions
+  - shell-pwsh
+  - custom-shell
+  - step-outputs
+  - github-path
+  - javascript-action
+  - expression-functions
+  - event-filters
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The cross-platform test job is left out: its runs-on comes from a matrix built from a reusable workflow's output."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Ruby versions come from a remote reusable workflow at @master whose step runs with shell /usr/bin/ruby {0} and fetches a version list over the network; the Windows service job builds a matrix from that output with fromJson and exclude, then runs a PowerShell script by path."

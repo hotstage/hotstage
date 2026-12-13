@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: elementary--calculator--ci
+source:
+  owner: elementary
+  repo: calculator
+  commit: cd0afc6ec23d35aecd853ff980a0a2439c5b7bde
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-24.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-controls
+  - javascript-action
+  - event-filters
+  - cache
+  - container-job
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+licence:
+  spdx: GPL-3.0
+  file: COPYING
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Vala desktop application built as a Flatpak in a privileged container job on x64 and arm64 Linux runners chosen from matrix objects, with the image tag taken from the matrix, plus a lint job in a Docker Hub container."

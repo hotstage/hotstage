@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: functions-lab--uhd-rfsoc--ci
+source:
+  owner: functions-lab
+  repo: uhd-rfsoc
+  commit: 919fa7080b1aa26f325d6e0e49dd02c4c9838099
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [ubuntu-24.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - permissions
+  - javascript-action
+  - event-filters
+  - artifacts
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: GPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Software-defined radio host module built with CMake from apt packages on x64 and arm64 Linux runners chosen by matrix include, plus Python and shell checks and GNU Radio flowgraph compilation."

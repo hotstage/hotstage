@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: robertdavidgraham--masscan--unittests
+source:
+  owner: robertdavidgraham
+  repo: masscan
+  commit: 8e6b3b0c07a81e8ea61d557c06134a21a6881614
+workflow: ".github/workflows/unittests.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - conditionals
+  - permissions
+  - javascript-action
+  - event-filters
+  - variables
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The apt step tests vars.RUNNER_OS, which is almost certainly meant to be runner.os and is unset, so the step is skipped on both systems."
+licence:
+  spdx: AGPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). C regression tests with make on Linux and macOS from a matrix of runner labels, on a node16 checkout."

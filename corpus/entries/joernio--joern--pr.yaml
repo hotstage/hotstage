@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: joernio--joern--pr
+source:
+  owner: joernio
+  repo: joern
+  commit: 88764863328a7864cee40c0f1fa22cb1d7e955eb
+workflow: ".github/workflows/pr.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - continue-on-error
+  - timeouts
+  - concurrency
+  - shell-pwsh
+  - workflow-commands
+  - step-outputs
+  - github-env
+  - github-path
+  - step-summary
+  - javascript-action
+  - docker-action
+  - composite-action
+  - expression-functions
+  - hash-files
+  - event-payload
+  - git-history
+  - artifacts
+  - cache
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Scala project tested on Linux, macOS and Windows with sbt, Java, Go, Swift and Rust set up side by side, Chocolatey and Homebrew installs, a Docker action that validates CITATION.cff, the base branch read from the pull request payload, and a summary job that runs always() over toJSON(needs)."

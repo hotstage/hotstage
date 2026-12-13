@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: dmtrkovalenko--odiff--build
+source:
+  owner: dmtrKovalenko
+  repo: odiff
+  commit: 1fccc46a5d7672df967971b98b3aae47cb0bd67a
+workflow: ".github/workflows/build.yml"
+jobs: [build, e2e-tests, playwright-tests, spellcheck, test, test-avx]
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-include-exclude
+  - conditionals
+  - status-functions
+  - run-defaults
+  - workflow-commands
+  - github-path
+  - javascript-action
+  - composite-action
+  - expression-functions
+  - event-filters
+  - artifacts
+  - cache
+  - container-job
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Zig image-diff tool cross-compiled for eight targets in one job, then tested natively on Linux, Windows and macOS with bash as the job's default shell, JavaScript tests on the built artifact, and Playwright tests inside Microsoft's Playwright container job. The publishing job is left out."

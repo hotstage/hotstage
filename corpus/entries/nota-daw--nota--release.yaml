@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: nota-daw--nota--release
+source:
+  owner: nota-daw
+  repo: nota
+  commit: 57ced0a107a9c63b6e52f983e1f85064bb5ee95c
+workflow: ".github/workflows/release.yml"
+jobs: [guard, linux, macos, windows]
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/develop"
+  inputs:
+    platforms: all
+platforms:
+  - labels: [macos-26]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-24.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-2022]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - permissions
+  - shell-pwsh
+  - workflow-commands
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - expression-functions
+  - hash-files
+  - dispatch-inputs
+  - git-history
+  - artifacts
+  - cache
+  - container-job
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The workflow-level permissions grant contents write, but none of the covered jobs writes: only the left-out release job does."
+licence:
+  spdx: AGPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Manual build of a C# and C++ desktop app on all platforms: macOS with Homebrew, Windows with Chocolatey and Inno Setup, and Linux x64 and arm64 inside manylinux container jobs with dnf, with setup actions running inside the container. A choice input selects the jobs through contains and fromJSON. The draft release job is left out."

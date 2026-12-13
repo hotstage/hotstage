@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: prefix-dev--pixi--backends-release
+source:
+  owner: prefix-dev
+  repo: pixi
+  commit: 55b7f3613566aa726eb96072afc2c6feea85a2c2
+workflow: ".github/workflows/backends-release.yml"
+jobs: [build, build-linux]
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-15]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [macos-15-intel]
+    os: macos
+    arch: x64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - timeouts
+  - concurrency
+  - permissions
+  - shell-powershell
+  - github-env
+  - github-path
+  - javascript-action
+  - expression-functions
+  - event-payload
+  - event-filters
+  - artifacts
+  - cache
+  - oidc
+  - docker-in-job
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The upload job, which publishes the packages, is left out; it only runs in the original repository."
+licence:
+  spdx: BSD-3-Clause
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Conda package builds for a package manager's backends on Windows, macOS on Intel and arm64, and Linux inside a manylinux container started with docker run; sccache uses GitHub's cache service through variables exported by github-script, and a PowerShell step kills leftover processes always()."

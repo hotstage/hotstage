@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: boriken-dev--ai6--test
+source:
+  owner: Boriken-Dev
+  repo: ai6
+  commit: f8473f7b18212b3f772fbe39cbac547a9d3a1647
+workflow: ".github/workflows/test.yml"
+jobs: all
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-15-intel]
+    os: macos
+    arch: x64
+    runner-type: standard
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-24.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-11-arm]
+    os: windows
+    arch: arm64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - continue-on-error
+  - concurrency
+  - permissions
+  - run-defaults
+  - shell-pwsh
+  - shell-sh
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - expression-functions
+  - dispatch-inputs
+  - git-history
+  - cache
+  - docker-in-job
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The bootstrap job only runs for ci- tags, so a manual run skips it."
+licence:
+  spdx: MPL-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Rust and Flutter project run by hand: a Rust matrix on three operating systems with two toolchains, two PostgreSQL containers started with docker run and TLS certificates made with openssl, and a local composite action that installs locked SDKs and exports its environment from PowerShell on every platform."

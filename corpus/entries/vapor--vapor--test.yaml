@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: vapor--vapor--test
+source:
+  owner: vapor
+  repo: vapor
+  commit: a49e8c8a157f2b86e61709d1eb2a53d5877b1340
+workflow: ".github/workflows/test.yml"
+jobs: [test-providers, package-traits, benchmarks, performance-harness, foundation-linking]
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-24.04-arm]
+    os: linux
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - reusable-workflow
+  - conditionals
+  - concurrency
+  - permissions
+  - javascript-action
+  - composite-action
+  - expression-functions
+  - event-payload
+  - event-filters
+  - github-token-api
+  - services
+  - container-job
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The unit-tests job is left out because its remote reusable workflow asks for a non-standard runner label, and submit-dependencies because it writes to the dependency graph API."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Swift web framework tested in Swift container jobs: provider packages checked out beside it with services and step env taken from matrix entries through expressions with fromJSON('{}') defaults, benchmarks in an arm64 container with CPU and memory limits, and a remote reusable workflow that checks Foundation linking in a container chosen by an input."
