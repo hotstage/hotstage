@@ -16,6 +16,9 @@ A high-fidelity local runner for GitHub Actions workflows.
 
 - Website: <https://hotstage.dev>
 - Charter: [CHARTER.md](CHARTER.md)
+- Governance: [GOVERNANCE.md](GOVERNANCE.md)
+- Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- Security policy: [SECURITY.md](SECURITY.md)
 - Licence: [Apache License 2.0](LICENSE)
 
 ## Contributing
@@ -27,3 +30,5 @@ git commit -s
 ```
 
 This adds a `Signed-off-by: Your Name <you@example.com>` line to the commit message. The DCO check runs on every pull request; a pull request with any commit that isn't signed off fails it and can't be merged into `main`.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute, from reporting issues to opening pull requests.
