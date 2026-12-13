@@ -5,6 +5,7 @@ Corpus v1 is the first full set of entries in the [conformance corpus](../../cor
 This document sets out the selection criteria and the coverage targets, written before the harvest, and then the method and results of the harvest that followed them.
 
 - **Criteria and targets set:** 2026-12-13, before any candidate was collected.
+- **Harvested:** 2026-12-13. Results tables: [corpus-v1-results.md](corpus-v1-results.md).
 
 ## Selection criteria
 
@@ -102,4 +103,80 @@ The selection doesn't trade the criteria for coverage: a target that real, safe 
 
 ## Method
 
-The harvest method and its results will be added here once the harvest has run.
+The harvest ran on 2026-12-13 with the scripts in [tools/corpus](../../tools/corpus/). Its data, metadata only, is in [data/corpus-harvest](../../data/corpus-harvest/), and the full results tables are in [corpus-v1-results.md](corpus-v1-results.md). Every query, cut-off and limit is in [`harvest.json`](../../tools/corpus/harvest.json).
+
+1. **Discovery.** Two kinds of search, with every request logged in `queries.csv`:
+   - 50 code searches in `.github/workflows`, one per feature or platform that plain popularity would under-sample, such as `shell: python`, `background: true`, `windows-11-arm` and `lfs: true`; and
+   - 120 repository searches, one for each of 40 languages in each of the three star bands, limited to public, unarchived, non-fork repositories pushed to since the activity cut-off.
+
+   Together they found 7,745 repositories: 4,232 through code search and 3,513 through repository search only.
+2. **Fetching.** `fetch.py` pinned each repository's default branch, and read its metadata, every workflow and every action those workflows use. It read 7,700 repositories; 45 failed after retries on server errors and were left out (see [Limitations](#limitations)).
+3. **Screening.** `screen.py` applied every criterion that can be checked automatically to the 45,630 workflow files, and left 13,327 eligible: licence, activity, trigger, standard runners after matrix expansion, size, and the unsafe actions and commands listed in [`rules.py`](../../tools/corpus/rules.py). A job with an unsafe step was left out, with every job that needs it, and the rest of the workflow kept. Screening also suggested each workflow's features, and flagged what a reader must check: `actions/github-script`, write permissions, secrets, and actions whose metadata it couldn't read.
+4. **Selection.** `choose.py` picked workflows one at a time, each time the one that did most for the targets still unmet, within the caps per repository and per owner. It passed over workflows whose every job is guarded to the original repository, and, once a reader had excluded 3 workflows of a repository and included none, that repository's other unread workflows.
+5. **Reading.** Every selected workflow was read in full, with everything it runs: its local and remote reusable workflows, its local actions, the steps of remote composite actions, and the type and source of every other action. For each one, the reader confirmed it safe or excluded it, corrected its features, and recorded the reason in `review.csv`. Exclusions brought new workflows into the selection, which were read in turn, until every selected workflow had been read and included: 371 workflows read for 197 entries. The reader limited 22 included workflows to a subset of their jobs, set the trigger of 6, and corrected the features of 12.
+6. **Entries.** `entries.py` confirmed that each workflow is unchanged at its pin, read the licence GitHub detects at the pin, and wrote the entry in format 1.1. GitHub's licence API answered `NOASSERTION` for 16 pinned commits where the licence file is the same blob as on the default branch, for which it detects an OSI licence; those use the default branch's detection (see [Licences](../../tools/corpus/README.md#licences)).
+
+The run took about 14 minutes of machine time: discovery about 5 minutes, paced by the code search rate limit; fetching about 8 minutes; screening 25 seconds; each selection 10 seconds; entries 20 seconds; the report 2 seconds. Reading took most of the effort.
+
+The corpus already held 3 hand-written entries from the format work. They meet the criteria and are counted in the totals, and within the caps.
+
+## Results
+
+The corpus has **200 entries**: 197 from the harvest and the 3 written by hand.
+
+| Stage | Count |
+| --- | ---: |
+| Repositories found | 7,745 |
+| Workflows screened | 45,630 |
+| Eligible after screening | 13,327 |
+| Workflows read | 371 |
+| Included after reading | 198 |
+| Excluded after reading | 173 |
+| Entries | 200 |
+
+One included workflow isn't an entry: the selection passed it over once the others covered what it brings.
+
+**Automatic exclusions.** The most common reasons were no licence detected by GitHub (10,173 workflows, mostly whole repositories), no usable trigger (6,504), and jobs that comment on or label issues and pull requests (2,181). Release, deployment, publishing and push jobs together removed 3,130 more workflows. The full table is in the [results](corpus-v1-results.md#automatic-exclusions).
+
+**Exclusions after reading.** The reader excluded 173 workflows. The commonest reasons were:
+
+- `not-representative` (60): mostly repeats of an entry already selected, such as the same Gradle wrapper validation, typos, codespell or pre-commit action, or workflows whose only step echoes a line;
+- `repository-specific` (20): jobs that only work in the original repository;
+- unsafe side effects screening missed (69 in all): comments, labels, review dismissals and issue locks through the API (18); releases (12); pushes and opened pull requests (12); publishing (10); deployments (8); writes to external services (6); and notifications (3); and
+- services outside GitHub (10), required secrets (7), and workflows too heavy to run (2).
+
+One selected workflow downloaded and ran a cryptocurrency miner under a misleading step name. Screening now flags miners as `external`.
+
+Five workflows were excluded with the code `naming`: their repository's or workflow's name refers to products that this project keeps out of its files.
+
+**Operating systems.** 45 entries have a macOS job, 46 a Windows job, and 19 an arm64 job on Linux or Windows (17 Linux, 8 Windows); 45 have a macOS arm64 job. 136 entries run on Linux x64 only. All three targets are met.
+
+**Features.** Every feature reaches its target. Eight features have exactly 5 entries: `environments`, `background-steps`, `shell-python`, `local-run-guard`, `git-lfs`, `secrets`, `variables` and `oidc`. For each of them the pool held few safe, readable workflows: environments and OIDC are mostly used for deployment, and the new background step syntax is still rare. The [coverage table](corpus-v1-results.md#feature-coverage) shows each feature against the operating systems.
+
+**Ecosystems and popularity.** The entries span 84 primary languages; the largest, Rust, has 16 entries (8.0%). The star bands hold 79 entries under 1,000 stars (39.5%), 59 from 1,000 to 9,999 (29.5%) and 62 of 10,000 or more (31.0%). Every diversity criterion is met: no repository has more than 2 entries, and no owner more than 2.
+
+**Triggers.** 119 entries simulate a push, 62 a pull request and 19 a dispatch.
+
+**Secrets.** 4 entries (2%) need a secret other than `GITHUB_TOKEN`, well within the 10% allowed. In each, the secret is optional or only feeds a build setting, and the jobs that would use it to write outside the run are left out; the [results](corpus-v1-results.md#entries-that-need-secrets) list them.
+
+## Census reflection
+
+The [census categories table](corpus-v1-results.md#census-categories) compares each category's share of complaints with the share of entries that exercise one of its features.
+
+- The top categories are covered by most entries: environment drift by 73.5%, action resolution and runtime by 95.5%, expressions and contexts by 54.0%. Their oversampled targets were met with room to spare, because almost every real workflow sets up a toolchain and runs JavaScript actions.
+- Shares of entries are much higher than shares of complaints for nearly every category, because one workflow exercises many features. The corpus can't mirror the census proportions; what it can do is make sure that the features users complain about most are exercised the most often, and on every platform. It does.
+- The weakest categories are those the safety criteria hold back: secrets and variables (4.5% of entries), OIDC (2.5%) and the guards users add for local runs (2.5%). Secrets and OIDC mostly appear in jobs that deploy or publish, which v1 excludes. Their share of complaints is small too (2.4%, 0.5% and 0.6%), but a later version should look for safe workflows that use them, or write fixtures that do.
+- Service containers and Docker inside jobs (15.0% and 7.5% of entries) meet their targets, but mostly on Linux: GitHub supports service containers only there.
+
+## Limitations
+
+- **Unfetched repositories.** 45 repositories found by search couldn't be read, because of repeated server errors, and are missing from the pool.
+- **Search bias.** Code search returns at most 1,000 results a query, and ranks them its own way, so the pool over-represents what the queries asked for. Repository search favours popular and recently pushed projects.
+- **Heuristic screening and features.** Screening and feature detection are heuristics. The reader checked every selected workflow, but workflows that screening wrongly excluded were never seen, and unselected eligible workflows were never read.
+- **Repository-guarded and exhausted repositories.** Selection passed over workflows guarded to their own repository, and the unread workflows of repositories with 3 exclusions and no inclusion. Some of them would have been fine.
+- **Runner labels.** `runs-on` taken from a job's outputs, or from a matrix built at run time, can't be resolved, so those jobs were left out. Labels not in the platform table on 2026-12-13, such as new Xcode-specific macOS images, were treated as non-standard.
+- **Placeholder pull request numbers.** An entry that simulates a pull request uses a placeholder number in its ref; a run uses the number of the pull request it opens.
+- **Floating references.** The pins fix each workflow, but not the actions and remote reusable workflows it uses at a branch or tag, which can change before the corpus runs. Several entries also download tools or scripts at run time. Each case is noted in `requirements.other`.
+- **Time-dependent results.** A few entries check dates or vulnerability databases, so their result can change between runs.
+- **A single reader.** Every workflow was read once. The review of this selection is the second reading.
+- **Harvest date.** Repositories, defaults and runner images change. The harvest is a snapshot of 2026-12-13; a new harvest is a new corpus version.
