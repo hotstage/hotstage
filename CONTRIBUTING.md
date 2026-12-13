@@ -29,7 +29,7 @@ Before you open an issue, search the [open and closed issues](https://github.com
 
 Write in English. Use one issue for each problem or idea.
 
-Open an issue with one of the [issue forms](https://github.com/hotstage/hotstage/issues/new/choose): **Bug report**, **Parity gap** or **Feature request**. Each form asks for the details listed below.
+Open an issue with one of the [issue forms](https://github.com/hotstage/hotstage/issues/new/choose): **Bug report**, **Parity gap**, **Feature request**, or **Documentation, question or feedback**. Each form asks for the details listed below. Use the last one for documentation errors and gaps, questions, and feedback on the charter and plans.
 
 ### Reporting a workflow that runs differently
 
@@ -70,7 +70,7 @@ Maintainers and reviewers label issues and pull requests; today that is the foun
 
 | Group | Labels | Meaning |
 | --- | --- | --- |
-| `kind/` | `bug`, `feature`, `parity-gap`, `docs`, `rfc`, `adr`, `chore` | What the issue or pull request is. `parity-gap` is a workflow that runs differently locally than on GitHub. `rfc` and `adr` mark [RFC](docs/rfcs/README.md) and [ADR](docs/adr/README.md) pull requests, and RFC tracking issues. |
+| `kind/` | `bug`, `feature`, `parity-gap`, `docs`, `rfc`, `adr`, `chore` | What the issue or pull request is. `parity-gap` is a workflow that runs differently locally than on GitHub. `docs` also covers questions and feedback. `rfc` and `adr` mark [RFC](docs/rfcs/README.md) and [ADR](docs/adr/README.md) pull requests, and RFC tracking issues. |
 | `area/` | `governance`, `conformance`, `orchestrator`, `protocol`, `vm`, `images`, `services`, `identity`, `cli`, `docs-site`, `release` | The part of the project it concerns. Each label's description on GitHub says what it covers. |
 | `priority/` | `critical`, `high`, `medium`, `low` | How soon it should be dealt with. Set during triage. |
 | `status/` | `needs-triage` | Not yet looked at by a maintainer or reviewer. |

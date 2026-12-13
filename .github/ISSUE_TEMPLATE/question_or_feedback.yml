@@ -1,0 +1,48 @@
+name: Documentation, question or feedback
+description: Report a documentation problem, ask a question, or give feedback on the charter and plans.
+labels: ["kind/docs", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for anything the other forms don't cover: a documentation error or gap, a question about Hotstage, or feedback on the [charter](https://github.com/hotstage/hotstage/blob/main/CHARTER.md) and plans.
+
+        - **Never report a security vulnerability in an issue.** Follow the [security policy](https://github.com/hotstage/hotstage/blob/main/SECURITY.md) instead.
+        - For something that doesn't work, use **Bug report**. For a workflow that runs differently locally than on GitHub, use **Parity gap**. For a new feature, use **Feature request**.
+        - Significant changes, such as changes to the charter or governance, are decided through an [RFC](https://github.com/hotstage/hotstage/blob/main/docs/rfcs/README.md). Feedback here is welcome as a starting point.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Existing issues
+      options:
+        - label: I have searched the [open and closed issues](https://github.com/hotstage/hotstage/issues?q=is%3Aissue), and this has not been raised.
+          required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What is this about?
+      options:
+        - A documentation error or gap
+        - A question
+        - Feedback on the charter or plans
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Document or section
+      description: If it concerns a document, a link to it, ideally to the section.
+      placeholder: https://github.com/hotstage/hotstage/blob/main/CHARTER.md#scope
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Your question, what is wrong or missing in the documentation, or your feedback and the reasons for it.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change
+      description: If you have one, what you would change, such as corrected wording or a missing section.
