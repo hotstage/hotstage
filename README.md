@@ -25,4 +25,4 @@ Hotstage uses the [Developer Certificate of Origin](DCO) (DCO); there is no CLA.
 git commit -s
 ```
 
-This adds a `Signed-off-by: Your Name <you@example.com>` line to the commit message. Pull requests with commits that aren't signed off can't be merged.
+This adds a `Signed-off-by: Your Name <you@example.com>` line to the commit message. The DCO check runs on every pull request; a pull request with any commit that isn't signed off fails it and can't be merged into `main`.
