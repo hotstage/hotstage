@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: hacksider--deep-live-cam--ruff
+source:
+  owner: hacksider
+  repo: Deep-Live-Cam
+  commit: 813910c33ee3a16b4065544c95369ad75c16e24f
+workflow: ".github/workflows/ruff.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - javascript-action
+  - event-filters
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: AGPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Ruff check through ruff-action with a pinned ruff version and GitHub output format, on pull request and push to main."

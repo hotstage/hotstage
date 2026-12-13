@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: leanprover--lean4--copyright-header
+source:
+  owner: leanprover
+  repo: lean4
+  commit: 345a0dfb005e8ece9c062edbc9950a1ba9e72aaf
+workflow: ".github/workflows/copyright-header.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - javascript-action
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). A find and perl pipeline lists Lean files without a copyright header and fails the step when any are found."

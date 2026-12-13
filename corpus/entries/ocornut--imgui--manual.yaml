@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: ocornut--imgui--manual
+source:
+  owner: ocornut
+  repo: imgui
+  commit: f81df82ba56d69b58adf881525f1f0ca980c3677
+workflow: ".github/workflows/manual.yml"
+jobs: all
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features: []
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). The smallest possible workflow: a manual trigger and one job with one step, exit 0, and no checkout."

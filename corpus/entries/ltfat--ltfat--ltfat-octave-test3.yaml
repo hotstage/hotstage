@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: ltfat--ltfat--ltfat-octave-test3
+source:
+  owner: ltfat
+  repo: ltfat
+  commit: d0ee87778a1cbda9fdd401ade1c022b0c9607023
+workflow: ".github/workflows/ltfat_octave_test3.yaml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - javascript-action
+  - git-submodules
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: GPL-3.0
+  file: COPYING
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Small push workflow on a node16 checkout: apt-get update, submodules initialised by hand and Octave installed from apt; no tests run after the install."

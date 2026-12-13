@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: ccfddl--ccf-deadlines--pre-commit
+source:
+  owner: ccfddl
+  repo: ccf-deadlines
+  commit: fa375efc1fa2be6443c419418a5a9a334ac633dd
+workflow: ".github/workflows/pre-commit.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - github-path
+  - javascript-action
+  - composite-action
+  - hash-files
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). pre-commit through its composite action, which caches with a key from hashFiles, after setup-python with no version input."

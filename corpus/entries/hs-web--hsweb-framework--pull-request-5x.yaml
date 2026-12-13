@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: hs-web--hsweb-framework--pull-request-5x
+source:
+  owner: hs-web
+  repo: hsweb-framework
+  commit: 1bd46d1f8cd0bc5e7d55865908e87f7a0724d7e0
+workflow: ".github/workflows/pull_request_5x.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - github-path
+  - javascript-action
+  - hash-files
+  - event-filters
+  - git-history
+  - cache
+  - services
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The pull request must target the 5.0.x or 5.0.3 branch."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Maven tests of changed modules (a script picks them from git history) against a Redis service, with a ~/.m2 cache keyed on hashFiles of every pom.xml."

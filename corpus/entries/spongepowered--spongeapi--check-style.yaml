@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: spongepowered--spongeapi--check-style
+source:
+  owner: SpongePowered
+  repo: SpongeAPI
+  commit: 7455129ca7ee711d361af2099c1f7fd5447bf3b4
+workflow: ".github/workflows/check-style.yaml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/api-12"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - reusable-workflow
+  - step-outputs
+  - github-path
+  - javascript-action
+  - composite-action
+  - event-payload
+  - event-filters
+  - git-history
+  - git-submodules
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The remote reusable workflow is referenced at @master and inherits secrets, which it does not use."
+licence:
+  spdx: MIT
+  file: LICENSE.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Checkstyle through a remote reusable workflow with a number-typed input: a composite action sets up Java and Gradle with wrapper validation and a regex-match action, then gradlew runs; push to every branch with tags-ignore."

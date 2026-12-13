@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: lollipopkit--flutter-server-box--android-reproducible
+source:
+  owner: lollipopkit
+  repo: flutter_server_box
+  commit: b4ce50f03dbdb1a2623b60666f2af9981e3035b0
+workflow: ".github/workflows/android-reproducible.yml"
+jobs: all
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - timeouts
+  - permissions
+  - workflow-commands
+  - step-outputs
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - expression-functions
+  - hash-files
+  - git-history
+  - git-submodules
+  - git-lfs
+  - artifacts
+  - cache
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The six build jobs each build an Android APK offline; the run takes about an hour."
+licence:
+  spdx: AGPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Reproducible-build check for a Flutter Android app: each ABI is built twice from source trees copied to paths of different lengths under RUNNER_TEMP, with Git LFS and recursive submodules, local composite actions that read their own action.yml through GITHUB_ACTION_PATH and install Android SDK parts with sdkmanager, then a second matrix downloads both artifacts and requires identical APKs."

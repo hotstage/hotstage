@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: itzg--mc-router--vulncheck
+source:
+  owner: itzg
+  repo: mc-router
+  commit: 5abc0b04777377dccfc720e705cadd39b03374bd
+workflow: ".github/workflows/vulncheck.yml"
+jobs: all
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - conditionals
+  - github-path
+  - javascript-action
+  - composite-action
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "Reports known vulnerabilities in dependencies, so the result can change as the vulnerability database changes."
+licence:
+  spdx: MIT
+  file: LICENSE.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). govulncheck's composite action checks out the repository and sets up Go from go-version-file before scanning, on a manual trigger."

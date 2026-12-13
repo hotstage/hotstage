@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: ente--ente--change-approval
+source:
+  owner: ente
+  repo: ente
+  commit: e84bd5f550152f93743f4e42988761abca41b5ec
+workflow: ".github/workflows/change-approval.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - conditionals
+  - status-functions
+  - concurrency
+  - permissions
+  - environments
+  - step-outputs
+  - javascript-action
+  - git-history
+  - github-token-api
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The gate job's environment name comes from the detect job's output; a gh extension is installed from GitHub at a pinned tag."
+licence:
+  spdx: AGPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Pull request change scan: scripts taken from origin/main with git archive and git show, a Ruby check and gh actions-lock, then a gate job after !cancelled() whose environment name is an expression on needs."

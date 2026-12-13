@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: vlang--v--docker-ci
+source:
+  owner: vlang
+  repo: v
+  commit: ffe9b4be28a5558de622aa99e81339c0387393e8
+workflow: ".github/workflows/docker_ci.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - reusable-workflow
+  - conditionals
+  - status-functions
+  - timeouts
+  - concurrency
+  - permissions
+  - github-env
+  - github-path
+  - javascript-action
+  - event-filters
+  - container-job
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). V compiler tested under musl in Alpine and Ubuntu container jobs with container env and a volume that mounts the workspace, packages added with apk and apt inside the container, toolchains built from checksummed downloads, and a local reusable workflow that runs on the host."

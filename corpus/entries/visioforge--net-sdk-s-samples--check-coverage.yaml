@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: visioforge--net-sdk-s-samples--check-coverage
+source:
+  owner: visioforge
+  repo: ".Net-SDK-s-samples"
+  commit: b9bef3033bc4e7cf1b02323110ffb8064386ef9a
+workflow: ".github/workflows/check-coverage.yml"
+jobs: all
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - shell-pwsh
+  - javascript-action
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). A PowerShell script checks that every sample project is in a built solution, in a shell: pwsh step on ubuntu-24.04, on a manual trigger."

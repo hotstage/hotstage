@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: msitarzewski--agency-agents--check-divisions
+source:
+  owner: msitarzewski
+  repo: agency-agents
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+workflow: ".github/workflows/check-divisions.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - javascript-action
+  - event-filters
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). A shell script made executable with chmod checks a JSON file's consistency, on pull request and push to main."

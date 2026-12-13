@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: debpalash--voicestudio--snap-store
+source:
+  owner: debpalash
+  repo: VoiceStudio
+  commit: a9855fc026b9344b87f33d2ed39dc3a520329451
+workflow: ".github/workflows/snap-store.yml"
+jobs: [package]
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-22.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - conditionals
+  - continue-on-error
+  - timeouts
+  - concurrency
+  - permissions
+  - workflow-commands
+  - step-outputs
+  - github-env
+  - github-path
+  - step-summary
+  - javascript-action
+  - composite-action
+  - expression-functions
+  - dispatch-inputs
+  - git-history
+  - artifacts
+  - cache
+  - secrets
+  - variables
+  - github-token-api
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: [SUPERMETRY_APP_HOST, SUPERMETRY_APP_ID, SUPERMETRY_INGEST_KEY]
+  variables: [SUPERMETRY_APP_HOST]
+  network: internet
+  other:
+    - "The upload and promote jobs are left out: they publish to the Snap Store. The package job passes telemetry keys from secrets into the build; they look optional but are flagged."
+licence:
+  spdx: AGPL-3.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Electron and Rust desktop application packaged as a Snap without publishing: Node, Bun, Rust and uv set up by actions, apt packages installed through a repository script fetched with gh api when missing, inline Node scripts from heredocs, and the package and its provenance uploaded as an artifact."

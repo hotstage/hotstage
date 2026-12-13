@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: stablyai--orca--cloud-verify
+source:
+  owner: stablyai
+  repo: orca
+  commit: 4e8d98f4e65a539392a7e47f04930ad98ea4eada
+workflow: ".github/workflows/cloud-verify.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-22.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - continue-on-error
+  - timeouts
+  - concurrency
+  - permissions
+  - background-steps
+  - run-defaults
+  - github-env
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - event-payload
+  - event-filters
+  - git-history
+  - artifacts
+  - services
+  - docker-in-job
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Cloud services verified on push with path filters: background steps with wait and wait lists for Docker image pulls and scans, Docker builds and Trivy scans per matrix app, a local composite action with a continue-on-error fallback, run defaults with a working directory, and tests against a PostgreSQL service."

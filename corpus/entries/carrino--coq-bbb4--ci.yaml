@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: carrino--coq-bbb4--ci
+source:
+  owner: carrino
+  repo: Coq-BBB4
+  commit: 64b92c061518c0e270bd9a2786e037af22f0aa8a
+workflow: ".github/workflows/ci.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - matrix
+  - dynamic-matrix
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - timeouts
+  - concurrency
+  - run-defaults
+  - custom-shell
+  - step-outputs
+  - github-path
+  - javascript-action
+  - composite-action
+  - local-action
+  - expression-functions
+  - event-payload
+  - event-filters
+  - git-history
+  - artifacts
+  - cache
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The six closeout shards can each run for up to two hours."
+licence:
+  spdx: 0BSD
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Coq proof development: apt packages cached in a directory, then six shards build proofs with opam exec -- bash -euo pipefail {0} as the job's default shell, a local composite action installs native Coq, and a final job merges the shards' artifacts after always()."

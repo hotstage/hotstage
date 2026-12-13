@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: pistacheio--pistache--reuse
+source:
+  owner: pistacheio
+  repo: pistache
+  commit: ddf06c2fab8d8efeb7b33561117b9de8e5e55f5c
+workflow: ".github/workflows/reuse.yaml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - javascript-action
+  - docker-action
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). REUSE licensing compliance check through a Docker action, on push and pull request."

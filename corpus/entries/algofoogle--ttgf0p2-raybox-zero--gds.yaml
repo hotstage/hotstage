@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: algofoogle--ttgf0p2-raybox-zero--gds
+source:
+  owner: algofoogle
+  repo: ttgf0p2-raybox-zero
+  commit: 30ea7f344e0cba765858b1c347eb6a978df37a32
+workflow: ".github/workflows/gds.yaml"
+jobs: [gds, precheck, gl_test]
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-24.04]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - conditionals
+  - status-functions
+  - continue-on-error
+  - background-steps
+  - step-outputs
+  - github-env
+  - github-path
+  - step-summary
+  - javascript-action
+  - composite-action
+  - hash-files
+  - git-submodules
+  - artifacts
+  - cache
+  - setup-toolchain
+  - preinstalled-tools
+  - system-packages
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The viewer job is left out: it deploys to GitHub Pages."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Tiny Tapeout chip design hardened with LibreLane through composite actions, with three log monitors run as background steps that stop on a marker file and a wait step for them, then a precheck and a gate-level simulation whose frames are converted and uploaded even after a failure."

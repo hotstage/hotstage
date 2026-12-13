@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: paradoxgameconverters--eu5tovic3--find-braces-mismatches
+source:
+  owner: ParadoxGameConverters
+  repo: EU5ToVic3
+  commit: bd9cab7293de473495bf49972662dbf58d146ad7
+workflow: ".github/workflows/find_braces_mismatches.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - javascript-action
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "Downloads a Python script from a branch of another repository at run time, so the result can change between runs."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). A run step changes directory, downloads a checker script with wget and runs it with the preinstalled python3."

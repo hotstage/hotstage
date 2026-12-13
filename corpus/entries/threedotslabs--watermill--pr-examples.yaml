@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: threedotslabs--watermill--pr-examples
+source:
+  owner: ThreeDotsLabs
+  repo: watermill
+  commit: 462225d7ef4f23f6ee40c3be7b6bad5723f50856
+workflow: ".github/workflows/pr-examples.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - matrix
+  - dynamic-matrix
+  - matrix-controls
+  - conditionals
+  - timeouts
+  - step-outputs
+  - github-path
+  - javascript-action
+  - expression-functions
+  - event-payload
+  - event-filters
+  - git-history
+  - cache
+  - setup-toolchain
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The validate job runs only when the pull request changes an example directory."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Pull request with path filters: a job diffs the base and head commits from the event payload, builds a JSON list with jq and passes it as a job output to a dynamic matrix that runs go run per changed example."

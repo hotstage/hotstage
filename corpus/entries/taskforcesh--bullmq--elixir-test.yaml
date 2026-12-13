@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: taskforcesh--bullmq--elixir-test
+source:
+  owner: taskforcesh
+  repo: bullmq
+  commit: dd6439cd9f7a633969fff4f5860181c09041ec4c
+workflow: ".github/workflows/elixir-test.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/master"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - matrix
+  - conditionals
+  - concurrency
+  - permissions
+  - step-outputs
+  - github-path
+  - javascript-action
+  - docker-action
+  - hash-files
+  - event-filters
+  - git-history
+  - cache
+  - services
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The paths filter decides whether the test steps run; on a push it compares against the event's before commit."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Elixir client of a job queue: a paths-filter job whose output gates every step of the Redis test job (Redis started by a Docker action) and the whole PostgreSQL service job, setup-beam, and a mix deps cache keyed on hashFiles."

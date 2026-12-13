@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: rolldown--rolldown--deploy-website
+source:
+  owner: rolldown
+  repo: rolldown
+  commit: 52bae0e4db9055262025336448ca61c5bcc69daf
+workflow: ".github/workflows/deploy-website.yml"
+jobs: [docs-validation]
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - job-dependencies
+  - job-outputs
+  - conditionals
+  - concurrency
+  - permissions
+  - environments
+  - shell-pwsh
+  - shell-sh
+  - workflow-commands
+  - step-outputs
+  - github-path
+  - javascript-action
+  - composite-action
+  - event-filters
+  - cache
+  - secrets
+  - oidc
+  - setup-toolchain
+  - system-packages
+requirements:
+  secrets: [ALGOLIA_API_KEY, ALGOLIA_APP_ID]
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The deploy job is left out: it deploys the site to a hosting service and only runs in the original repository."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Docs generated with a toolchain set up by its own action; on main a content fingerprint goes to a step output and an actions/cache/restore lookup-only step, and a job output combines cache-hit and event_name."

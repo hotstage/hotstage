@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: mrdoob--three-js--protected-folders
+source:
+  owner: mrdoob
+  repo: three.js
+  commit: 61de141e9c36721b1a339eb497f3b9f6a9d68bdb
+workflow: ".github/workflows/protected-folders.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - conditionals
+  - permissions
+  - workflow-commands
+  - event-payload
+  - event-filters
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The step fails by design when it runs: it rejects changes to generated folders from authors who aren't owners or collaborators."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Pull request with path filters whose only step is gated on author_association from the payload and writes an ::error command before exiting 1; permissions: {} at workflow and job level."

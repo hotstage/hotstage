@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: ocaml--merlin--changelog
+source:
+  owner: ocaml
+  repo: merlin
+  commit: 06e843c5732ea47530d067702fefe219dea6b263
+workflow: ".github/workflows/changelog.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - javascript-action
+  - composite-action
+  - expression-functions
+  - event-payload
+  - event-filters
+  - git-history
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The check passes when the pull request changes CHANGES.md or carries the skip label."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Changelog check through a composite action that checks out the repository itself, on pull request activity types that include labeled and unlabeled."

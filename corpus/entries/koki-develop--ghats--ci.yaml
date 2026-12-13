@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: koki-develop--ghats--ci
+source:
+  owner: koki-develop
+  repo: ghats
+  commit: f8dbc8b1d2fb6b5ba80fa3e08ec4f41d402c2086
+workflow: ".github/workflows/ci.yml"
+jobs: [lint, build-workflow]
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - timeouts
+  - concurrency
+  - permissions
+  - github-path
+  - javascript-action
+  - hash-files
+  - event-filters
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The test job is left out: it uploads coverage to Codecov with a token."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). A workflow file written as JSON: mise-action installs the tools, a bun cache keyed on hashFiles, and a job that writes a TypeScript workflow with a heredoc and builds it to YAML."

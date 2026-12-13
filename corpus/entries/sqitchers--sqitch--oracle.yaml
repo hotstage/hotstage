@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: sqitchers--sqitch--oracle
+source:
+  owner: sqitchers
+  repo: sqitch
+  commit: b08e5c8a773ee4ab5ea4ab7cf6f7a16c55d6994e
+workflow: ".github/workflows/oracle.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/develop"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - step-outputs
+  - javascript-action
+  - event-filters
+  - cache
+  - services
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "One matrix entry spells altUser as altuser, so matrix.altUser is empty for Oracle 11g."
+licence:
+  spdx: MIT
+  file: LICENSE.md
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Perl database tool tested against Oracle XE 21c, 18c and 11g service containers with a matrix-chosen image tag, a container port published to a random host port and read back through job.services.oracle.ports, and Perl modules cached by a hash from the setup action."

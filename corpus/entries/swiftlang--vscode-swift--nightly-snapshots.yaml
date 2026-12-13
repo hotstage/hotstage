@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: swiftlang--vscode-swift--nightly-snapshots
+source:
+  owner: swiftlang
+  repo: vscode-swift
+  commit: 0d32a8fe649cbdd9437922c369f4a3b11a7049b7
+workflow: ".github/workflows/nightly-snapshots.yml"
+jobs: [package]
+trigger:
+  event: workflow_dispatch
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - reusable-workflow
+  - conditionals
+  - permissions
+  - step-outputs
+  - javascript-action
+  - local-run-guard
+  - artifacts
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The snapshot test job is left out: its runners come from a remote reusable workflow's matrix."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Local reusable workflow that packages a VS Code extension in a Swift container with nvm and npm, uploads it, and exposes the artifact id as a workflow_call output; the upload is skipped under act through env.ACT."

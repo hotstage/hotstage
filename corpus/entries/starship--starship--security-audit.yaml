@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: starship--starship--security-audit
+source:
+  owner: starship
+  repo: starship
+  commit: 65728ed813f583f93f10de270fbb06b4b16ccd53
+workflow: ".github/workflows/security-audit.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - continue-on-error
+  - permissions
+  - javascript-action
+  - docker-action
+  - event-filters
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+licence:
+  spdx: ISC
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). cargo-deny Docker action run once per matrix entry, with continue-on-error set from the matrix for the advisories check; push with path filters on Cargo files."

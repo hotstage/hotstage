@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: apple--swift-http-types--pull-request-label
+source:
+  owner: apple
+  repo: swift-http-types
+  commit: 622ede3abceeb0e842ff67f711a945042e6b911f
+workflow: ".github/workflows/pull_request_label.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - conditionals
+  - timeouts
+  - permissions
+  - javascript-action
+  - composite-action
+  - event-payload
+  - event-filters
+  - local-run-guard
+  - github-token-api
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The check passes only when the pull request carries a semantic version label."
+licence:
+  spdx: Apache-2.0
+  file: LICENSE.txt
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Pull request label check through a composite action at @main of another repository, with a one-minute job timeout and activity types that include labeled and unlabeled."

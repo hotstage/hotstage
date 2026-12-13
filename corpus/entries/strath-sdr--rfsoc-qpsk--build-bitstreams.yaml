@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: strath-sdr--rfsoc-qpsk--build-bitstreams
+source:
+  owner: strath-sdr
+  repo: rfsoc_qpsk
+  commit: 502426c28e8d4733fb28bd07eb4f9411e846f632
+workflow: ".github/workflows/build_bitstreams.yml"
+jobs: [check-scripts]
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - permissions
+  - javascript-action
+  - event-filters
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+    - "The bitstream job is left out: it runs on a self-hosted runner."
+licence:
+  spdx: BSD-3-Clause
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Pull request with path filters whose only hosted job runs Python unit tests for the upgrade scripts; the dependent self-hosted Vivado build is outside the corpus."

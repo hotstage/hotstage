@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: martinezdylandev--portfolio--test
+source:
+  owner: martinezdylandev
+  repo: portfolio
+  commit: dbba9de951aced41e761a1d227d1ed69f32d49fe
+workflow: ".github/workflows/test.yml"
+jobs: all
+trigger:
+  event: pull_request
+  activity-type: opened
+  ref: "refs/pull/1/merge"
+platforms:
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+features:
+  - javascript-action
+  - container-job
+  - preinstalled-tools
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). A job in a node:24-alpine container: a JavaScript checkout action runs inside the Alpine container, then npm ci, lint, test and build."
