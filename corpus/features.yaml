@@ -1,0 +1,271 @@
+# yaml-language-server: $schema=schema/features.schema.json
+#
+# The controlled feature vocabulary for conformance corpus entries. An
+# entry's `features` list may only use ids from this file. See
+# corpus/README.md for what each field means and how to add a feature.
+#
+# The list comes from two sources: the keys a workflow can contain (GitHub's
+# workflow syntax, as SchemaStore's github-workflow schema describes it), and
+# the categories of the complaint census (docs/research/complaint-census.md),
+# which are the `census` values below. Operating systems, architectures and
+# runner types are not features: each entry's `platforms` field records them.
+#
+# Feature ids are permanent. Never rename, reuse or remove one.
+
+features:
+  # Job graph and control flow
+
+  - id: job-dependencies
+    description: A job waits for other jobs with needs, or reads their results through the needs context.
+    census: [runner-semantics]
+    syntax: ["jobs.<job_id>.needs"]
+
+  - id: job-outputs
+    description: A job declares outputs that a later job reads through the needs context.
+    census: [runner-semantics]
+    syntax: ["jobs.<job_id>.outputs"]
+
+  - id: matrix
+    description: A job is expanded into several jobs by strategy.matrix.
+    census: [matrix-strategy]
+    syntax: ["jobs.<job_id>.strategy.matrix"]
+
+  - id: matrix-include-exclude
+    description: A matrix adds or removes combinations with include or exclude.
+    census: [matrix-strategy]
+    syntax: ["jobs.<job_id>.strategy.matrix.include", "jobs.<job_id>.strategy.matrix.exclude"]
+
+  - id: dynamic-matrix
+    description: A matrix is built at run time from an expression, usually fromJSON of an earlier job's output.
+    census: [matrix-strategy, expressions-contexts]
+    syntax: ["jobs.<job_id>.strategy.matrix"]
+
+  - id: matrix-controls
+    description: A matrix sets fail-fast or max-parallel.
+    census: [matrix-strategy]
+    syntax: ["jobs.<job_id>.strategy.fail-fast", "jobs.<job_id>.strategy.max-parallel"]
+
+  - id: reusable-workflow
+    description: A job calls a reusable workflow with uses, passing inputs or secrets, or the workflow is itself called with workflow_call.
+    census: [reusable-composite]
+    syntax: ["jobs.<job_id>.uses", "on.workflow_call"]
+
+  - id: conditionals
+    description: A job or step runs only when its if condition holds.
+    census: [expressions-contexts, runner-semantics]
+    syntax: ["jobs.<job_id>.if", "jobs.<job_id>.steps[*].if"]
+
+  - id: status-functions
+    description: A condition uses success(), failure(), cancelled() or always() to run after a failure or cancellation.
+    census: [runner-semantics, expressions-contexts]
+    syntax: ["jobs.<job_id>.if", "jobs.<job_id>.steps[*].if"]
+
+  - id: continue-on-error
+    description: A job or step is allowed to fail without failing the run, with continue-on-error.
+    census: [workflow-controls]
+    syntax: ["jobs.<job_id>.continue-on-error", "jobs.<job_id>.steps[*].continue-on-error"]
+
+  - id: timeouts
+    description: A job or step sets timeout-minutes.
+    census: [workflow-controls]
+    syntax: ["jobs.<job_id>.timeout-minutes", "jobs.<job_id>.steps[*].timeout-minutes"]
+
+  - id: concurrency
+    description: The workflow or a job sets a concurrency group, with or without cancel-in-progress.
+    census: [workflow-controls]
+    syntax: ["concurrency", "jobs.<job_id>.concurrency"]
+
+  - id: permissions
+    description: The workflow or a job sets the GITHUB_TOKEN's permissions.
+    census: [workflow-controls, tokens-api]
+    syntax: ["permissions", "jobs.<job_id>.permissions"]
+
+  - id: environments
+    description: A job targets a deployment environment, and may use its secrets, variables or protection rules.
+    census: [workflow-controls, secrets-vars]
+    syntax: ["jobs.<job_id>.environment"]
+
+  - id: background-steps
+    description: Steps run concurrently within a job, with background, wait, wait-all, cancel or parallel.
+    census: [runner-semantics]
+    syntax: ["jobs.<job_id>.steps[*].background", "jobs.<job_id>.steps[*].parallel"]
+
+  # Steps and shells
+
+  - id: run-defaults
+    description: The workflow or a job sets a default shell or working directory for run steps.
+    census: [runner-semantics]
+    syntax: ["defaults.run", "jobs.<job_id>.defaults.run"]
+
+  - id: shell-pwsh
+    description: A run step uses PowerShell 7 (pwsh), named or as the Windows default.
+    census: [runner-semantics, os-jobs]
+    syntax: ["jobs.<job_id>.steps[*].shell"]
+
+  - id: shell-powershell
+    description: A run step uses Windows PowerShell 5 (shell powershell).
+    census: [runner-semantics, os-jobs]
+    syntax: ["jobs.<job_id>.steps[*].shell"]
+
+  - id: shell-cmd
+    description: A run step uses the Windows command prompt (shell cmd).
+    census: [runner-semantics, os-jobs]
+    syntax: ["jobs.<job_id>.steps[*].shell"]
+
+  - id: shell-python
+    description: A run step runs its script with Python (shell python).
+    census: [runner-semantics]
+    syntax: ["jobs.<job_id>.steps[*].shell"]
+
+  - id: shell-sh
+    description: A run step uses POSIX sh (shell sh).
+    census: [runner-semantics]
+    syntax: ["jobs.<job_id>.steps[*].shell"]
+
+  - id: custom-shell
+    description: A run step uses a custom shell command with a {0} placeholder.
+    census: [runner-semantics]
+    syntax: ["jobs.<job_id>.steps[*].shell"]
+
+  - id: workflow-commands
+    description: "A step writes workflow commands to its output, such as ::group::, ::add-mask::, ::error:: or ::add-matcher::."
+    census: [runner-semantics]
+
+  - id: step-outputs
+    description: A step writes outputs to GITHUB_OUTPUT, or an action sets outputs, and a later step reads them through the steps context.
+    census: [runner-semantics]
+    syntax: ["jobs.<job_id>.steps[*].id"]
+
+  - id: github-env
+    description: A step sets environment variables for later steps by writing to GITHUB_ENV.
+    census: [runner-semantics]
+
+  - id: github-path
+    description: A step adds directories to PATH for later steps by writing to GITHUB_PATH.
+    census: [runner-semantics, env-drift]
+
+  - id: step-summary
+    description: A step writes Markdown to GITHUB_STEP_SUMMARY.
+    census: [runner-semantics]
+
+  # Actions
+
+  - id: javascript-action
+    description: A step uses a JavaScript (Node.js) action.
+    census: [action-runtime]
+    syntax: ["jobs.<job_id>.steps[*].uses"]
+
+  - id: docker-action
+    description: A step uses a Docker container action, or runs an image directly with uses docker://.
+    census: [action-runtime, docker-in-job]
+    syntax: ["jobs.<job_id>.steps[*].uses"]
+
+  - id: composite-action
+    description: A step uses a composite action.
+    census: [reusable-composite, action-runtime]
+    syntax: ["jobs.<job_id>.steps[*].uses"]
+
+  - id: local-action
+    description: A step uses an action from the repository itself, with uses ./path.
+    census: [reusable-composite, workspace-files]
+    syntax: ["jobs.<job_id>.steps[*].uses"]
+
+  # Expressions, contexts and events
+
+  - id: expression-functions
+    description: An expression calls a function other than the status functions, such as contains, startsWith, format, join, toJSON, fromJSON or case.
+    census: [expressions-contexts]
+
+  - id: hash-files
+    description: An expression calls hashFiles, usually to build a cache key.
+    census: [expressions-contexts, artifacts-cache]
+
+  - id: event-payload
+    description: A job reads fields of the event payload through github.event.
+    census: [event-payloads]
+
+  - id: event-filters
+    description: The trigger is limited by branch, tag or path filters, or by activity types.
+    census: [event-payloads]
+    syntax: ["on.<event>.branches", "on.<event>.tags", "on.<event>.paths", "on.<event>.types"]
+
+  - id: dispatch-inputs
+    description: The workflow defines workflow_dispatch inputs and reads them through the inputs context.
+    census: [event-payloads, expressions-contexts]
+    syntax: ["on.workflow_dispatch.inputs"]
+
+  - id: local-run-guard
+    description: The workflow checks whether it runs under a local runner, for example with env.ACT, and behaves differently if it does.
+    census: [act-guards]
+
+  # Workspace and checkout
+
+  - id: git-history
+    description: A job needs more git history than a shallow clone, for example with fetch-depth 0 or by fetching tags.
+    census: [workspace-files]
+
+  - id: git-submodules
+    description: A job checks out git submodules.
+    census: [workspace-files]
+
+  - id: git-lfs
+    description: A job checks out files stored with Git LFS.
+    census: [workspace-files]
+
+  # Data, secrets and identity
+
+  - id: artifacts
+    description: A job uploads or downloads artifacts, with actions/upload-artifact, actions/download-artifact or the artifact service.
+    census: [artifacts-cache]
+
+  - id: cache
+    description: A job saves or restores the Actions cache, with actions/cache or an action's built-in caching such as setup-node's cache input.
+    census: [artifacts-cache]
+
+  - id: secrets
+    description: A job reads repository, organisation or environment secrets through the secrets context.
+    census: [secrets-vars]
+
+  - id: variables
+    description: A job reads configuration variables through the vars context.
+    census: [secrets-vars]
+
+  - id: github-token-api
+    description: A job uses GITHUB_TOKEN to call GitHub's API, directly, through the gh CLI or through an action.
+    census: [tokens-api]
+
+  - id: oidc
+    description: A job requests an OIDC token, usually to sign in to a cloud provider or to sign an attestation.
+    census: [oidc-auth]
+    syntax: ["permissions.id-token"]
+
+  # Containers
+
+  - id: services
+    description: A job starts service containers.
+    census: [services-networking]
+    syntax: ["jobs.<job_id>.services"]
+
+  - id: container-job
+    description: A job runs its steps inside a container.
+    census: [services-networking, docker-in-job]
+    syntax: ["jobs.<job_id>.container"]
+
+  - id: docker-in-job
+    description: A step runs Docker itself, for example docker build, docker run or docker compose.
+    census: [docker-in-job, container-engines]
+
+  # Job environment
+
+  - id: setup-toolchain
+    description: A step installs a language or tool version with a setup action, such as actions/setup-node or actions/setup-go.
+    census: [env-drift, action-runtime]
+    syntax: ["jobs.<job_id>.steps[*].uses"]
+
+  - id: preinstalled-tools
+    description: A step relies on software that GitHub's runner image provides beyond the base system, git and the shells, without installing it.
+    census: [env-drift]
+
+  - id: system-packages
+    description: A step installs system packages with apt-get, brew, choco or winget, or otherwise needs administrator rights.
+    census: [env-drift]
