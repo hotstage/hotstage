@@ -86,9 +86,10 @@ The full list, with descriptions, is on the [labels page](https://github.com/hot
 
 1. **Open an issue first for non-trivial work,** and wait for a maintainer to agree with the approach. This saves you from doing work that can't be accepted. Small fixes, such as typos and broken links, don't need an issue.
 2. **Keep it small and focused.** One pull request makes one change. Split unrelated changes into separate pull requests.
-3. **Describe it clearly.** Say what the pull request changes and why. Link the issue it addresses, for example "Fixes #123" or "Refs #123".
-4. **Sign off every commit,** as set out in [DCO sign-off](#dco-sign-off). The DCO check fails otherwise, and the pull request can't be merged.
-5. **Keep it up to date by rebasing,** not by merging `main` into your branch:
+3. **Keep every file at most 500 lines.** This applies to every handwritten file, whatever its type. Split longer content into well-named files. Verbatim third-party texts, such as licences, and generated files are exempt.
+4. **Describe it clearly.** Say what the pull request changes and why. Link the issue it addresses, for example "Fixes #123" or "Refs #123".
+5. **Sign off every commit,** as set out in [DCO sign-off](#dco-sign-off). The DCO check fails otherwise, and the pull request can't be merged.
+6. **Keep it up to date by rebasing,** not by merging `main` into your branch:
 
    ```sh
    # Once per clone: git remote add upstream https://github.com/hotstage/hotstage.git
@@ -97,7 +98,7 @@ The full list, with descriptions, is on the [labels page](https://github.com/hot
    git push --force-with-lease
    ```
 
-6. **Respond to review.** Push changes as new commits while the review is in progress if that helps reviewers. Before the merge, tidy your branch so that each commit is one logical change with a clear message.
+7. **Respond to review.** Push changes as new commits while the review is in progress if that helps reviewers. Before the merge, tidy your branch so that each commit is one logical change with a clear message.
 
 Open a draft pull request if you want early feedback.
 
