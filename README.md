@@ -15,6 +15,7 @@ A high-fidelity local runner for GitHub Actions workflows.
 ## Links
 
 - Website: <https://hotstage.dev>
+- Charter: [CHARTER.md](CHARTER.md)
 - Licence: [Apache License 2.0](LICENSE)
 
 ## Contributing
