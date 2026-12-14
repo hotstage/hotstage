@@ -11,7 +11,6 @@ import datetime as dt
 import hashlib
 import json
 import os
-import re
 import subprocess
 import sys
 import tempfile
@@ -184,79 +183,6 @@ def parse_yaml_texts(texts):
     return result
 
 
-def hashed(text):
-    """The published form of a withheld name."""
-    return "sha1:" + sha1(text)[:12]
-
-
-_withheld = None
-
-
-def withheld():
-    """Patterns for names the published files leave out, or None.
-
-    One regular expression a line, matched without regard to case, read
-    from HOTSTAGE_CORPUS_WITHHOLD or ~/.config/hotstage-corpus/withhold.txt.
-    The list stays outside the repository.
-    """
-    global _withheld
-    if _withheld is None:
-        path = Path(os.environ.get("HOTSTAGE_CORPUS_WITHHOLD")
-                    or Path.home() / ".config" / "hotstage-corpus"
-                    / "withhold.txt")
-        lines = path.read_text().splitlines() if path.exists() else []
-        patterns = [line for line in lines
-                    if line.strip() and not line.startswith("#")]
-        _withheld = re.compile("|".join(f"(?:{p})" for p in patterns),
-                                re.I) if patterns else False
-    return _withheld or None
-
-
-def withhold(row):
-    """A row with withheld names replaced by their hashes.
-
-    A matching workflow path is replaced whole, and so is the value of a
-    matching `kind:value` item in the flags and reasons columns.
-    """
-    pattern = withheld()
-    if not pattern:
-        return row
-    row = dict(row)
-    if pattern.search(row.get("workflow") or ""):
-        row["workflow"] = hashed(row["workflow"])
-    for field in ("flags", "reasons"):
-        if not row.get(field):
-            continue
-        items = []
-        for item in str(row[field]).split(";"):
-            kind, colon, value = item.partition(":")
-            if pattern.search(item):
-                item = f"{kind}:{hashed(value)}" if colon else hashed(item)
-            items.append(item)
-        row[field] = ";".join(items)
-    return row
-
-
-def unhash(rows, keys):
-    """Give rows whose workflow path was withheld their real path back.
-
-    keys are screening keys, `repo_id:path`.
-    """
-    wanted = {(r["repo_id"], r["workflow"]) for r in rows
-              if r.get("workflow", "").startswith("sha1:")}
-    if not wanted:
-        return rows
-    real = {}
-    for key in keys:
-        repo_id, _, path = key.partition(":")
-        if (repo_id, hashed(path)) in wanted:
-            real[(repo_id, hashed(path))] = path
-    for row in rows:
-        row["workflow"] = real.get((row["repo_id"], row["workflow"]),
-                                    row["workflow"])
-    return rows
-
-
 def write_csv(path, fields, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as handle:
@@ -264,7 +190,7 @@ def write_csv(path, fields, rows):
                                 lineterminator="\n", extrasaction="ignore")
         writer.writeheader()
         for row in rows:
-            writer.writerow(withhold(row))
+            writer.writerow(row)
 
 
 def read_csv(path):

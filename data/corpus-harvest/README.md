@@ -13,8 +13,6 @@ The files hold metadata only. Repositories are identified by GitHub's numeric re
 
 No file copies any part of a workflow or action: no step, script or expression. Workflow paths, counts and feature ids are recorded, and the reader's notes are written in the harvest's own words. The only names taken from workflows are in `review.csv`: the job ids, secret names and variable names of included workflows, which the corpus entries record too.
 
-Workflow paths and action names that name certain products are withheld: each is replaced by `sha1:` and the first 12 hexadecimal digits of its SHA-1 hash. See [Withheld names](../../tools/corpus/README.md#withheld-names).
-
 ## queries.csv
 
 One row per search request that `discover.py` made. Generated.
@@ -148,7 +146,6 @@ One row per workflow a person read, written by hand. It is the record that every
 | `external-service` | The jobs need a service outside GitHub that a run can't rely on |
 | `too-heavy` | The jobs would take hours or use far more than a free organisation allows |
 | `not-representative` | The workflow does almost nothing, or repeats another entry |
-| `naming` | The repository's or workflow's name refers to a product that this project keeps out of its files |
 
 ## selection.csv
 
