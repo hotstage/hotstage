@@ -1,0 +1,100 @@
+{
+  "seconds_after_runner_start": 0.579,
+  "request": {
+    "method": "GET",
+    "url": "https://pipelinesghubeus8.actions.githubusercontent.com/ZjMm6WkpezxJVNDHZA9gcd82RLF8QzvbstnvbtG8Xl0dYS9a3N/_apis/connectionData?connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "pipelinesghubeus8.actions.githubusercontent.com"
+      ],
+      [
+        "Accept",
+        "application/json"
+      ],
+      [
+        "User-Agent",
+        "VSServices/2.339.0.0 (NetStandard; Ubuntu 26.04.1 LTS) GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/11089 CreationTime/2026-12-14T15%3A32%3A08.6355909Z (Runner) ClientId/b8d94883-bccf-4751-a9c5-db888302d322 RunnerId/36 GroupId/1 CreationTime/2026-12-14T15%3A32%3A08.7648144Z (Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "X-VSS-E2EID",
+        "35499a39-c627-4e32-a3fc-9a1b3aa4eaba"
+      ],
+      [
+        "X-TFS-FedAuthRedirect",
+        "Suppress"
+      ],
+      [
+        "X-TFS-Session",
+        "cd0412de-8e0a-4422-9aec-1d1055be6f58"
+      ],
+      [
+        "Accept-Encoding",
+        "gzip"
+      ]
+    ],
+    "body": {
+      "text": ""
+    }
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "45491"
+      ],
+      [
+        "Content-Type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:32:08 GMT"
+      ],
+      [
+        "Server",
+        "Kestrel"
+      ],
+      [
+        "Cache-Control",
+        "no-store,no-cache"
+      ],
+      [
+        "Pragma",
+        "no-cache"
+      ],
+      [
+        "Strict-Transport-Security",
+        "max-age=2592000"
+      ],
+      [
+        "X-TFS-ProcessId",
+        "197cd7be-37f5-4d83-b995-6a3963233164"
+      ],
+      [
+        "ActivityId",
+        "a73decfb-905c-48ca-8610-2e029ad9cd5e"
+      ],
+      [
+        "X-TFS-Session",
+        "cd0412de-8e0a-4422-9aec-1d1055be6f58"
+      ],
+      [
+        "X-VSS-E2EID",
+        "35499a39-c627-4e32-a3fc-9a1b3aa4eaba"
+      ],
+      [
+        "X-VSS-SenderDeploymentId",
+        "d8e2ca4d-fc49-4fde-de7b-4a7ca9dd6aba"
+      ]
+    ],
+    "body": {
+      "body_in_file": "../shared/pipelines-apis-connection-data-3273a8f87ac4.json"
+    },
+    "seconds_to_respond": 0.092
+  }
+}

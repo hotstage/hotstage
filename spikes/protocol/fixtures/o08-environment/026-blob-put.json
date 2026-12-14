@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 5.791,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/a1bbb30d-45b5-4cf8-99a3-1776fe813b27/workflow-job-run-e0f50fe5-4629-5042-9397-a074c7142101/logs/steps/step-logs-002dbb6d-41f1-4ae3-9e98-78443f377133.txt?se=2026-12-14T16%3A31%3A54Z&sig=<SAS-SIG#241>&ske=2026-12-14T19%3A20%3A06Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A06Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A49Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "7b5d411e-aeeb-4d66-a1d0-f8b06b499f00"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "413"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:52.9013516Z ##[group]Run echo \"url=https://example.com/hotstage-capture\" >>\"$GITHUB_OUTPUT\"\n2026-12-14T15:31:52.9014409Z \u001b[36;1mecho \"url=https://example.com/hotstage-capture\" >>\"$GITHUB_OUTPUT\"\u001b[0m\n2026-12-14T15:31:52.9044438Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:31:52.9045374Z env:\n2026-12-14T15:31:52.9045875Z   WORKFLOW_LEVEL: from-workflow\n2026-12-14T15:31:52.9046429Z ##[endgroup]\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "aK4GFpu3lO3wiydfCKbYrg=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:54 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F7622EFBCA\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "f41cb7c3-701e-008e-4be0-8b7de9000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "7b5d411e-aeeb-4d66-a1d0-f8b06b499f00"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "S0JjWkA2DQM="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:54 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.041
+  }
+}

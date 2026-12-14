@@ -1,0 +1,167 @@
+{
+  "seconds_after_runner_start": 11.425,
+  "request": {
+    "method": "POST",
+    "url": "https://run-actions-2-azure-eastus.actions.githubusercontent.com/356/completejob",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "run-actions-2-azure-eastus.actions.githubusercontent.com"
+      ],
+      [
+        "Accept",
+        "application/json"
+      ],
+      [
+        "User-Agent",
+        "VSServices/2.339.0.0 (NetStandard; Ubuntu 26.04.1 LTS) OrchestrationId/a1bbb30d-45b5-4cf8-99a3-1776fe813b27.o01-matrix-container.debian_bookworm-slim GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/493c719e-48bb-4fc4-b00e-ec5ccba07c84 RunnerId/22 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/7812 CreationTime/2026-12-14T15%3A31%3A32.1514009Z (Worker) (Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "X-Actions-Session",
+        "98db3e2d-4202-41d4-adf7-1cdf2c7c9434"
+      ],
+      [
+        "Authorization",
+        "Bearer <JWT#125:{\"alg\":\"RS256\",\"kid\":\"38826b17-6a30-5f9b-b169-8beb8202f723\",\"typ\":\"JWT\",\"x5t\":\"ykNaY4qM_ta4k2TgZOCEYLkcYlA\"}.{\"IdentityTypeClaim\":\"System:ServiceIdentity\",\"ac\":\"[{\\\"Scope\\\":\\\"refs/heads/main\\\",\\\"Permission\\\":3}]\",\"acsl\":\"10\",\"aud\":\"vso:671b6d88-0099-4209-99ab-d9f9529e3802\",\"billing_owner_id\":\"O_kgDOFfbhLg\",\"exp\":1797263491,\"http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"iat\":1797262291,\"iss\":\"https://token.actions.githubusercontent.com\",\"job_id\":\"45c709c9-1097-575e-8feb-76cbf5897f3e\",\"job_workflow_ref\":\"hotstage/protocol-capture-spike/.github/workflows/orchestration.yml@refs/heads/main\",\"job_workflow_sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"nameid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"nbf\":1797261991,\"orch_id\":\"a1bbb30d-45b5-4cf8-99a3-1776fe813b27.o01-matrix-container.debian_bookworm-slim\",\"owner_id\":\"R_kgDOWTM1YQ\",\"plan_id\":\"a1bbb30d-45b5-4cf8-99a3-1776fe813b27\",\"repository_id\":\"1496528225\",\"repository_owner_id\":\"368501038\",\"repository_visibility\":\"private\",\"run_id\":\"49322591428\",\"run_number\":\"1\",\"run_type\":\"full\",\"runner_id\":\"22\",\"runner_type\":\"self-hosted\",\"scp\":\"Actions.Results:a1bbb30d-45b5-4cf8-99a3-1776fe813b27:45c709c9-1097-575e-8feb-76cbf5897f3e Actions.Runner:a1bbb30d-45b5-4cf8-99a3-1776fe813b27:45c709c9-1097-575e-8feb-76cbf5897f3e Actions.UploadArtifacts:a1bbb30d-45b5-4cf8-99a3-1776fe813b27:45c709c9-1097-575e-8feb-76cbf5897f3e Actions.GenericRead:00000000-0000-0000-0000-000000000000\",\"sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"trust_tier\":\"2\"}.signature-removed>"
+      ],
+      [
+        "Content-Type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "Content-Length",
+        "2153"
+      ]
+    ],
+    "body": {
+      "json": {
+        "planId": "a1bbb30d-45b5-4cf8-99a3-1776fe813b27",
+        "jobId": "45c709c9-1097-575e-8feb-76cbf5897f3e",
+        "conclusion": "succeeded",
+        "outputs": {},
+        "stepResults": [
+          {
+            "external_id": "a67a5ff1-3b44-420d-a70e-080fa0e7bd40",
+            "number": 1,
+            "name": "Set up job",
+            "action_name": "setup_job",
+            "type": "runner",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:32.4915199Z",
+            "completed_at": "2026-12-14T15:31:32.6660702Z",
+            "annotations": []
+          },
+          {
+            "external_id": "71125b41-59bf-4ed3-9515-cda63e1e2bd1",
+            "number": 2,
+            "name": "Initialize containers",
+            "action_name": "initialize_containers",
+            "type": "runner",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:32.6818302Z",
+            "completed_at": "2026-12-14T15:31:37.3662854Z",
+            "annotations": []
+          },
+          {
+            "external_id": "2900a69a-a874-4376-9d3c-6fc022fbf5d8",
+            "number": 3,
+            "name": "Show the container's OS",
+            "action_name": "sh",
+            "type": "run",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:37.3680836Z",
+            "completed_at": "2026-12-14T15:31:37.4906719Z",
+            "annotations": []
+          },
+          {
+            "external_id": "9d0af97c-82fa-469c-9685-4c74a1cf14e0",
+            "number": 6,
+            "name": "Stop containers",
+            "action_name": "stop_containers",
+            "type": "runner",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:37.4941279Z",
+            "completed_at": "2026-12-14T15:31:38.0749649Z",
+            "annotations": []
+          },
+          {
+            "external_id": "cf6c66e4-4762-4ad0-9e74-84b756046dde",
+            "number": 7,
+            "name": "Complete job",
+            "action_name": "complete_job",
+            "type": "runner",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:38.0803097Z",
+            "completed_at": "2026-12-14T15:31:38.2289472Z",
+            "annotations": []
+          }
+        ],
+        "annotations": [],
+        "telemetry": [
+          {
+            "message": "https://broker.actions.githubusercontent.com/health: http_OK",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "https://token.actions.githubusercontent.com/ready: http_NoContent",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "https://run.actions.githubusercontent.com/health: http_OK",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "broker_websocket_telemetry:{\"connected\":true,\"connectCount\":1,\"lastCloseReason\":\"job_completed\",\"totalDurationMs\":5582,\"errors\":[]}",
+            "type": "ConnectivityCheck"
+          }
+        ],
+        "billingOwnerId": "O_kgDOFfbhLg"
+      }
+    }
+  },
+  "response": {
+    "status": 204,
+    "reason": "No Content",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "x-job-name",
+        "o01-matrix-container.debian_bookworm-slim"
+      ],
+      [
+        "x-plan-id",
+        "a1bbb30d-45b5-4cf8-99a3-1776fe813b27"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:40 GMT"
+      ],
+      [
+        "Server",
+        "envoy"
+      ],
+      [
+        "x-github-backend",
+        "Kubernetes"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "E134:155FF3:5ABB15:5C21C8:6B200BDC"
+      ],
+      [
+        "x-github-edge-region",
+        "eastus"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.049
+  }
+}

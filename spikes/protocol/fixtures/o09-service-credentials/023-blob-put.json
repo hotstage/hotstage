@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 11.133,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/a1bbb30d-45b5-4cf8-99a3-1776fe813b27/workflow-job-run-677262a0-75ac-5beb-ac74-84a41fb243d5/logs/steps/step-logs-627b0176-7a55-4a47-ab1d-cea0458c8eb5.txt?se=2026-12-14T16%3A31%3A58Z&sig=<SAS-SIG#251>&ske=2026-12-14T19%3A23%3A41Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A23%3A41Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A53Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "b2439f3f-8d93-488f-8183-3215a7e19b88"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "4953"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:51.4689714Z ##[group]Checking docker version\n2026-12-14T15:31:51.4699566Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'\n2026-12-14T15:31:51.4890700Z '1.52'\n2026-12-14T15:31:51.4898595Z Docker daemon API version: '1.52'\n2026-12-14T15:31:51.4899165Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'\n2026-12-14T15:31:51.5050258Z '1.52'\n2026-12-14T15:31:51.5054057Z Docker client API version: '1.52'\n2026-12-14T15:31:51.5058035Z ##[endgroup]\n2026-12-14T15:31:51.5060371Z ##[group]Clean up resources from previous jobs\n2026-12-14T15:31:51.5064606Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter \"label=ba49e6\"\n2026-12-14T15:31:51.5198933Z ##[command]/usr/bin/docker network prune --force --filter \"label=ba49e6\"\n2026-12-14T15:31:51.5314174Z ##[endgroup]\n2026-12-14T15:31:51.5314599Z ##[group]Create local container network\n2026-12-14T15:31:51.5322440Z ##[command]/usr/bin/docker network create --label ba49e6 github_network_2c1005166d6e4207b4be56417aa8fc04\n2026-12-14T15:31:51.6143465Z cb9eb2a3ac8b182db5d230b362462b6d00cda9499b7c7fc270c50da90b70014b\n2026-12-14T15:31:51.6163882Z ##[endgroup]\n2026-12-14T15:31:51.6183445Z ##[group]Starting cache service container\n2026-12-14T15:31:51.6201596Z ##[command]/usr/bin/docker --config /home/runner/slots/4/_work/_temp/.docker_ad80fa13-940d-46ee-919b-69e3cc32745c login ghcr.io -u thomasbernier97 --password-stdin\n2026-12-14T15:31:52.2221718Z ##[command]/usr/bin/docker --config /home/runner/slots/4/_work/_temp/.docker_ad80fa13-940d-46ee-919b-69e3cc32745c pull ghcr.io/valkey-io/valkey:8-alpine\n2026-12-14T15:31:53.3189273Z 8-alpine: Pulling from valkey-io/valkey\n2026-12-14T15:31:53.8905368Z 4f269d0c4879: Pulling fs layer\n2026-12-14T15:31:53.8906094Z b52ded121a1b: Pulling fs layer\n2026-12-14T15:31:53.8906708Z 4f4fb700ef54: Pulling fs layer\n2026-12-14T15:31:53.8913936Z e4e6d142c17e: Pulling fs layer\n2026-12-14T15:31:53.8914295Z 8bf2f1681986: Pulling fs layer\n2026-12-14T15:31:53.8914529Z 916b0eb93fde: Pulling fs layer\n2026-12-14T15:31:53.8914794Z 11254859629e: Pulling fs layer\n2026-12-14T15:31:53.9568444Z 4f4fb700ef54: Already exists\n2026-12-14T15:31:54.2557510Z 11254859629e: Download complete\n2026-12-14T15:31:54.2561113Z 8bf2f1681986: Download complete\n2026-12-14T15:31:54.3562735Z 4f269d0c4879: Download complete\n2026-12-14T15:31:54.3565799Z b52ded121a1b: Download complete\n2026-12-14T15:31:54.4555073Z 916b0eb93fde: Download complete\n2026-12-14T15:31:54.4556161Z e4e6d142c17e: Download complete\n2026-12-14T15:31:54.6586809Z 916b0eb93fde: Pull complete\n2026-12-14T15:31:54.9569284Z b52ded121a1b: Pull complete\n2026-12-14T15:31:55.1644411Z 8bf2f1681986: Pull complete\n2026-12-14T15:31:55.4559208Z e4e6d142c17e: Pull complete\n2026-12-14T15:31:55.5553440Z 4f4fb700ef54: Pull complete\n2026-12-14T15:31:55.5556350Z 11254859629e: Pull complete\n2026-12-14T15:31:55.6555696Z 4f269d0c4879: Pull complete\n2026-12-14T15:31:55.6618216Z Digest: sha256:bed06242130285d540e3ab29a3a4128b72a05aeef0753d89320d5c1bd9a3998f\n2026-12-14T15:31:55.6619023Z Status: Downloaded newer image for ghcr.io/valkey-io/valkey:8-alpine\n2026-12-14T15:31:55.6737557Z ghcr.io/valkey-io/valkey:8-alpine\n2026-12-14T15:31:55.6799001Z ##[command]/usr/bin/docker create --name 4b48ad6f407d4eb8a57d4f125f7936ae_ghcriovalkeyiovalkey8alpine_961b9d --label ba49e6 --network github_network_2c1005166d6e4207b4be56417aa8fc04 --network-alias cache -p 6380:6379  -e \"HTTP_PROXY=http://10.0.2.2:18084\" -e \"http_proxy=http://10.0.2.2:18084\" -e \"HTTPS_PROXY=http://10.0.2.2:18084\" -e \"https_proxy=http://10.0.2.2:18084\" -e GITHUB_ACTIONS=true -e CI=true ghcr.io/valkey-io/valkey:8-alpine\n2026-12-14T15:31:56.4326968Z 76d614230b94b249e0ced929a1b92b7109849516421abda62a3a4869c4da4a71\n2026-12-14T15:31:56.4356088Z ##[command]/usr/bin/docker start 76d614230b94b249e0ced929a1b92b7109849516421abda62a3a4869c4da4a71\n2026-12-14T15:31:56.7508343Z 76d614230b94b249e0ced929a1b92b7109849516421abda62a3a4869c4da4a71\n2026-12-14T15:31:56.7534857Z ##[command]/usr/bin/docker ps --all --filter id=76d614230b94b249e0ced929a1b92b7109849516421abda62a3a4869c4da4a71 --filter status=running --no-trunc --format \"{{.ID}} {{.Status}}\"\n2026-12-14T15:31:56.7757302Z 76d614230b94b249e0ced929a1b92b7109849516421abda62a3a4869c4da4a71 Up Less than a second\n2026-12-14T15:31:56.7767748Z ##[command]/usr/bin/docker port 76d614230b94b249e0ced929a1b92b7109849516421abda62a3a4869c4da4a71\n2026-12-14T15:31:56.7954981Z 6379/tcp -> 0.0.0.0:6380\n2026-12-14T15:31:56.7955435Z 6379/tcp -> [::]:6380\n2026-12-14T15:31:56.7990958Z ##[endgroup]\n2026-12-14T15:31:56.7998191Z ##[group]Waiting for all services to be ready\n2026-12-14T15:31:56.8008922Z ##[command]/usr/bin/docker inspect --format=\"{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}\" 76d614230b94b249e0ced929a1b92b7109849516421abda62a3a4869c4da4a71\n2026-12-14T15:31:56.8143584Z cache service is healthy.\n2026-12-14T15:31:56.8144207Z ##[endgroup]\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "WU0jP+tNqpJZyH6GoLQKdg=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:58 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F76446F7DD\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "4fce0623-d01e-0005-56e0-8bd0d1000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "b2439f3f-8d93-488f-8183-3215a7e19b88"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "RhLg1z/fURY="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:58 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.043
+  }
+}

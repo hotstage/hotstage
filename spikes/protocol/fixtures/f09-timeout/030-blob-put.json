@@ -1,0 +1,116 @@
+{
+  "seconds_after_runner_start": 77.476,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa6.blob.core.windows.net/actions-results/172eca62-da75-41bb-b863-3ca72d7be7e3/workflow-job-run-f5bb0be5-7c48-555d-b2f5-4a0e509bcffe/logs/steps/step-logs-c6b4e31f-a75d-4d3e-b3f6-e4bfe12649a3.txt?se=2026-12-14T16%3A32%3A26Z&sig=<SAS-SIG#331>&ske=2026-12-14T19%3A20%3A06Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A06Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A32%3A21Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa6.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "12f04478-7238-4e48-a0e3-99e8b996aa8a"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "317"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:32:25.5716806Z ##[group]Run echo \"always step after the timeout\"\n2026-12-14T15:32:25.5717579Z \u001b[36;1mecho \"always step after the timeout\"\u001b[0m\n2026-12-14T15:32:25.5747857Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:32:25.5748341Z ##[endgroup]\n2026-12-14T15:32:25.5811395Z always step after the timeout\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "DneZKtsn2dxI9zi8CfN7tQ=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:32:26 GMT"
+      ],
+      [
+        "Server",
+        "Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F7752A3FFE\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "13920b51-401e-0018-4ce0-8bcfde000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "12f04478-7238-4e48-a0e3-99e8b996aa8a"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "fvVluBfmcBA="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:32:26 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.042
+  }
+}

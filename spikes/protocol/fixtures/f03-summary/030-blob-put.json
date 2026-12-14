@@ -1,0 +1,116 @@
+{
+  "seconds_after_runner_start": 45.923,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa30.blob.core.windows.net/actions-results/0a610ec1-bb7c-472b-8776-83ceb346cc07/workflow-job-run-a37350e7-b7c2-596c-8770-deb2210806d0/logs/job/job-logs.txt?se=2026-12-14T16%3A30%3A52Z&sig=<SAS-SIG#57>&ske=2026-12-14T19%3A20%3A04Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A04Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A30%3A47Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa30.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "dea1a57c-eb32-45a6-af61-d4cb54e4540a"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "1438"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:30:49.6793189Z Current runner version: '2.339.0'\n2026-12-14T15:30:49.6804300Z Runner name: 'hs-cap-5-5-c760'\n2026-12-14T15:30:49.6806186Z Runner group name: 'Default'\n2026-12-14T15:30:49.6807971Z Machine name: 'hs-capture'\n2026-12-14T15:30:49.6812623Z ##[group]GITHUB_TOKEN Permissions\n2026-12-14T15:30:49.6816577Z Contents: read\n2026-12-14T15:30:49.6817717Z Metadata: read\n2026-12-14T15:30:49.6818715Z ##[endgroup]\n2026-12-14T15:30:49.6822071Z Secret source: Actions\n2026-12-14T15:30:49.6823868Z Cache mode: write\n2026-12-14T15:30:49.6825858Z Runner is running behind proxy server 'http://10.0.2.2:18085' for all HTTP requests.\n2026-12-14T15:30:49.6827772Z Runner is running behind proxy server 'http://10.0.2.2:18085' for all HTTPS requests.\n2026-12-14T15:30:49.6829278Z Prepare workflow directory\n2026-12-14T15:30:49.7456521Z Prepare all required actions\n2026-12-14T15:30:49.7650993Z Complete job name: f03-summary\n2026-12-14T15:30:49.9637125Z ##[group]Run {\n2026-12-14T15:30:49.9637776Z \u001b[36;1m{\u001b[0m\n2026-12-14T15:30:49.9638139Z \u001b[36;1m  echo \"## Spike summary\"\u001b[0m\n2026-12-14T15:30:49.9638684Z \u001b[36;1m  echo \"\"\u001b[0m\n2026-12-14T15:30:49.9639117Z \u001b[36;1m  echo \"Written by job f03-summary.\"\u001b[0m\n2026-12-14T15:30:49.9639620Z \u001b[36;1m} >>\"$GITHUB_STEP_SUMMARY\"\u001b[0m\n2026-12-14T15:30:49.9675914Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:30:49.9676808Z ##[endgroup]\n2026-12-14T15:30:50.0649301Z Cleaning up orphan processes\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "jW4whIAkbz0UHsUVHRysig=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:30:52 GMT"
+      ],
+      [
+        "Server",
+        "Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F73CCCD448\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "20b8173c-801e-001e-26e0-8b8ac3000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "dea1a57c-eb32-45a6-af61-d4cb54e4540a"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "vbF1mlTGAMk="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:30:51 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.038
+  }
+}

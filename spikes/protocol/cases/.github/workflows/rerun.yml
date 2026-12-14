@@ -1,0 +1,29 @@
+# Orchestration case O14: a failed job re-run through the REST API
+# (POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs).
+# o14-flaky fails on the first attempt only; o14-stable passes and is not
+# re-run.
+
+name: rerun
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  o14-flaky:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: Fail on the first attempt only
+        run: |
+          echo "run_attempt=$GITHUB_RUN_ATTEMPT triggering_actor=$GITHUB_TRIGGERING_ACTOR actor=$GITHUB_ACTOR"
+          test "$GITHUB_RUN_ATTEMPT" -gt 1
+
+  o14-stable:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: Pass
+        run: echo "run_attempt=$GITHUB_RUN_ATTEMPT"

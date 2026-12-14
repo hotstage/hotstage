@@ -1,0 +1,116 @@
+{
+  "seconds_after_runner_start": 53.013,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa30.blob.core.windows.net/actions-results/0a610ec1-bb7c-472b-8776-83ceb346cc07/workflow-job-run-62b05a5f-0eab-582d-9aaf-0c721a1ede95/logs/job/job-logs.txt?se=2026-12-14T16%3A30%3A51Z&sig=<SAS-SIG#49>&ske=2026-12-14T19%3A20%3A05Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A05Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A30%3A46Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa30.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "2f3ba5b0-d6e0-4f56-b8f4-dce2c97faa58"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "1381"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:30:49.7165898Z Current runner version: '2.339.0'\n2026-12-14T15:30:49.7176429Z Runner name: 'hs-cap-2-2-9109'\n2026-12-14T15:30:49.7177863Z Runner group name: 'Default'\n2026-12-14T15:30:49.7181248Z Machine name: 'hs-capture'\n2026-12-14T15:30:49.7186584Z ##[group]GITHUB_TOKEN Permissions\n2026-12-14T15:30:49.7190872Z Contents: read\n2026-12-14T15:30:49.7192375Z Metadata: read\n2026-12-14T15:30:49.7193560Z ##[endgroup]\n2026-12-14T15:30:49.7197077Z Secret source: Actions\n2026-12-14T15:30:49.7199035Z Cache mode: write\n2026-12-14T15:30:49.7201038Z Runner is running behind proxy server 'http://10.0.2.2:18082' for all HTTP requests.\n2026-12-14T15:30:49.7203163Z Runner is running behind proxy server 'http://10.0.2.2:18082' for all HTTPS requests.\n2026-12-14T15:30:49.7204822Z Prepare workflow directory\n2026-12-14T15:30:49.8006425Z Prepare all required actions\n2026-12-14T15:30:49.8384029Z Complete job name: f02-run\n2026-12-14T15:30:50.0711174Z ##[group]Run echo \"hello from a run step\"\n2026-12-14T15:30:50.0712522Z \u001b[36;1mecho \"hello from a run step\"\u001b[0m\n2026-12-14T15:30:50.0713378Z \u001b[36;1muname -sr\u001b[0m\n2026-12-14T15:30:50.0766606Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:30:50.0767410Z ##[endgroup]\n2026-12-14T15:30:50.1094737Z hello from a run step\n2026-12-14T15:30:50.1375697Z Linux 7.0.0-44-generic\n2026-12-14T15:30:50.1782564Z Cleaning up orphan processes\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "hC/DYMTYcV1EmqNMfIOuqQ=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:30:51 GMT"
+      ],
+      [
+        "Server",
+        "Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F73CA72717\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "74aefb95-901e-0073-68e0-8bf611000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "2f3ba5b0-d6e0-4f56-b8f4-dce2c97faa58"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "hmI6hCnWtDo="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:30:51 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.038
+  }
+}

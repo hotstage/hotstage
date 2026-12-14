@@ -1,0 +1,126 @@
+# Feature cases F01 to F07 and F10 (brief section 3.1), one job per case
+# where the case allows it, so each job's traffic is one fixture folder.
+# F08 (cancellation) is in cancel.yml and F09 (timeout) in timeout.yml.
+
+name: features
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  f01-checkout:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 10
+    steps:
+      - name: Check out over HTTPS
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Show the commit
+        run: git log -1 --format='%H %s'
+
+  f02-run:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: A run step
+        run: |
+          echo "hello from a run step"
+          uname -sr
+
+  f03-summary:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: Write a step summary
+        run: |
+          {
+            echo "## Spike summary"
+            echo ""
+            echo "Written by job f03-summary."
+          } >>"$GITHUB_STEP_SUMMARY"
+
+  f04-outputs:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    outputs:
+      greeting: ${{ steps.out.outputs.greeting }}
+    steps:
+      - name: Set a step output
+        id: out
+        run: echo "greeting=hello-from-f04" >>"$GITHUB_OUTPUT"
+      - name: Read the step output
+        env:
+          GREETING: ${{ steps.out.outputs.greeting }}
+        run: echo "step output is $GREETING"
+
+  f04-consumer:
+    needs: f04-outputs
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: Read the job output
+        env:
+          GREETING: ${{ needs.f04-outputs.outputs.greeting }}
+        run: echo "job output is $GREETING"
+
+  f05-annotations:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: Emit annotations
+        run: |
+          echo "::warning file=README.md,line=1,col=1,endColumn=5,title=Spike warning::A warning annotation"
+          echo "::error file=src/app.js,line=3,endLine=4,title=Spike error::An error annotation"
+          echo "::notice::A notice annotation"
+
+  f06-matrix:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2]
+        flavour: [plain]
+    steps:
+      - name: Show the matrix values
+        env:
+          N: ${{ matrix.n }}
+          FLAVOUR: ${{ matrix.flavour }}
+        run: echo "matrix n=$N flavour=$FLAVOUR"
+
+  f07-service:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 10
+    services:
+      cache:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 2s
+          --health-timeout 2s
+          --health-retries 10
+    steps:
+      - name: Ping the service container
+        run: |
+          exec 3<>/dev/tcp/127.0.0.1/6379
+          printf 'PING\r\n' >&3
+          head -c 7 <&3
+
+  f10-actions:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 10
+    steps:
+      - name: Check out (a JavaScript action with a post step)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Local JavaScript action with a post step
+        uses: ./.github/actions/js-post
+        with:
+          who: direct
+      - name: Local composite action that nests the JavaScript action
+        uses: ./.github/actions/composite

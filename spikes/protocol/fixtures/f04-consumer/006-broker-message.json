@@ -1,0 +1,76 @@
+{
+  "seconds_after_runner_start": 2.806,
+  "request": {
+    "method": "GET",
+    "url": "https://broker.actions.githubusercontent.com/message?sessionId=4dfc180a-b5f6-424f-bbb5-3293f4e7a0f4&status=Online&runnerVersion=2.339.0&os=Linux&architecture=X64&disableUpdate=true",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "broker.actions.githubusercontent.com"
+      ],
+      [
+        "Accept",
+        "application/json"
+      ],
+      [
+        "User-Agent",
+        "VSServices/2.339.0.0 (NetStandard; Ubuntu 26.04.1 LTS) GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/6377 CreationTime/2026-12-14T15%3A31%3A16.4972434Z (Runner) ClientId/21babd7f-878b-47fe-a1d8-2ea3775243fd RunnerId/18 GroupId/1 CreationTime/2026-12-14T15%3A31%3A16.6162391Z (Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "X-Actions-Session",
+        "2c0d1466-9dc3-442c-b25d-079277d3349b"
+      ],
+      [
+        "Authorization",
+        "Bearer <JWT#98:{\"typ\":\"JWT\",\"alg\":\"RS256\",\"x5t\":\"K5erQiAIs1q3ZkkRDq_bvSzJ7YQ\",\"kid\":\"2B97AB422008B35AB76649110EAFDBBD2CC9ED84\"}.{\"appid\":\"21babd7f-878b-47fe-a1d8-2ea3775243fd\",\"name\":\"hs-cap-4-17-6afc\",\"nameid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"scp\":\"ActionsRuntime.RunnerListen:18 Framework.GenericRead Identity.ReadRefs LocationService.Connect\",\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"IdentityTypeClaim\":\"System:ServiceIdentity\",\"http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"runner_id\":\"18\",\"owner_id\":\"R_kgDOWTM1YQ\",\"labels\":\"[\\\"self-hosted\\\",\\\"Linux\\\",\\\"X64\\\",\\\"hotstage-capture\\\"]\",\"runner_group_id\":\"1\",\"billing_owner_id\":\"O_kgDOFfbhLg\",\"is_ephemeral\":\"true\",\"runner_name\":\"hs-cap-4-17-6afc\",\"iss\":\"d8e2ca4d-fc49-4fde-de7b-4a7ca9dd6aba\",\"aud\":\"vso:671b6d88-0099-4209-99ab-d9f9529e3802\",\"nbf\":1797261679,\"exp\":1797265279}.signature-removed>"
+      ]
+    ],
+    "body": {
+      "text": ""
+    }
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Type",
+        "application/json"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:19 GMT"
+      ],
+      [
+        "Content-Length",
+        "300"
+      ],
+      [
+        "x-github-backend",
+        "Kubernetes"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "B3D4:2621D0:5896A2:59F6FC:6B200BC7"
+      ],
+      [
+        "x-github-edge-region",
+        "eastus"
+      ],
+      [
+        "Server",
+        "github.com"
+      ]
+    ],
+    "body": {
+      "json": {
+        "messageId": 8613250583833385838,
+        "messageType": "RunnerJobRequest",
+        "body": "{\"runner_request_id\":\"4d300271-182a-5545-856e-540a2f8e648e\",\"run_service_url\":\"https://run-actions-1-azure-eastus.actions.githubusercontent.com/283/\",\"billing_owner_id\":\"O_kgDOFfbhLg\",\"should_acknowledge\":true}"
+      }
+    },
+    "seconds_to_respond": 0.256
+  }
+}

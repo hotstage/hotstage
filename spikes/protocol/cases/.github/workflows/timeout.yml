@@ -1,0 +1,45 @@
+# Feature case F09 (a job that times out) and orchestration case O10 (job
+# timeout-minutes and continue-on-error). O10-after shows how needs carries
+# the result of a job that failed under continue-on-error.
+
+name: timeout
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  f09-timeout:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 1
+    steps:
+      - name: Outlast the job timeout
+        run: |
+          echo "sleeping past timeout-minutes: 1"
+          sleep 180
+      - name: Runs always
+        if: always()
+        run: echo "always step after the timeout"
+
+  o10-continue-on-error:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 3
+    continue-on-error: true
+    steps:
+      - name: Fail on purpose
+        run: |
+          echo "failing under continue-on-error"
+          exit 1
+
+  o10-after:
+    needs: o10-continue-on-error
+    if: always()
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: Show the needs result
+        env:
+          RESULT: ${{ needs.o10-continue-on-error.result }}
+        run: echo "o10-continue-on-error result is $RESULT"

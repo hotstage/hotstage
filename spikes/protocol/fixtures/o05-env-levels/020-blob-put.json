@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 5.062,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/a1bbb30d-45b5-4cf8-99a3-1776fe813b27/workflow-job-run-06fc152b-6eb4-5f96-8a7b-eed8ace9399f/logs/steps/step-logs-4b19c79a-20d4-4e72-8496-a622e1c9c834.txt?se=2026-12-14T16%3A31%3A31Z&sig=<SAS-SIG#165>&ske=2026-12-14T19%3A23%3A14Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A23%3A14Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A26Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "02c209e0-ba54-4638-886a-6866d51920f5"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "647"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:30.1505003Z ##[group]Run echo \"$WORKFLOW_LEVEL $JOB_LEVEL $STEP_LEVEL overridden=$OVERRIDDEN\"\n2026-12-14T15:31:30.1505926Z \u001b[36;1mecho \"$WORKFLOW_LEVEL $JOB_LEVEL $STEP_LEVEL overridden=$OVERRIDDEN\"\u001b[0m\n2026-12-14T15:31:30.1535928Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:31:30.1536572Z env:\n2026-12-14T15:31:30.1536921Z   WORKFLOW_LEVEL: from-workflow\n2026-12-14T15:31:30.1537324Z   JOB_LEVEL: from-job\n2026-12-14T15:31:30.1537680Z   OVERRIDDEN: step\n2026-12-14T15:31:30.1538023Z   STEP_LEVEL: from-step\n2026-12-14T15:31:30.1538475Z ##[endgroup]\n2026-12-14T15:31:30.1697353Z from-workflow from-job from-step overridden=step\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "1xS9QY0t/PObxsHalmrEGQ=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:31 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F7544C0082\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "1b59583f-c01e-00ed-74e0-8b4947000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "02c209e0-ba54-4638-886a-6866d51920f5"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "ojB/bdI8GgE="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:31 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.044
+  }
+}

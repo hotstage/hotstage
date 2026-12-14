@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 20.526,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/a1bbb30d-45b5-4cf8-99a3-1776fe813b27/workflow-job-run-67ed249b-9730-500e-9812-ad008fea3f70/logs/job/job-logs.txt?se=2026-12-14T16%3A32%3A02Z&sig=<SAS-SIG#289>&ske=2026-12-14T19%3A23%3A41Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A23%3A41Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A57Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "5a81cf4e-28c2-4d91-b545-474ba16136b8"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "4124"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:45.9032726Z Current runner version: '2.339.0'\n2026-12-14T15:31:45.9041392Z Runner name: 'hs-cap-2-25-6b48'\n2026-12-14T15:31:45.9042558Z Runner group name: 'Default'\n2026-12-14T15:31:45.9043807Z Machine name: 'hs-capture'\n2026-12-14T15:31:45.9047737Z ##[group]GITHUB_TOKEN Permissions\n2026-12-14T15:31:45.9051041Z Contents: read\n2026-12-14T15:31:45.9051828Z Metadata: read\n2026-12-14T15:31:45.9052546Z Packages: read\n2026-12-14T15:31:45.9053443Z ##[endgroup]\n2026-12-14T15:31:45.9056087Z Secret source: Actions\n2026-12-14T15:31:45.9057370Z Cache mode: write\n2026-12-14T15:31:45.9058742Z Runner is running behind proxy server 'http://10.0.2.2:18082' for all HTTP requests.\n2026-12-14T15:31:45.9060663Z Runner is running behind proxy server 'http://10.0.2.2:18082' for all HTTPS requests.\n2026-12-14T15:31:45.9061878Z Prepare workflow directory\n2026-12-14T15:31:45.9632847Z Prepare all required actions\n2026-12-14T15:31:45.9743654Z Complete job name: o11-background\n2026-12-14T15:31:46.1239224Z ##[group]Run sleep 5\n2026-12-14T15:31:46.1240134Z \u001b[36;1msleep 5\u001b[0m\n2026-12-14T15:31:46.1240902Z \u001b[36;1mecho \"background step done\"\u001b[0m\n2026-12-14T15:31:46.1283997Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:31:46.1285039Z env:\n2026-12-14T15:31:46.1285626Z   WORKFLOW_LEVEL: from-workflow\n2026-12-14T15:31:46.1286285Z ##[endgroup]\n2026-12-14T15:31:46.1564266Z ##[group]Run echo \"foreground step ran while bg was running\"\n2026-12-14T15:31:46.1565177Z \u001b[36;1mecho \"foreground step ran while bg was running\"\u001b[0m\n2026-12-14T15:31:46.1593550Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:31:46.1594205Z env:\n2026-12-14T15:31:46.1594756Z   WORKFLOW_LEVEL: from-workflow\n2026-12-14T15:31:46.1595405Z ##[endgroup]\n2026-12-14T15:31:46.1683448Z foreground step ran while bg was running\n2026-12-14T15:31:46.1846020Z Waiting for background step(s) to complete: Background step\n2026-12-14T15:31:51.1501941Z background step done\n2026-12-14T15:31:51.1537554Z Finished waiting for background step(s).\n2026-12-14T15:31:51.1537993Z   Background step: Succeeded\n2026-12-14T15:31:51.1564114Z ##[group]Run sleep 300\n2026-12-14T15:31:51.1564379Z \u001b[36;1msleep 300\u001b[0m\n2026-12-14T15:31:51.1583690Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:31:51.1583927Z env:\n2026-12-14T15:31:51.1584114Z   WORKFLOW_LEVEL: from-workflow\n2026-12-14T15:31:51.1584346Z ##[endgroup]\n2026-12-14T15:31:51.1619109Z Cancelling background step(s): Long background step\n2026-12-14T15:31:58.6729079Z Finished cancelling background step(s).\n2026-12-14T15:31:58.6729485Z   Long background step: Canceled\n2026-12-14T15:31:58.6793692Z ##[group]Run sleep 2\n2026-12-14T15:31:58.6794222Z \u001b[36;1msleep 2\u001b[0m\n2026-12-14T15:31:58.6794530Z \u001b[36;1mecho \"parallel one\"\u001b[0m\n2026-12-14T15:31:58.6815175Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:31:58.6815413Z env:\n2026-12-14T15:31:58.6815717Z   WORKFLOW_LEVEL: from-workflow\n2026-12-14T15:31:58.6816160Z ##[endgroup]\n2026-12-14T15:31:58.6874063Z ##[group]Run sleep 2\n2026-12-14T15:31:58.6874491Z \u001b[36;1msleep 2\u001b[0m\n2026-12-14T15:31:58.6874741Z \u001b[36;1mecho \"parallel two\"\u001b[0m\n2026-12-14T15:31:58.6896147Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:31:58.6896530Z env:\n2026-12-14T15:31:58.6896766Z   WORKFLOW_LEVEL: from-workflow\n2026-12-14T15:31:58.6897229Z ##[endgroup]\n2026-12-14T15:31:58.6938322Z Waiting for background step(s) to complete: Parallel one, Parallel two\n2026-12-14T15:32:00.6896097Z parallel one\n2026-12-14T15:32:00.6968738Z parallel two\n2026-12-14T15:32:00.6978317Z Finished waiting for background step(s).\n2026-12-14T15:32:00.6978623Z   Parallel one: Succeeded\n2026-12-14T15:32:00.6978801Z   Parallel two: Succeeded\n2026-12-14T15:32:00.7000218Z ##[group]Run echo \"after parallel\"\n2026-12-14T15:32:00.7000680Z \u001b[36;1mecho \"after parallel\"\u001b[0m\n2026-12-14T15:32:00.7020585Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:32:00.7020823Z env:\n2026-12-14T15:32:00.7020976Z   WORKFLOW_LEVEL: from-workflow\n2026-12-14T15:32:00.7021157Z ##[endgroup]\n2026-12-14T15:32:00.7058345Z after parallel\n2026-12-14T15:32:00.7127330Z Cleaning up orphan processes\n2026-12-14T15:32:00.7428112Z Terminate orphan process: pid (9583) (sleep)\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "BDgxnEMljHfuF8OBXXxiAQ=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:32:02 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F766B26D90\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "52125abd-601e-001b-6de0-8be4a2000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "5a81cf4e-28c2-4d91-b545-474ba16136b8"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "wx2YjTmKquo="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:32:02 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.040
+  }
+}

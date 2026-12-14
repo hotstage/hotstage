@@ -1,0 +1,211 @@
+# Orchestration cases O01 to O09 and O11 to O13 (brief section 3.2, from
+# R02 section 5). O10 is in timeout.yml and O14 in rerun.yml. Job ids start
+# with the case id; "producer" feeds O02, O04 and O07.
+
+name: orchestration
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+# O05: workflow-level env.
+env:
+  WORKFLOW_LEVEL: from-workflow
+
+jobs:
+  o01-matrix-container:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["debian:bookworm-slim", "ubuntu:24.04"]
+    container: ${{ matrix.image }}
+    steps:
+      - name: Show the container's OS
+        run: head -n 2 /etc/os-release
+
+  producer:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    outputs:
+      flag: ${{ steps.produce.outputs.flag }}
+      labels: ${{ steps.produce.outputs.labels }}
+      matrix: ${{ steps.produce.outputs.matrix }}
+    steps:
+      - name: Produce outputs for O02, O04 and O07
+        id: produce
+        run: |
+          {
+            echo 'flag=yes'
+            echo 'labels=["self-hosted","hotstage-capture"]'
+            echo 'matrix={"word":["alpha","beta"]}'
+          } >>"$GITHUB_OUTPUT"
+
+  o02-needs-if:
+    needs: producer
+    if: needs.producer.outputs.flag == 'yes'
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: Runs because the producer said yes
+        run: echo "job if on needs outputs was true"
+
+  o03-reusable:
+    uses: ./.github/workflows/reusable.yml
+    with:
+      greeting: hello-from-o03
+    secrets: inherit
+
+  o03-after:
+    needs: o03-reusable
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: Read the called workflow's output
+        env:
+          ECHOED: ${{ needs.o03-reusable.outputs.echoed }}
+        run: echo "reusable workflow output is $ECHOED"
+
+  o04-runs-on-expression:
+    needs: producer
+    runs-on: ${{ fromJSON(needs.producer.outputs.labels) }}
+    timeout-minutes: 5
+    steps:
+      - name: Landed through an expression
+        run: echo "runs-on came from an expression"
+
+  o05-env-levels:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    env:
+      JOB_LEVEL: from-job
+      OVERRIDDEN: job
+    steps:
+      - name: Print env from three levels
+        env:
+          STEP_LEVEL: from-step
+          OVERRIDDEN: step
+        run: echo "$WORKFLOW_LEVEL $JOB_LEVEL $STEP_LEVEL overridden=$OVERRIDDEN"
+
+  o06-secret-output:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    outputs:
+      leaked: ${{ secrets.HOTSTAGE_TEST_SECRET }}
+      plain: not-a-secret
+    steps:
+      - name: Nothing to do; the outputs are the case
+        run: echo "job outputs set from a secret and a literal"
+
+  o06-after:
+    needs: o06-secret-output
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: Show which outputs arrived
+        env:
+          LEAKED: ${{ needs.o06-secret-output.outputs.leaked }}
+          PLAIN: ${{ needs.o06-secret-output.outputs.plain }}
+        run: echo "leaked length=${#LEAKED} plain=$PLAIN"
+
+  o07-fromjson-matrix:
+    needs: producer
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    strategy:
+      matrix: ${{ fromJSON(needs.producer.outputs.matrix) }}
+    steps:
+      - name: Show the matrix value
+        env:
+          WORD: ${{ matrix.word }}
+        run: echo "word=$WORD"
+
+  o08-environment:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    environment:
+      name: capture
+      url: ${{ steps.url.outputs.url }}
+    steps:
+      - name: Set the environment URL
+        id: url
+        run: echo "url=https://example.com/hotstage-capture" >>"$GITHUB_OUTPUT"
+
+  o09-service-credentials:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 10
+    services:
+      cache:
+        image: ghcr.io/valkey-io/valkey:8-alpine
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+        ports:
+          - 6380:6379
+    steps:
+      - name: Ping the service container
+        run: |
+          exec 3<>/dev/tcp/127.0.0.1/6380
+          printf 'PING\r\n' >&3
+          head -c 7 <&3
+
+  o11-background:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: Background step
+        id: bg
+        background: true
+        run: |
+          sleep 5
+          echo "background step done"
+      - name: Foreground step
+        run: echo "foreground step ran while bg was running"
+      - name: Wait for the background step
+        wait: bg
+      - name: Long background step
+        id: long
+        background: true
+        run: sleep 300
+      - name: Cancel the long background step
+        cancel: long
+      - parallel:
+          - name: Parallel one
+            run: |
+              sleep 2
+              echo "parallel one"
+          - name: Parallel two
+            run: |
+              sleep 2
+              echo "parallel two"
+      - name: After the parallel group
+        run: echo "after parallel"
+
+  o12-env-error-if-false:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: Skipped step whose env would fail to evaluate
+        if: false
+        env:
+          BROKEN: ${{ fromJSON('{not json') }}
+        run: echo "never runs"
+      - name: The next step still runs
+        run: echo "after the skipped step"
+
+  o13-case:
+    if: ${{ case(github.event_name == 'workflow_dispatch', true, false) }}
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    env:
+      JOB_CASE: ${{ case(github.ref == 'refs/heads/main', 'main-branch', 'other-ref') }}
+    steps:
+      - name: Step with case() in if and env
+        if: ${{ case(runner.os == 'Linux', true, false) }}
+        env:
+          STEP_CASE: ${{ case(job.status == 'success', 'ok', 'not-ok') }}
+        run: echo "job case=$JOB_CASE step case=$STEP_CASE"

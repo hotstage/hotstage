@@ -1,0 +1,27 @@
+# Feature case F08: a running job cancelled through the REST API
+# (POST /repos/{owner}/{repo}/actions/runs/{run_id}/cancel), sent by the
+# host once the job has started.
+
+name: cancel
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  f08-cancel:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 15
+    steps:
+      - name: Wait to be cancelled
+        run: |
+          echo "waiting for cancellation"
+          sleep 600
+      - name: Runs only when cancelled
+        if: cancelled()
+        run: echo "the job was cancelled"
+      - name: Runs always
+        if: always()
+        run: echo "always step after cancellation"

@@ -1,0 +1,60 @@
+{
+  "seconds_after_runner_start": 4.215,
+  "request": {
+    "method": "GET",
+    "url": "https://run.actions.githubusercontent.com/health",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "run.actions.githubusercontent.com"
+      ],
+      [
+        "User-Agent",
+        "OrchestrationId/a1bbb30d-45b5-4cf8-99a3-1776fe813b27.o07-fromjson-matrix.beta GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/a379000c-0987-4afc-9c53-675914e44d26 RunnerId/34 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/11060 CreationTime/2026-12-14T15%3A32%3A08.4577375Z (Worker)"
+      ]
+    ],
+    "body": {
+      "text": ""
+    }
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:32:08 GMT"
+      ],
+      [
+        "Content-Length",
+        "51"
+      ],
+      [
+        "Content-Type",
+        "text/plain; charset=utf-8"
+      ],
+      [
+        "x-github-backend",
+        "Kubernetes"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "CEDC:48958:5EA2F4:600CF9:6B200BF8"
+      ],
+      [
+        "x-github-edge-region",
+        "eastus"
+      ],
+      [
+        "Server",
+        "github.com"
+      ]
+    ],
+    "body": {
+      "text": "I am alive at production-actions-3-azure-eastus-264"
+    },
+    "seconds_to_respond": 0.039
+  }
+}

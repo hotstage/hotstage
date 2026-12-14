@@ -1,0 +1,143 @@
+{
+  "seconds_after_runner_start": 19.730,
+  "request": {
+    "method": "POST",
+    "url": "https://run-actions-1-azure-eastus.actions.githubusercontent.com/283/completejob",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "run-actions-1-azure-eastus.actions.githubusercontent.com"
+      ],
+      [
+        "Accept",
+        "application/json"
+      ],
+      [
+        "User-Agent",
+        "VSServices/2.339.0.0 (NetStandard; Ubuntu 26.04.1 LTS) OrchestrationId/0a610ec1-bb7c-472b-8776-83ceb346cc07.f06-matrix._1_plain GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/b6275031-8eaf-49d5-b7cd-8fb5198428d4 RunnerId/8 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/4273 CreationTime/2026-12-14T15%3A30%3A48.5213516Z (Worker) (Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "X-Actions-Session",
+        "a5b5eae3-77be-45a0-a8f1-229167c0007b"
+      ],
+      [
+        "Authorization",
+        "Bearer <JWT#34:{\"alg\":\"RS256\",\"kid\":\"38826b17-6a30-5f9b-b169-8beb8202f723\",\"typ\":\"JWT\",\"x5t\":\"ykNaY4qM_ta4k2TgZOCEYLkcYlA\"}.{\"IdentityTypeClaim\":\"System:ServiceIdentity\",\"ac\":\"[{\\\"Scope\\\":\\\"refs/heads/main\\\",\\\"Permission\\\":3}]\",\"acsl\":\"10\",\"aud\":\"vso:671b6d88-0099-4209-99ab-d9f9529e3802\",\"billing_owner_id\":\"O_kgDOFfbhLg\",\"exp\":1797263147,\"http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"iat\":1797262247,\"iss\":\"https://token.actions.githubusercontent.com\",\"job_id\":\"eab7baf0-32e2-5da1-a896-e5ffac726bf6\",\"job_workflow_ref\":\"hotstage/protocol-capture-spike/.github/workflows/features.yml@refs/heads/main\",\"job_workflow_sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"nameid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"nbf\":1797261947,\"orch_id\":\"0a610ec1-bb7c-472b-8776-83ceb346cc07.f06-matrix._1_plain\",\"owner_id\":\"R_kgDOWTM1YQ\",\"plan_id\":\"0a610ec1-bb7c-472b-8776-83ceb346cc07\",\"repository_id\":\"1496528225\",\"repository_owner_id\":\"368501038\",\"repository_visibility\":\"private\",\"run_id\":\"49322584605\",\"run_number\":\"1\",\"run_type\":\"full\",\"runner_id\":\"8\",\"runner_type\":\"self-hosted\",\"scp\":\"Actions.Results:0a610ec1-bb7c-472b-8776-83ceb346cc07:eab7baf0-32e2-5da1-a896-e5ffac726bf6 Actions.Runner:0a610ec1-bb7c-472b-8776-83ceb346cc07:eab7baf0-32e2-5da1-a896-e5ffac726bf6 Actions.UploadArtifacts:0a610ec1-bb7c-472b-8776-83ceb346cc07:eab7baf0-32e2-5da1-a896-e5ffac726bf6 Actions.GenericRead:00000000-0000-0000-0000-000000000000\",\"sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"trust_tier\":\"2\"}.signature-removed>"
+      ],
+      [
+        "Content-Type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "Content-Length",
+        "1555"
+      ]
+    ],
+    "body": {
+      "json": {
+        "planId": "0a610ec1-bb7c-472b-8776-83ceb346cc07",
+        "jobId": "eab7baf0-32e2-5da1-a896-e5ffac726bf6",
+        "conclusion": "succeeded",
+        "outputs": {},
+        "stepResults": [
+          {
+            "external_id": "15fdbf80-c0b4-433f-80e0-64a110f3cf7d",
+            "number": 1,
+            "name": "Set up job",
+            "action_name": "setup_job",
+            "type": "runner",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:30:49.9502989Z",
+            "completed_at": "2026-12-14T15:30:50.1463789Z",
+            "annotations": []
+          },
+          {
+            "external_id": "99d7991d-4df7-43c2-a6d7-3ea03bd265ab",
+            "number": 2,
+            "name": "Show the matrix values",
+            "action_name": "sh",
+            "type": "run",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:30:50.1663651Z",
+            "completed_at": "2026-12-14T15:30:50.2427771Z",
+            "annotations": []
+          },
+          {
+            "external_id": "262ef1c7-a9ff-4d46-a59a-84950496a51b",
+            "number": 3,
+            "name": "Complete job",
+            "action_name": "complete_job",
+            "type": "runner",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:30:50.2551589Z",
+            "completed_at": "2026-12-14T15:30:50.5024601Z",
+            "annotations": []
+          }
+        ],
+        "annotations": [],
+        "telemetry": [
+          {
+            "message": "https://broker.actions.githubusercontent.com/health: http_OK",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "https://token.actions.githubusercontent.com/ready: http_NoContent",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "https://run.actions.githubusercontent.com/health: http_OK",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "broker_websocket_telemetry:{\"connected\":true,\"connectCount\":1,\"lastCloseReason\":\"job_completed\",\"totalDurationMs\":419,\"errors\":[]}",
+            "type": "ConnectivityCheck"
+          }
+        ],
+        "billingOwnerId": "O_kgDOFfbhLg"
+      }
+    }
+  },
+  "response": {
+    "status": 204,
+    "reason": "No Content",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "x-job-name",
+        "f06-matrix._1_plain"
+      ],
+      [
+        "x-plan-id",
+        "0a610ec1-bb7c-472b-8776-83ceb346cc07"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:30:52 GMT"
+      ],
+      [
+        "Server",
+        "envoy"
+      ],
+      [
+        "x-github-backend",
+        "Kubernetes"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "AA94:16A34E:581B06:597AF5:6B200BAC"
+      ],
+      [
+        "x-github-edge-region",
+        "eastus"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.042
+  }
+}

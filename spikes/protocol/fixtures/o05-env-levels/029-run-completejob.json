@@ -1,0 +1,143 @@
+{
+  "seconds_after_runner_start": 5.824,
+  "request": {
+    "method": "POST",
+    "url": "https://run-actions-2-azure-eastus.actions.githubusercontent.com/356/completejob",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "run-actions-2-azure-eastus.actions.githubusercontent.com"
+      ],
+      [
+        "Accept",
+        "application/json"
+      ],
+      [
+        "User-Agent",
+        "VSServices/2.339.0.0 (NetStandard; Ubuntu 26.04.1 LTS) OrchestrationId/a1bbb30d-45b5-4cf8-99a3-1776fe813b27.o05-env-levels.__default GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/80e10abf-33c3-4f18-9465-df273fd10026 RunnerId/21 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/7685 CreationTime/2026-12-14T15%3A31%3A29.7881777Z (Worker) (Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "X-Actions-Session",
+        "1f6c2906-be31-4f4c-890d-cce0c25ffeb2"
+      ],
+      [
+        "Authorization",
+        "Bearer <JWT#119:{\"alg\":\"RS256\",\"kid\":\"38826b17-6a30-5f9b-b169-8beb8202f723\",\"typ\":\"JWT\",\"x5t\":\"ykNaY4qM_ta4k2TgZOCEYLkcYlA\"}.{\"IdentityTypeClaim\":\"System:ServiceIdentity\",\"ac\":\"[{\\\"Scope\\\":\\\"refs/heads/main\\\",\\\"Permission\\\":3}]\",\"acsl\":\"10\",\"aud\":\"vso:671b6d88-0099-4209-99ab-d9f9529e3802\",\"billing_owner_id\":\"O_kgDOFfbhLg\",\"exp\":1797263189,\"http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"iat\":1797262289,\"iss\":\"https://token.actions.githubusercontent.com\",\"job_id\":\"06fc152b-6eb4-5f96-8a7b-eed8ace9399f\",\"job_workflow_ref\":\"hotstage/protocol-capture-spike/.github/workflows/orchestration.yml@refs/heads/main\",\"job_workflow_sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"nameid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"nbf\":1797261989,\"orch_id\":\"a1bbb30d-45b5-4cf8-99a3-1776fe813b27.o05-env-levels.__default\",\"owner_id\":\"R_kgDOWTM1YQ\",\"plan_id\":\"a1bbb30d-45b5-4cf8-99a3-1776fe813b27\",\"repository_id\":\"1496528225\",\"repository_owner_id\":\"368501038\",\"repository_visibility\":\"private\",\"run_id\":\"49322591428\",\"run_number\":\"1\",\"run_type\":\"full\",\"runner_id\":\"21\",\"runner_type\":\"self-hosted\",\"scp\":\"Actions.Results:a1bbb30d-45b5-4cf8-99a3-1776fe813b27:06fc152b-6eb4-5f96-8a7b-eed8ace9399f Actions.Runner:a1bbb30d-45b5-4cf8-99a3-1776fe813b27:06fc152b-6eb4-5f96-8a7b-eed8ace9399f Actions.UploadArtifacts:a1bbb30d-45b5-4cf8-99a3-1776fe813b27:06fc152b-6eb4-5f96-8a7b-eed8ace9399f Actions.GenericRead:00000000-0000-0000-0000-000000000000\",\"sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"trust_tier\":\"2\"}.signature-removed>"
+      ],
+      [
+        "Content-Type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "Content-Length",
+        "1559"
+      ]
+    ],
+    "body": {
+      "json": {
+        "planId": "a1bbb30d-45b5-4cf8-99a3-1776fe813b27",
+        "jobId": "06fc152b-6eb4-5f96-8a7b-eed8ace9399f",
+        "conclusion": "succeeded",
+        "outputs": {},
+        "stepResults": [
+          {
+            "external_id": "4d8af7b2-0104-41df-af1f-308196be3a10",
+            "number": 1,
+            "name": "Set up job",
+            "action_name": "setup_job",
+            "type": "runner",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:30.0076492Z",
+            "completed_at": "2026-12-14T15:31:30.109855Z",
+            "annotations": []
+          },
+          {
+            "external_id": "4b19c79a-20d4-4e72-8496-a622e1c9c834",
+            "number": 2,
+            "name": "Print env from three levels",
+            "action_name": "sh",
+            "type": "run",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:30.1204443Z",
+            "completed_at": "2026-12-14T15:31:30.1775963Z",
+            "annotations": []
+          },
+          {
+            "external_id": "c79093e6-a90d-4c92-8237-f1e205169f41",
+            "number": 3,
+            "name": "Complete job",
+            "action_name": "complete_job",
+            "type": "runner",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:30.1953308Z",
+            "completed_at": "2026-12-14T15:31:30.3511518Z",
+            "annotations": []
+          }
+        ],
+        "annotations": [],
+        "telemetry": [
+          {
+            "message": "https://broker.actions.githubusercontent.com/health: http_OK",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "https://token.actions.githubusercontent.com/ready: http_NoContent",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "https://run.actions.githubusercontent.com/health: http_OK",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "broker_websocket_telemetry:{\"connected\":true,\"connectCount\":1,\"lastCloseReason\":\"job_completed\",\"totalDurationMs\":255,\"errors\":[]}",
+            "type": "ConnectivityCheck"
+          }
+        ],
+        "billingOwnerId": "O_kgDOFfbhLg"
+      }
+    }
+  },
+  "response": {
+    "status": 204,
+    "reason": "No Content",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "x-job-name",
+        "o05-env-levels.__default"
+      ],
+      [
+        "x-plan-id",
+        "a1bbb30d-45b5-4cf8-99a3-1776fe813b27"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:32 GMT"
+      ],
+      [
+        "Server",
+        "envoy"
+      ],
+      [
+        "x-github-backend",
+        "Kubernetes"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "B7C4:359916:5C5F77:5DC8B0:6B200BD4"
+      ],
+      [
+        "x-github-edge-region",
+        "eastus"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.051
+  }
+}

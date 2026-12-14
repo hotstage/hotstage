@@ -1,0 +1,17 @@
+# Smoke test: one run step, to check the capture setup before the cases.
+
+name: smoke
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: [self-hosted, hotstage-capture]
+    timeout-minutes: 5
+    steps:
+      - name: Say hello
+        run: echo "runner $RUNNER_NAME is up"

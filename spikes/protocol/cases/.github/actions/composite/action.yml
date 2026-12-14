@@ -1,0 +1,12 @@
+name: composite
+description: Spike composite action that runs a shell step and nests the JavaScript action.
+runs:
+  using: composite
+  steps:
+    - name: Shell step inside the composite action
+      shell: bash
+      run: echo "inside the composite action"
+    - name: Nested JavaScript action with a post step
+      uses: ./.github/actions/js-post
+      with:
+        who: composite

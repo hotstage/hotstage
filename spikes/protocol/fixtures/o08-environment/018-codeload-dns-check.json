@@ -1,0 +1,88 @@
+{
+  "seconds_after_runner_start": 4.034,
+  "request": {
+    "method": "GET",
+    "url": "https://codeload.github.com/_dns",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "codeload.github.com"
+      ],
+      [
+        "User-Agent",
+        "OrchestrationId/a1bbb30d-45b5-4cf8-99a3-1776fe813b27.o08-environment.__default GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/4a485ac7-54e8-4ef5-877a-7fec35cc71e5 RunnerId/29 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/9797 CreationTime/2026-12-14T15%3A31%3A52.5282629Z (Worker)"
+      ]
+    ],
+    "body": {
+      "text": ""
+    }
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Access-Control-Allow-Origin",
+        "https://render.githubusercontent.com"
+      ],
+      [
+        "Cache-Control",
+        "max-age=0"
+      ],
+      [
+        "Content-Security-Policy",
+        "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+      ],
+      [
+        "cross-origin-resource-policy",
+        "cross-origin"
+      ],
+      [
+        "Strict-Transport-Security",
+        "max-age=31536000"
+      ],
+      [
+        "Vary",
+        "Authorization,Accept-Encoding"
+      ],
+      [
+        "X-Content-Type-Options",
+        "nosniff"
+      ],
+      [
+        "X-Frame-Options",
+        "deny"
+      ],
+      [
+        "X-XSS-Protection",
+        "1; mode=block"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:53 GMT"
+      ],
+      [
+        "Content-Length",
+        "2"
+      ],
+      [
+        "Content-Type",
+        "text/plain; charset=utf-8"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "DFEA:197921:3009E:42EAF:6B200BE9"
+      ],
+      [
+        "x-github-edge-region",
+        "iad"
+      ]
+    ],
+    "body": {
+      "text": "OK"
+    },
+    "seconds_to_respond": 0.041
+  }
+}

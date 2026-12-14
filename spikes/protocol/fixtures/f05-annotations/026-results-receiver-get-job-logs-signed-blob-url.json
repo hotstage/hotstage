@@ -1,0 +1,86 @@
+{
+  "seconds_after_runner_start": 41.437,
+  "request": {
+    "method": "POST",
+    "url": "https://results-receiver.actions.githubusercontent.com/twirp/results.services.receiver.Receiver/GetJobLogsSignedBlobURL",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "results-receiver.actions.githubusercontent.com"
+      ],
+      [
+        "Authorization",
+        "Bearer <JWT#36:{\"alg\":\"RS256\",\"kid\":\"38826b17-6a30-5f9b-b169-8beb8202f723\",\"typ\":\"JWT\",\"x5t\":\"ykNaY4qM_ta4k2TgZOCEYLkcYlA\"}.{\"IdentityTypeClaim\":\"System:ServiceIdentity\",\"ac\":\"[{\\\"Scope\\\":\\\"refs/heads/main\\\",\\\"Permission\\\":3}]\",\"acsl\":\"10\",\"aud\":\"vso:671b6d88-0099-4209-99ab-d9f9529e3802\",\"billing_owner_id\":\"O_kgDOFfbhLg\",\"exp\":1797263147,\"http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"iat\":1797262247,\"iss\":\"https://token.actions.githubusercontent.com\",\"job_id\":\"3dab4a1a-e925-51e1-9da8-3bd8efa931c6\",\"job_workflow_ref\":\"hotstage/protocol-capture-spike/.github/workflows/features.yml@refs/heads/main\",\"job_workflow_sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"nameid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"nbf\":1797261947,\"orch_id\":\"0a610ec1-bb7c-472b-8776-83ceb346cc07.f05-annotations.__default\",\"owner_id\":\"R_kgDOWTM1YQ\",\"plan_id\":\"0a610ec1-bb7c-472b-8776-83ceb346cc07\",\"repository_id\":\"1496528225\",\"repository_owner_id\":\"368501038\",\"repository_visibility\":\"private\",\"run_id\":\"49322584605\",\"run_number\":\"1\",\"run_type\":\"full\",\"runner_id\":\"7\",\"runner_type\":\"self-hosted\",\"scp\":\"Actions.Results:0a610ec1-bb7c-472b-8776-83ceb346cc07:3dab4a1a-e925-51e1-9da8-3bd8efa931c6 Actions.Runner:0a610ec1-bb7c-472b-8776-83ceb346cc07:3dab4a1a-e925-51e1-9da8-3bd8efa931c6 Actions.UploadArtifacts:0a610ec1-bb7c-472b-8776-83ceb346cc07:3dab4a1a-e925-51e1-9da8-3bd8efa931c6 Actions.GenericRead:00000000-0000-0000-0000-000000000000\",\"sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"trust_tier\":\"2\"}.signature-removed>"
+      ],
+      [
+        "Accept",
+        "application/json"
+      ],
+      [
+        "User-Agent",
+        "VSServices/2.339.0.0 (NetStandard; Ubuntu 26.04.1 LTS) OrchestrationId/0a610ec1-bb7c-472b-8776-83ceb346cc07.f05-annotations.__default GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/e8e3bfb4-a6c9-41c0-8b9d-7d8f49ff0f16 RunnerId/7 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/4289 CreationTime/2026-12-14T15%3A30%3A48.4822900Z (Worker) (Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "X-Actions-Session",
+        "1a788708-3fee-4e2e-ac1d-70b26647f748"
+      ],
+      [
+        "Content-Type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "Content-Length",
+        "135"
+      ]
+    ],
+    "body": {
+      "json": {
+        "workflow_job_run_backend_id": "3dab4a1a-e925-51e1-9da8-3bd8efa931c6",
+        "workflow_run_backend_id": "0a610ec1-bb7c-472b-8776-83ceb346cc07"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "550"
+      ],
+      [
+        "Content-Type",
+        "application/json"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:30:51 GMT"
+      ],
+      [
+        "x-github-backend",
+        "Kubernetes"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "C9AA:316448:8C605E:915D8F:6B200BAB"
+      ],
+      [
+        "x-github-edge-region",
+        "iad"
+      ],
+      [
+        "Server",
+        "github.com"
+      ]
+    ],
+    "body": {
+      "json": {
+        "logs_url": "https://productionresultssa30.blob.core.windows.net/actions-results/0a610ec1-bb7c-472b-8776-83ceb346cc07/workflow-job-run-3dab4a1a-e925-51e1-9da8-3bd8efa931c6/logs/job/job-logs.txt?se=2026-12-14T16%3A30%3A51Z&sig=<SAS-SIG#41>&ske=2026-12-14T19%3A20%3A45Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A45Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A30%3A46Z&sv=2025-11-05",
+        "blob_storage_type": "BLOB_STORAGE_TYPE_AZURE"
+      }
+    },
+    "seconds_to_respond": 0.048
+  }
+}

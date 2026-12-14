@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 11.161,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/a1bbb30d-45b5-4cf8-99a3-1776fe813b27/workflow-job-run-45c709c9-1097-575e-8feb-76cbf5897f3e/logs/job/job-logs.txt?se=2026-12-14T16%3A31%3A39Z&sig=<SAS-SIG#199>&ske=2026-12-14T19%3A20%3A46Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A46Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A34Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "5a7d2ac8-99fe-4e57-878a-b0c441f23c57"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "6455"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:32.4930931Z Current runner version: '2.339.0'\n2026-12-14T15:31:32.4939617Z Runner name: 'hs-cap-4-21-a024'\n2026-12-14T15:31:32.4941113Z Runner group name: 'Default'\n2026-12-14T15:31:32.4942459Z Machine name: 'hs-capture'\n2026-12-14T15:31:32.4945920Z ##[group]GITHUB_TOKEN Permissions\n2026-12-14T15:31:32.4949354Z Contents: read\n2026-12-14T15:31:32.4950020Z Metadata: read\n2026-12-14T15:31:32.4950752Z Packages: read\n2026-12-14T15:31:32.4951478Z ##[endgroup]\n2026-12-14T15:31:32.4953744Z Secret source: Actions\n2026-12-14T15:31:32.4954998Z Cache mode: write\n2026-12-14T15:31:32.4956136Z Runner is running behind proxy server 'http://10.0.2.2:18084' for all HTTP requests.\n2026-12-14T15:31:32.4957614Z Runner is running behind proxy server 'http://10.0.2.2:18084' for all HTTPS requests.\n2026-12-14T15:31:32.4959000Z Prepare workflow directory\n2026-12-14T15:31:32.5759700Z Prepare all required actions\n2026-12-14T15:31:32.5910836Z Complete job name: o01-matrix-container (debian:bookworm-slim)\n2026-12-14T15:31:32.6949471Z ##[group]Checking docker version\n2026-12-14T15:31:32.6965381Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'\n2026-12-14T15:31:32.7278681Z '1.52'\n2026-12-14T15:31:32.7296698Z Docker daemon API version: '1.52'\n2026-12-14T15:31:32.7298002Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'\n2026-12-14T15:31:32.7547352Z '1.52'\n2026-12-14T15:31:32.7576696Z Docker client API version: '1.52'\n2026-12-14T15:31:32.7583701Z ##[endgroup]\n2026-12-14T15:31:32.7587615Z ##[group]Clean up resources from previous jobs\n2026-12-14T15:31:32.7594057Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter \"label=6b49b3\"\n2026-12-14T15:31:32.7786532Z ##[command]/usr/bin/docker network prune --force --filter \"label=6b49b3\"\n2026-12-14T15:31:32.7996340Z ##[endgroup]\n2026-12-14T15:31:32.7997076Z ##[group]Create local container network\n2026-12-14T15:31:32.8096498Z ##[command]/usr/bin/docker network create --label 6b49b3 github_network_8f585311e419432887bf30e5b849cf72\n2026-12-14T15:31:33.0184754Z 4b722e84bd3acf49182ee1daa284d2b3f03861f21d8adbbd2a29537fad3c2d43\n2026-12-14T15:31:33.0226036Z ##[endgroup]\n2026-12-14T15:31:33.0251150Z ##[group]Starting job container\n2026-12-14T15:31:33.0276215Z ##[command]/usr/bin/docker pull debian:bookworm-slim\n2026-12-14T15:31:33.5600531Z bookworm-slim: Pulling from library/debian\n2026-12-14T15:31:34.0128063Z b1dd3d113aab: Pulling fs layer\n2026-12-14T15:31:34.7595443Z b1dd3d113aab: Download complete\n2026-12-14T15:31:34.7596263Z fce09a93182b: Download complete\n2026-12-14T15:31:35.5309786Z b1dd3d113aab: Pull complete\n2026-12-14T15:31:35.5310928Z Digest: sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e\n2026-12-14T15:31:35.5311756Z Status: Downloaded newer image for debian:bookworm-slim\n2026-12-14T15:31:35.5435886Z docker.io/library/debian:bookworm-slim\n2026-12-14T15:31:35.5513496Z ##[command]/usr/bin/docker create --name 5c70e13961ae4477a4ef67c8711c74f6_debianbookwormslim_75e3e9 --label 6b49b3 --workdir /__w/protocol-capture-spike/protocol-capture-spike --network github_network_8f585311e419432887bf30e5b849cf72  -e \"HTTP_PROXY=http://10.0.2.2:18084\" -e \"http_proxy=http://10.0.2.2:18084\" -e \"HTTPS_PROXY=http://10.0.2.2:18084\" -e \"https_proxy=http://10.0.2.2:18084\" -e \"HOME=/github/home\" -e GITHUB_ACTIONS=true -e CI=true -v \"/var/run/docker.sock\":\"/var/run/docker.sock\" -v \"/home/runner/slots/4/_work\":\"/__w\" -v \"/home/runner/slots/4/externals\":\"/__e\":ro -v \"/home/runner/slots/4/_work/_temp\":\"/__w/_temp\" -v \"/home/runner/slots/4/_work/_actions\":\"/__w/_actions\" -v \"/home/runner/slots/4/_work/_tool\":\"/__w/_tool\" -v \"/home/runner/slots/4/_work/_temp/_github_home\":\"/github/home\" -v \"/home/runner/slots/4/_work/_temp/_github_workflow\":\"/github/workflow\" --entrypoint \"tail\" debian:bookworm-slim \"-f\" \"/dev/null\"\n2026-12-14T15:31:36.9445254Z eac9c5496015ce412807c0d3bfe2a590d5fbfe835ffe7505db72a9ffb970c59a\n2026-12-14T15:31:36.9500657Z ##[command]/usr/bin/docker start eac9c5496015ce412807c0d3bfe2a590d5fbfe835ffe7505db72a9ffb970c59a\n2026-12-14T15:31:37.2871374Z eac9c5496015ce412807c0d3bfe2a590d5fbfe835ffe7505db72a9ffb970c59a\n2026-12-14T15:31:37.2907332Z ##[command]/usr/bin/docker ps --all --filter id=eac9c5496015ce412807c0d3bfe2a590d5fbfe835ffe7505db72a9ffb970c59a --filter status=running --no-trunc --format \"{{.ID}} {{.Status}}\"\n2026-12-14T15:31:37.3341391Z eac9c5496015ce412807c0d3bfe2a590d5fbfe835ffe7505db72a9ffb970c59a Up Less than a second\n2026-12-14T15:31:37.3429426Z ##[command]/usr/bin/docker inspect --format \"{{range .Config.Env}}{{println .}}{{end}}\" eac9c5496015ce412807c0d3bfe2a590d5fbfe835ffe7505db72a9ffb970c59a\n2026-12-14T15:31:37.3617608Z HTTPS_PROXY=http://10.0.2.2:18084\n2026-12-14T15:31:37.3619017Z https_proxy=http://10.0.2.2:18084\n2026-12-14T15:31:37.3621708Z HOME=/github/home\n2026-12-14T15:31:37.3622477Z GITHUB_ACTIONS=true\n2026-12-14T15:31:37.3622906Z CI=true\n2026-12-14T15:31:37.3623285Z HTTP_PROXY=http://10.0.2.2:18084\n2026-12-14T15:31:37.3623721Z http_proxy=http://10.0.2.2:18084\n2026-12-14T15:31:37.3624674Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n2026-12-14T15:31:37.3637178Z ##[endgroup]\n2026-12-14T15:31:37.3648705Z ##[group]Waiting for all services to be ready\n2026-12-14T15:31:37.3651250Z ##[endgroup]\n2026-12-14T15:31:37.3935469Z ##[group]Run head -n 2 /etc/os-release\n2026-12-14T15:31:37.3936161Z \u001b[36;1mhead -n 2 /etc/os-release\u001b[0m\n2026-12-14T15:31:37.3941486Z shell: sh -e {0}\n2026-12-14T15:31:37.3942171Z env:\n2026-12-14T15:31:37.3942563Z   WORKFLOW_LEVEL: from-workflow\n2026-12-14T15:31:37.3942995Z ##[endgroup]\n2026-12-14T15:31:37.4789403Z PRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"\n2026-12-14T15:31:37.4790246Z NAME=\"Debian GNU/Linux\"\n2026-12-14T15:31:37.4965354Z Stop and remove container: 5c70e13961ae4477a4ef67c8711c74f6_debianbookwormslim_75e3e9\n2026-12-14T15:31:37.4970357Z ##[command]/usr/bin/docker rm --force eac9c5496015ce412807c0d3bfe2a590d5fbfe835ffe7505db72a9ffb970c59a\n2026-12-14T15:31:37.9274481Z eac9c5496015ce412807c0d3bfe2a590d5fbfe835ffe7505db72a9ffb970c59a\n2026-12-14T15:31:37.9313407Z Remove container network: github_network_8f585311e419432887bf30e5b849cf72\n2026-12-14T15:31:37.9318391Z ##[command]/usr/bin/docker network rm github_network_8f585311e419432887bf30e5b849cf72\n2026-12-14T15:31:38.0738689Z github_network_8f585311e419432887bf30e5b849cf72\n2026-12-14T15:31:38.0806189Z Cleaning up orphan processes\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "P8Rm4w5Gt6tGDXfeL+4mFg=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:39 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F759308355\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "161cf21b-601e-00b3-1de0-8bc8cf000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "5a7d2ac8-99fe-4e57-878a-b0c441f23c57"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "bA/zW0EsKSs="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:38 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.039
+  }
+}

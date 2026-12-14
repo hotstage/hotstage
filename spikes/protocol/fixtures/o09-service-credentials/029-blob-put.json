@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 11.566,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/a1bbb30d-45b5-4cf8-99a3-1776fe813b27/workflow-job-run-677262a0-75ac-5beb-ac74-84a41fb243d5/logs/steps/step-logs-73db962b-eaef-4eec-b7c7-1c2d78ef4d28.txt?se=2026-12-14T16%3A31%3A58Z&sig=<SAS-SIG#259>&ske=2026-12-14T19%3A23%3A44Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A23%3A44Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A53Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "ccf24b18-a700-4f82-9e58-d24bc097b92e"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "2340"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:56.8552938Z Print service container logs: 4b48ad6f407d4eb8a57d4f125f7936ae_ghcriovalkeyiovalkey8alpine_961b9d\n2026-12-14T15:31:56.8556037Z ##[command]/usr/bin/docker logs --details 76d614230b94b249e0ced929a1b92b7109849516421abda62a3a4869c4da4a71\n2026-12-14T15:31:56.8677374Z  7:M 14 Dec 2026 15:31:56.753 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.\n2026-12-14T15:31:56.8678838Z  7:M 14 Dec 2026 15:31:56.753 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo\n2026-12-14T15:31:56.8679278Z  7:M 14 Dec 2026 15:31:56.753 * Valkey version=8.1.13, bits=64, commit=00000000, modified=1, pid=7, just started\n2026-12-14T15:31:56.8679938Z  7:M 14 Dec 2026 15:31:56.753 # Warning: no config file specified, using the default config. In order to specify a config file use valkey-server /path/to/valkey.conf\n2026-12-14T15:31:56.8680874Z  7:M 14 Dec 2026 15:31:56.754 * Increased maximum number of open files to 10032 (it was originally set to 1024).\n2026-12-14T15:31:56.8681382Z  7:M 14 Dec 2026 15:31:56.754 * monotonic clock: POSIX clock_gettime\n2026-12-14T15:31:56.8681725Z  7:M 14 Dec 2026 15:31:56.754 * Running mode=standalone, port=6379.\n2026-12-14T15:31:56.8682092Z  7:M 14 Dec 2026 15:31:56.754 * Server initialized\n2026-12-14T15:31:56.8682460Z  7:M 14 Dec 2026 15:31:56.754 * Ready to accept connections tcp\n2026-12-14T15:31:56.8717731Z Stop and remove container: 4b48ad6f407d4eb8a57d4f125f7936ae_ghcriovalkeyiovalkey8alpine_961b9d\n2026-12-14T15:31:56.8722441Z ##[command]/usr/bin/docker rm --force 76d614230b94b249e0ced929a1b92b7109849516421abda62a3a4869c4da4a71\n2026-12-14T15:31:57.2816023Z 76d614230b94b249e0ced929a1b92b7109849516421abda62a3a4869c4da4a71\n2026-12-14T15:31:57.2841085Z Remove container network: github_network_2c1005166d6e4207b4be56417aa8fc04\n2026-12-14T15:31:57.2844584Z ##[command]/usr/bin/docker network rm github_network_2c1005166d6e4207b4be56417aa8fc04\n2026-12-14T15:31:57.4112856Z github_network_2c1005166d6e4207b4be56417aa8fc04\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "JBThqhqB3JJIJ3i0g5aCWg=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:58 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F76489003D\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "4fce06d9-d01e-0005-76e0-8bd0d1000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "ccf24b18-a700-4f82-9e58-d24bc097b92e"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "ELM34m4L0Vo="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:58 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.039
+  }
+}

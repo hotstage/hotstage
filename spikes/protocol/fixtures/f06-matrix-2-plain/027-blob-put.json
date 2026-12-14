@@ -1,0 +1,116 @@
+{
+  "seconds_after_runner_start": 48.864,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa30.blob.core.windows.net/actions-results/0a610ec1-bb7c-472b-8776-83ceb346cc07/workflow-job-run-e27758c7-f684-50e6-abde-d3dd90917b3d/logs/job/job-logs.txt?se=2026-12-14T16%3A30%3A52Z&sig=<SAS-SIG#53>&ske=2026-12-14T19%3A20%3A15Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A15Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A30%3A47Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa30.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "7abf6ef5-cda2-42d7-9e57-46294d4002ac"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "1426"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:30:49.7051526Z Current runner version: '2.339.0'\n2026-12-14T15:30:49.7060853Z Runner name: 'hs-cap-4-4-8ce1'\n2026-12-14T15:30:49.7062384Z Runner group name: 'Default'\n2026-12-14T15:30:49.7063959Z Machine name: 'hs-capture'\n2026-12-14T15:30:49.7068838Z ##[group]GITHUB_TOKEN Permissions\n2026-12-14T15:30:49.7072337Z Contents: read\n2026-12-14T15:30:49.7073497Z Metadata: read\n2026-12-14T15:30:49.7074721Z ##[endgroup]\n2026-12-14T15:30:49.7078224Z Secret source: Actions\n2026-12-14T15:30:49.7080009Z Cache mode: write\n2026-12-14T15:30:49.7082206Z Runner is running behind proxy server 'http://10.0.2.2:18084' for all HTTP requests.\n2026-12-14T15:30:49.7084284Z Runner is running behind proxy server 'http://10.0.2.2:18084' for all HTTPS requests.\n2026-12-14T15:30:49.7086111Z Prepare workflow directory\n2026-12-14T15:30:49.7982133Z Prepare all required actions\n2026-12-14T15:30:49.8923917Z Complete job name: f06-matrix (2, plain)\n2026-12-14T15:30:50.0291824Z ##[group]Run echo \"matrix n=$N flavour=$FLAVOUR\"\n2026-12-14T15:30:50.0292492Z \u001b[36;1mecho \"matrix n=$N flavour=$FLAVOUR\"\u001b[0m\n2026-12-14T15:30:50.0339302Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:30:50.0340130Z env:\n2026-12-14T15:30:50.0340753Z   N: 2\n2026-12-14T15:30:50.0341177Z   FLAVOUR: plain\n2026-12-14T15:30:50.0341609Z ##[endgroup]\n2026-12-14T15:30:50.0541531Z matrix n=2 flavour=plain\n2026-12-14T15:30:50.0881388Z Cleaning up orphan processes\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "wWR9HZt9ytIcI12VMQY3ow=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:30:52 GMT"
+      ],
+      [
+        "Server",
+        "Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F73CBBD05E\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "f8522a35-601e-0066-49e0-8b3488000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "7abf6ef5-cda2-42d7-9e57-46294d4002ac"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "holk/jMxXsw="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:30:51 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.038
+  }
+}
