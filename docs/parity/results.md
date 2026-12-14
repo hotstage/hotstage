@@ -15,8 +15,9 @@ Every entry, job and step unit gets exactly one category.
 | **flaky** | GitHub itself doesn't give a consistent outcome for the unit, and every local result is one GitHub also gave | Neither |
 | **reference error** | GitHub didn't produce a usable baseline: too few valid reference runs, or a baseline that contradicts itself | Neither |
 | **excluded** | The entry is quarantined or retired, so it wasn't run | Neither |
+| **no fresh baseline** | The entry is volatile, and the suite run has no reference runs from the same day to judge it by | Neither |
 
-The categories that count in the denominator are the ones a user would experience as "Hotstage didn't give GitHub's result". Reference errors, flaky units and excluded entries say nothing about Hotstage, so they are left out, and always reported next to the rate. The formulas are in [The parity rate](parity-rate.md).
+The categories that count in the denominator are the ones a user would experience as "Hotstage didn't give GitHub's result". Reference errors, flaky units, excluded entries and entries with no fresh baseline say nothing about Hotstage, so they are left out, and always reported next to the rate. The formulas are in [The parity rate](parity-rate.md).
 
 ### Match
 
@@ -59,11 +60,15 @@ The baseline can't be trusted:
 2. The valid reference runs resolved action references or reusable workflows to different SHAs, twice in a row ([Taking a baseline](baselines.md#taking-a-baseline)).
 3. The collector can't run the entry as it stands: a covered job needs a job that isn't covered, or no base commit lets the trigger through ([Running the comparison](runs.md)).
 
-A reference error makes the whole entry, and all its units, reference errors. It is retried in the next suite run.
+A reference error makes the whole entry, and all its units, reference errors. It is retried in the next [reference cycle](runs.md#reference-cycles), because a new baseline needs reference runs.
 
 ### Excluded
 
 The entry's `status.state` was `quarantined` or `retired` when the suite run started ([corpus README](../../corpus/README.md#status)). The entry isn't run on either side and has no job or step units. Quarantine is the corpus's existing mechanism; this specification only says when to propose it ([Flaky entries over time](#flaky-entries-over-time)).
+
+### No fresh baseline
+
+The entry is volatile (`time-dependent` or `external-content`), and the suite run isn't part of a release or weekly [reference cycle](runs.md#reference-cycles), so there are no reference runs from the same day to compare it with ([Determinism](runs.md#determinism)). An older baseline would judge Hotstage against a past day's dates or content, so the entry isn't compared, and has no job or step units in the rate. The local corpus runner may still run it, to show local errors, but gives it no verdict. Each suite run reports how many entries had no fresh baseline, and which.
 
 ## Valid reference runs
 
@@ -128,29 +133,30 @@ A detail value that differs between reference runs is **masked**: it isn't compa
 
 For each entry, the local corpus runner and the differ:
 
-1. **Exclusion.** If the entry is quarantined or retired, it is excluded. Stop.
-2. **Baseline.** Use the entry's baseline: at least 2 and usually 3 valid reference runs ([Baselines](baselines.md)). If there is none, take one. If that fails, the entry is a reference error. Stop.
+1. **Exclusion.** If the entry is quarantined or retired, it is excluded. Stop. If it is volatile and the suite run has no same-day reference runs, it has no fresh baseline. Stop.
+2. **Baseline.** Use the entry's baseline: at least 2 and usually 3 valid reference runs ([Baselines](baselines.md)). If there is none, take one, in a reference cycle; in any other suite run, the entry is a reference error until the next cycle takes one. If taking it fails, the entry is a reference error. Stop.
 3. **First local run.** Run the entry locally once.
 4. **Classify.** A unit with a local error in any local run so far is a local error. Otherwise, a unit declared skipped in any local run's fidelity report is unsupported. Compare every other unit, as above. Repeat this step after every new run.
 5. **Confirm.** If any unit is a mismatch, run the entry locally twice more, and compare again with all three local runs. A difference seen once is not enough: it may have been a rare outcome on either side.
-6. **Extend.** If a unit is still a mismatch, and for one of its differing signals either L or R has more than one value, take up to 3 more valid reference runs, in at most 5 attempts, and compare again with all of them. This settles whether GitHub also gives the local value sometimes. The new runs must resolve every reference to the SHAs and digests the baseline recorded; if one doesn't, it isn't used, and the entry keeps the result from step 5. The runs are added to the baseline ([Baselines](baselines.md#what-a-baseline-holds)).
+6. **Extend.** If a unit is still a mismatch, and for one of its differing signals either L or R has more than one value, take up to 3 more valid reference runs, in at most 5 attempts, and compare again with all of them. This settles whether GitHub also gives the local value sometimes. Extension runs are taken only in a [reference cycle](runs.md#reference-cycles): in any other suite run, the entry keeps its result from step 5, and the runs are taken in the next cycle. The new runs must resolve every reference to the SHAs and digests the baseline recorded; if one doesn't, it isn't used, and the entry keeps the result from step 5. The runs are added to the baseline ([Baselines](baselines.md#what-a-baseline-holds)).
 7. **Record** each unit's category, the signals that differ or are unstable, the masked values, and the unobserved signals.
 
 At most 3 local runs and 6 valid reference runs are used for one entry in one suite run.
 
-**Volatile entries.** For an entry that is `time-dependent` or `external-content` ([Determinism](runs.md#determinism)), the baseline is taken in the suite run itself, and the runs are interleaved: reference run 1; local run 1; reference runs 2 and 3; then any confirmation runs, and any extension runs. Every run of the entry in the suite run must start on the same UTC day. If the baseline has to be taken again (its runs resolved references differently), the local runs made against it are discarded and repeated. If the runs can't all start on one UTC day, the comparison is discarded, the entry is a reference error for this suite run, and it is tried again in the next.
+**Volatile entries.** For an entry that is `time-dependent` or `external-content` ([Determinism](runs.md#determinism)), in a suite run of a release or weekly cycle, the baseline is taken in the suite run itself, and the runs are interleaved: reference run 1; local run 1; reference runs 2 and 3; then any confirmation runs, and any extension runs. Every run of the entry in the suite run must start on the same UTC day. If the baseline has to be taken again (its runs resolved references differently), the local runs made against it are discarded and repeated. If the runs can't all start on one UTC day, the comparison is discarded, the entry is a reference error for this suite run, and it is tried again in the next cycle.
 
 ### Combining units
 
 A job's category comes from its own signals and from its steps; an entry's from its own signals and its jobs. Where several apply, the first in this order wins:
 
 1. excluded
-2. reference error
-3. local error
-4. unsupported (at job level: if the job or one of its steps was declared skipped)
-5. mismatch
-6. flaky
-7. match
+2. no fresh baseline
+3. reference error
+4. local error
+5. unsupported (at job level: if the job or one of its steps was declared skipped)
+6. mismatch
+7. flaky
+8. match
 
 At **entry level** the order differs in one place: **mismatch comes before unsupported**. An entry with one mismatched job and one unsupported job is a mismatch, because it is known to be wrong, not just incomplete. At job level, an unsupported job isn't compared at all, so it can't also be a mismatch.
 

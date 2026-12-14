@@ -25,10 +25,11 @@ Raw observations are kept so that a comparison can be repeated under a later spe
 
 ## Where baselines are stored
 
-Baselines are open conformance data ([charter, principle 6](../../CHARTER.md#design-principles)). A separate public data repository is approved ([Decisions](targets.md#decisions)), subject to a licence check per source repository before anything is published in it, logs of third-party workflows included ([Open questions](open-questions.md#for-the-reference-collector-p3-03-to-verify)). The layout, for the tooling units to confirm:
+Baselines are open conformance data ([charter, principle 6](../../CHARTER.md#design-principles)). The storage below is approved ([Decisions](targets.md#decisions)), subject to a licence check per source repository before anything is published, logs of third-party workflows included ([Open questions](open-questions.md#for-the-reference-collector-p3-03-to-verify)). The layout, for the tooling units to confirm:
 
-- **Manifests and normalised observations** as JSON, in a public data repository separate from this one, one folder per entry and one file per baseline. Baselines change often and are large in total, so they would swamp this repository's history.
-- **Logs and artifact archives** in storage suited to large files, linked from the manifests.
+- **Results** (manifests, normalised observations and comparison results) as JSON, in a public data repository separate from this one, one folder per entry and one file per baseline. Baselines change often and are large in total, so they would swamp this repository's history.
+- **Logs and artifact archives** in an object store, linked from the manifests. Cloudflare R2 is proposed; the tooling units choose and set it up.
+- **A yearly snapshot** of the data repository and the archives, deposited with a DOI on Zenodo, so that published rates can be cited and checked after the live data has moved on.
 - **Append-only.** Nothing recorded in a baseline is ever changed or removed. The only addition allowed is more reference runs, taken to settle a comparison ([The procedure](results.md#the-procedure), step 6); later comparisons use all its valid runs. A new baseline supersedes an old one, and every comparison names the baseline and the runs it used, so old results can always be traced.
 
 The file formats are for P3-03. This specification defines what they must contain, not how.
@@ -53,12 +54,13 @@ A baseline is **current** until one of these happens; the entry then needs a new
 | Trigger | Why |
 | --- | --- |
 | The entry's run key changes | The entry now describes a different run. Changes to other fields, such as `status`, `features`, `licence` or `provenance`, don't affect the run |
-| The entry is volatile (`time-dependent` or `external-content`) | Its results change with time, so it gets a fresh baseline in every suite run ([Determinism](runs.md#determinism)) |
-| The baseline is 30 days old | GitHub updates its runner images, its runner and its services continually. A month keeps the comparison close to today's GitHub at the cost of about one reference run of the corpus a month, and well within the 90 days before GitHub deletes logs and artifacts |
+| The entry is volatile (`time-dependent` or `external-content`) | Its results change with time, so it gets a fresh baseline in every release and weekly cycle, and is judged only in those cycles' suite runs ([Determinism](runs.md#determinism)) |
+| A release cycle | Every baseline is retaken in each release cycle ([Reference cycles](runs.md#reference-cycles)), so a release is judged against today's GitHub |
+| The baseline is 30 days old, and a sentinel run differs from it | GitHub updates its runner images, its runner and its services continually. Each weekly cycle compares one sentinel run of every deterministic entry with its baseline, as a comparison with the baseline in the reference's place and the sentinel run in the local side's. A baseline older than 30 days stays current only while its sentinel runs agree with it; once one differs, the entry gets a new baseline in the next cycle. A month is well within the 90 days before GitHub deletes logs and artifacts |
 | A label an entry uses moves or is retired (such as `ubuntu-latest` moving to a new release) | The jobs now run on a different image |
 | A new spec version changes what is collected (a new signal, a new probe) | The old baseline lacks the new observations. A version that only changes comparison rules needs no refresh: the stored observations are compared again |
 
-The 30-day interval is approved as a starting point ([Decisions](targets.md#decisions)). It may change, by pull request, once the empirical pilot that R05 designs gives data on how quickly baselines go stale.
+The 30-day interval is approved as a starting point ([Decisions](targets.md#decisions)). With one release about every 30 days, which the [run volume](runs.md#reference-run-volume) assumes, the release cycle refreshes most baselines before they reach it. It may change, by pull request, once the empirical pilot that R05 designs gives data on how quickly baselines go stale.
 
 ## Telling changes apart
 
@@ -73,8 +75,8 @@ Every comparison records four things that can change between two suite runs: the
 4. **Hotstage.** Otherwise, if the Hotstage version changed, it is a **Hotstage change**: a **regression** if the entry left `match`, an **improvement** if it reached it.
 5. **Noise.** If nothing changed, the entry behaves inconsistently on one side, and should be examined as possibly flaky.
 
-For a **volatile** entry the baseline changes in every suite run, so step 3 is skipped for it: if the Hotstage version changed, go to step 4; if not, the change is attributed to GitHub or the external content, without more detail.
+For a **volatile** entry the baseline changes in every suite run that judges it, so step 3 is skipped for it: if the Hotstage version changed, go to step 4; if not, the change is attributed to GitHub or the external content, without more detail.
 
 If more than one of entry, baseline and Hotstage changed between A and B, other than as allowed above, the attribution is **confounded**. The tooling then separates the causes by running the older Hotstage against the new baseline (or, for a deterministic entry whose old baseline is still current, the new Hotstage against the old baseline).
 
-To keep attribution simple, suite runs that judge a Hotstage change reuse current baselines, and baseline refreshes run against an unchanged Hotstage version, so that each suite run changes one thing at a time. Comparing each new baseline with the one it replaces is also the charter's **drift detection** ([hard limits](../../CHARTER.md#hard-limits)): it shows when GitHub's behaviour changes, before it shows up as a fall in parity.
+To keep attribution simple, suite runs that judge a Hotstage change reuse current baselines, and baseline refreshes run against an unchanged Hotstage version, so that each suite run changes one thing at a time. A release cycle changes both at once: it retakes every baseline for a new release. Its attribution separates them by also running the previous release against the new baselines, locally, which needs no reference runs. Comparing each new baseline with the one it replaces is also the charter's **drift detection** ([hard limits](../../CHARTER.md#hard-limits)): it shows when GitHub's behaviour changes, before it shows up as a fall in parity.

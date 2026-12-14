@@ -4,8 +4,8 @@ Hotstage's headline number is its parity rate: how often a workflow run locally 
 
 It is written for the people who will build the reference collector, the local corpus runner and the differ, and for anyone who reads a parity number and wants to know what it counts. The fidelity report that every Hotstage run shows its user ([principle 4](../../CHARTER.md#design-principles)) uses the same vocabulary: see the [glossary](../glossary.md).
 
-- **Status:** version 2 of the specification, written before any of the tooling exists. Nothing here runs yet.
-- **Spec version:** `parity-spec/2`. Every comparison records the spec version it was made under (see [Versions of this specification](#versions-of-this-specification)).
+- **Status:** version 3 of the specification, written before any of the tooling exists. Nothing here runs yet.
+- **Spec version:** `parity-spec/3`. Every comparison records the spec version it was made under (see [Versions of this specification](#versions-of-this-specification)).
 - **Targets:** the rates Hotstage must reach at each phase, and the conditions a measurement must meet, are in [Parity targets](targets.md), with the decisions approved on this specification.
 - **Not covered here:** the tooling itself (phase 3), the layout of the fidelity report (unit P2-13), and how Hotstage presents its server URL (unit P2-18).
 
@@ -61,3 +61,4 @@ The specification has a version, `parity-spec/N`. Every comparison and every pub
 | --- | --- |
 | `parity-spec/1` | The first version (unit P0-12) |
 | `parity-spec/2` | Service URLs become placeholders on both sides (rule [N8](normalisation.md#n8-service-urls)), replacing the rewrite of Hotstage's URLs to GitHub's in N5; breakdowns by host, x64-on-arm64 path and VM size; jobs that need `/dev/kvm` unsupported on hosts without nested virtualisation; reference repositories are forks; masked outputs and dropped outputs are one class (rule [N9](normalisation.md#n9-masked-outputs)); corrections from research run R05 (path filter limits, runner names from the job object, the pinned API version, step summaries, timeouts and cancellation, artifact digests); the flakiness rule made provisional; run volume added (unit P0-13) |
+| `parity-spec/3` | A suite run is local only, and reference runs happen in release and weekly reference cycles ([Reference cycles](runs.md#reference-cycles)); volatile entries are judged only in suite runs with same-day reference runs, and are otherwise **no fresh baseline**, a new category left out of the rate ([Results](results.md#no-fresh-baseline)); extension runs wait for the next cycle; a weekly sentinel run keeps a baseline older than 30 days current; run volume recomputed for that schedule; the dispatch response and the missing runner and machine name lines confirmed by the smoke test (unit P0-14) |
