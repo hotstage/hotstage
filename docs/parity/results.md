@@ -39,7 +39,7 @@ A job that needs, directly or through other jobs, a job with a local error is a 
 
 ### Unsupported
 
-Hotstage declares, in the fidelity report of the local run itself, that it skipped a unit because it can't run it: for example, a macOS job when no Mac is available, or a feature Hotstage doesn't have yet. The declaration must be made during the run. The local corpus runner reads it and must not add to it, and nothing decided after the comparison can make a unit unsupported.
+Hotstage declares, in the fidelity report of the local run itself, that it skipped a unit because it can't run it: for example, a macOS job when no Mac is available, a job that needs `/dev/kvm` on a host without nested virtualisation, or a feature Hotstage doesn't have yet. The declaration must be made during the run. The local corpus runner reads it and must not add to it, and nothing decided after the comparison can make a unit unsupported.
 
 - A step declared skipped is unsupported, and so is the job that contains it: its other signals would be affected.
 - A job declared skipped is unsupported, and so are its steps, and every job that needs it.

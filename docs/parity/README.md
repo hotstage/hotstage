@@ -4,9 +4,10 @@ Hotstage's headline number is its parity rate: how often a workflow run locally 
 
 It is written for the people who will build the reference collector, the local corpus runner and the differ, and for anyone who reads a parity number and wants to know what it counts. The fidelity report that every Hotstage run shows its user ([principle 4](../../CHARTER.md#design-principles)) uses the same vocabulary: see the [glossary](../glossary.md).
 
-- **Status:** version 1 of the specification, written before any of the tooling exists. Nothing here runs yet.
-- **Spec version:** `parity-spec/1`. Every comparison records the spec version it was made under (see [Versions of this specification](#versions-of-this-specification)).
-- **Not covered here:** the parity targets (unit P0-13), the tooling itself (phase 3), and the layout of the fidelity report (unit P2-13).
+- **Status:** version 2 of the specification, written before any of the tooling exists. Nothing here runs yet.
+- **Spec version:** `parity-spec/2`. Every comparison records the spec version it was made under (see [Versions of this specification](#versions-of-this-specification)).
+- **Targets:** the rates Hotstage must reach at each phase, and the conditions a measurement must meet, are in [Parity targets](targets.md), with the decisions approved on this specification.
+- **Not covered here:** the tooling itself (phase 3), the layout of the fidelity report (unit P2-13), and how Hotstage presents its server URL (unit P2-18).
 
 The words "must", "must not" and "may" state requirements on the tooling.
 
@@ -19,6 +20,7 @@ The words "must", "must not" and "may" state requirements on the tooling.
 | [Results](results.md) | The result categories, how a comparison reaches one, flakiness, and how the categories connect to the fidelity report |
 | [The parity rate](parity-rate.md) | The formulas at entry, job and step level, matrix weighting, breakdowns by operating system and feature, and the recommended headline measure |
 | [Running the comparison](runs.md) | Preparing a run, simulating triggers on both sides, moving references, runner images, determinism classes, and the safety requirements for reference runs |
+| [Parity targets](targets.md) | The targets per phase and for 1.0, how they are measured, the reference hosts and VM sizes they are measured on, the corpus subsets they apply to, and the decisions approved on this specification |
 | [Baselines](baselines.md) | How reference results are stored, refreshed and versioned, and how a corpus change, a GitHub change and a Hotstage regression are told apart |
 | [Prior art](prior-art.md) | What this specification takes from web-platform-tests, test262, Kubernetes conformance, Bun, Deno and Wine |
 | [Open questions](open-questions.md) | What the reference collector (P3-03) must verify against real GitHub behaviour, and questions for an empirical research run |
@@ -31,9 +33,9 @@ For each active entry of the [conformance corpus](../../corpus/README.md):
 2. **Run on GitHub.** The collector triggers the entry's event three times, as three separate workflow runs, one after another. These three *reference runs* form the entry's *baseline*. Every action reference, reusable workflow and container image each run resolves is recorded as a commit SHA or image digest ([Baselines](baselines.md)).
 3. **Run locally.** The local corpus runner runs the same prepared commit, for the same event, with every reference pinned to what the reference runs resolved ([Moving references](runs.md#moving-references)).
 4. **Observe.** Both sides are observed the same way: GitHub's REST API on the reference side and Hotstage's equivalent locally, the job logs on both sides, and the probe's output in those logs ([Units and signals](units-and-signals.md)).
-5. **Normalise.** Values that are expected to differ, such as run ids, URLs, temporary names and log timestamps, are rewritten to placeholders on both sides ([Normalisation](normalisation.md)).
+5. **Normalise.** Values that are expected to differ, such as run ids, service URLs, temporary names and log timestamps, are rewritten to placeholders on both sides ([Normalisation](normalisation.md)).
 6. **Compare and classify.** Each step, job and entry gets one category: match, mismatch, local error, reference error, flaky, unsupported or excluded ([Results](results.md)).
-7. **Aggregate.** The categories are counted into parity rates, overall and by operating system, architecture, feature and mode ([The parity rate](parity-rate.md)).
+7. **Aggregate.** The categories are counted into parity rates, overall and by operating system, architecture, feature, host and mode ([The parity rate](parity-rate.md)), and compared with the [targets](targets.md).
 
 ## Principles
 
@@ -58,3 +60,4 @@ The specification has a version, `parity-spec/N`. Every comparison and every pub
 | Version | Change |
 | --- | --- |
 | `parity-spec/1` | The first version (unit P0-12) |
+| `parity-spec/2` | Service URLs become placeholders on both sides (rule [N8](normalisation.md#n8-service-urls)), replacing the rewrite of Hotstage's URLs to GitHub's in N5; breakdowns by host, x64-on-arm64 path and VM size; jobs that need `/dev/kvm` unsupported on hosts without nested virtualisation; reference repositories are forks; run volume added (unit P0-13) |

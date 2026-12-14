@@ -1,6 +1,6 @@
 # The parity rate
 
-The parity rate turns the [result categories](results.md#result-categories) of a suite run into numbers: at entry, job and step level, by operating system, architecture and feature, and per mode. This document gives the formulas and recommends the headline measure. The targets the rate should reach are set separately, in unit P0-13.
+The parity rate turns the [result categories](results.md#result-categories) of a suite run into numbers: at entry, job and step level, by operating system, architecture and feature, and per mode. This document gives the formulas and recommends the headline measure. The targets the rate should reach are in [Parity targets](targets.md).
 
 A **suite run** is one run of every active entry of the corpus, in one Hotstage mode, with one Hotstage version, compared under one [spec version](README.md#versions-of-this-specification).
 
@@ -71,6 +71,18 @@ For each operating system (`linux`, `macos`, `windows`), the report gives:
 
 A job's operating system and architecture come from its runner labels (`labels` in the job object, and the same field locally), mapped with the corpus's [platform table](../../corpus/README.md#platforms). Architecture (`x64`, `arm64`) is broken down the same way, and so is each combination, such as macOS on arm64.
 
+### By host and virtual machine
+
+The job's platform says what GitHub would run it on; the host says what Hotstage ran it on. Every local job records three more dimensions, and each suite run is broken down by each of them, and by each combination with the job's operating system and architecture:
+
+- **Host operating system and architecture:** the reference host the job's VM ran on, such as Linux x64 or macOS arm64.
+- **x64-on-arm64 path:** for an x64 job on an arm64 host, how x64 code ran: `none` (the host's architecture matches the job's), `rosetta` (an arm64 guest in which Rosetta translates x64 user-space programs, with no x64 kernel and no `/dev/kvm`) or `emulation` (a full x64 guest, emulated).
+- **VM size:** the vCPUs and RAM of the job's VM, and whether it is **GitHub-sized**: the same as GitHub's standard hosted runner for public repositories with the same label ([Measurement conditions](targets.md#measurement-conditions)). The fidelity report states the size.
+
+These dimensions decide which results count toward a target. A job with a smaller or larger VM than GitHub's, and an x64 job on an arm64 host, is reported, but doesn't count toward any target until a later decision says otherwise. The `rosetta` path counts as fast mode, and the `emulation` path as full fidelity ([Modes](#modes)): a `rosetta` result is never pooled with full-fidelity results.
+
+A job that needs `/dev/kvm` inside it, such as an Android emulator job, can run only on a host with nested virtualisation. On any other host, Hotstage declares the job skipped and its fidelity report says why, so the job is [unsupported](results.md#unsupported) there.
+
 ### By feature and census category
 
 For each feature in [`features.yaml`](../../corpus/features.yaml): the entry parity and the entry-weighted job parity over the entries that list the feature. An entry counts in every feature it lists, so the groups overlap, and a mismatch counts against every feature of its entry. The breakdown shows where mismatches occur, not their cause: the mismatch's differing signals say that.
@@ -89,7 +101,7 @@ Each suite run is also broken down by:
 
 ### Modes
 
-Hotstage has three modes: fast, full fidelity and hybrid ([charter, principle 5](../../CHARTER.md#design-principles)). Each suite run uses one mode, and rates from different modes are never pooled. A comparison of modes uses suite runs against the same baselines.
+Hotstage has three modes: fast, full fidelity and hybrid ([charter, principle 5](../../CHARTER.md#design-principles)). Each suite run uses one mode, and rates from different modes are never pooled. An x64 job run through Rosetta on an arm64 host counts as fast mode, whatever mode the suite run uses ([By host and virtual machine](#by-host-and-virtual-machine)). A comparison of modes uses suite runs against the same baselines.
 
 ## The headline measure
 
@@ -105,7 +117,7 @@ Why entry parity:
 
 Why full fidelity: it is the mode that promises GitHub's results; fast mode trades fidelity for speed by design, and hybrid mode depends on GitHub's service.
 
-The price of entry parity is that it is coarse: it moves only when a whole workflow is fixed. The progress measure shows the partial progress in between, and job and step parity help find where to work. Unit P0-13 sets the targets; it should set the headline target on entry parity, and may set separate ones per operating system.
+The price of entry parity is that it is coarse: it moves only when a whole workflow is fixed. The progress measure shows the partial progress in between, and job and step parity help find where to work. The targets, on entry parity per operating system with the progress measure beside it, are in [Parity targets](targets.md).
 
 ## Worked example
 
