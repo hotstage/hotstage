@@ -1,0 +1,142 @@
+# Running the comparison
+
+This document defines how an entry is prepared and run on both sides so that the runs can be compared: the prepared commit, the identity both sides present, how each trigger is simulated, how state is reset, how moving references and runner images are handled, the determinism classes, and the safety requirements for reference runs. The reference collector (unit P3-03) and the local corpus runner implement it.
+
+The examples call the reference organisation `hotstage-corpus`. Its real name is for P3-03 to choose.
+
+## The reference organisation
+
+Reference runs happen in a GitHub organisation that holds nothing but corpus repositories ([Safety](#safety-requirements-for-reference-runs)). Each entry is run in a public repository there that holds the upstream repository's history up to the pinned commit, with the same commit SHAs, and the tags that point into that history. Its name should be the upstream repository's name, because the workspace path (`/home/runner/work/<repo>/<repo>`) and some build tools use it; P3-03 decides what to do when two upstream repositories share a name.
+
+The repository's owner necessarily differs from upstream's, so conditions such as `github.repository == 'upstream/name'` are false in conformance runs. That is the same on both sides, so it doesn't affect parity, but it does mean conformance runs are not identical to upstream's own runs.
+
+## The prepared commit
+
+Both sides run the **prepared commit** *P′*: a commit whose only parent is the entry's pinned commit *P*, and which changes only files under `.github/workflows/`:
+
+1. **The entry's workflow keeps only its covered jobs.** Every job not in the entry's `jobs` is deleted from the file, so it can't run on either side. The [probe](units-and-signals.md#the-probe) step is added to every remaining job that runs steps, and the probe job is added.
+2. **Other workflow files are deleted**, except reusable workflows that the covered jobs call, directly or through each other. Those get the probe step too, and every trigger other than `workflow_call` is removed from them, so that they can only run when called.
+3. **Nothing else changes.** The edits are made as text, not by reading and rewriting the YAML, so that comments, anchors, quoting and formatting elsewhere stay byte for byte as they were.
+
+The commit's author and committer are a fixed identity chosen by P3-03, and its dates are *P*'s committer date. *P′* therefore depends only on *P*, the entry and the probe version: the collector and the local corpus runner can each compute it and check that they got the same SHA.
+
+The collector refuses an entry in which a covered job needs a job that isn't covered, because deleting that job would change the covered job's inputs; the entry is then a reference error until it is fixed. No corpus v1 entry does: of the 29 entries with a list of jobs, none has a covered job that needs an uncovered one (checked on 2026-12-13).
+
+## Identity
+
+The local run must present to the workflow exactly what the [primary reference run](baselines.md#what-a-baseline-holds) presented, wherever Hotstage can:
+
+- the repository's owner, name, visibility and default branch, and its git data (the local run fetches from the reference repository, or an exact mirror of it, so branches and tags are the same);
+- the commit (*P′*, or the merge commit for a pull request), the ref, the event name and activity type, the dispatch inputs, and the pull request's number, title, body, head branch and base branch;
+- the actor and triggering actor (the collector's account);
+- the run number, and run attempt 1;
+- the workflow's path and ref (`github.workflow_ref`);
+- every action, reusable workflow and container image, at the SHA or digest the reference run resolved ([Moving references](#moving-references));
+- the names and values of the secrets and variables the entry names.
+
+What can't be made identical (service-assigned ids, service URLs, runner and machine names) is normalised ([Normalisation](normalisation.md#n5-run-identity)). Hotstage builds the event payload itself, from the values above, as it would for a user: payload fidelity is part of what the corpus measures. The reference run's payload is recorded by the probe job, and the differ shows the difference between the two payloads to help explain a mismatch, but the payload isn't a signal.
+
+## Triggers
+
+Every trigger follows the same pattern, **quiet setup, then one trigger**:
+
+1. Turn Actions off for the repository.
+2. Set up the refs: push the history, set branches, and remove branches and pull requests left from earlier runs.
+3. Delete the repository's Actions caches ([Caches and state](#caches-and-state)).
+4. Turn Actions on.
+5. Perform the one action that triggers the run, and record when.
+
+Only step 5 may start the entry's workflow. P3-03 must verify that events during step 2 don't start runs once Actions is on again ([Open questions](open-questions.md)).
+
+### Choosing the base commit
+
+Push and pull request triggers compare two commits, and workflows with path filters only run if the change touches a matching path. The collector chooses the **base commit** *B*:
+
+1. Start with *B* = the first parent of *P*.
+2. If the workflow's `paths` or `paths-ignore` filters for the event don't let the change *B*..*P′* through, move *B* to its own first parent, and repeat.
+3. Stop at the first *B* that lets the change through and changes at most 300 files (GitHub evaluates path filters against at most 300 changed files). If none is found within 1,000 commits, the entry can't be triggered: a reference error, which needs a change to the entry.
+
+The change *B*..*P′* always includes the edits of the prepared commit, so a filter that lists the workflow file itself is satisfied by the first *B*. That is the case for `cli--cli--lint`, which P0-10 noted because its push trigger only fires for Go files and a few other paths: the list includes `.github/workflows/lint.yml`. A filter such as starship's, which lists only `Cargo.toml` and `Cargo.lock` files, moves *B* back until the change includes one. *B* is recorded in the baseline, and the local run uses the same *B*, so Hotstage must reach the same decision from the same two commits.
+
+### push
+
+- **GitHub:** in quiet setup, the branch named by the entry's `trigger.ref` points at *B*. The trigger is a push of *P′* to that branch: a fast-forward, so the event's `before` is *B* and `after` is *P′*.
+- **Locally:** Hotstage is given the event name, the ref, *B* and *P′*, builds the push payload, and decides itself whether the workflow runs, applying its branch and path filters.
+
+### pull_request
+
+- **GitHub:** in quiet setup, the base branch points at *B*, and a head branch, `hotstage/<entry id>`, points at *P′*. The trigger is opening a pull request from the head branch to the base branch, in the same repository, with a fixed title and body (or those of the entry's payload fixture, once fixtures exist). GitHub creates a test merge commit *M* and runs the workflow on it, with the ref `refs/pull/<n>/merge`, where *n* is the new pull request's number. The number in an entry's `trigger.ref` (`refs/pull/1/merge` in every v1 entry) is a placeholder, as the entries' notes say: only its form is used. Because *B* is an ancestor of *P′*, *M*'s tree is *P′*'s tree. The collector records *M*'s raw commit object, the pull request's number, and *B*. When the run completes, the collector turns Actions off before it closes the pull request, so that closing it triggers nothing.
+- **Locally:** Hotstage is given the event, the activity type (`opened` unless the entry says otherwise), the base and head branches, *B*, *P′*, the number and *M*'s raw object, from which it recreates *M* with the same SHA. It builds the payload and decides whether the workflow runs.
+
+The base branch is the upstream default branch. The entry format doesn't yet say which branch a pull request targets; at least one v1 entry needs another (its `requirements.other` says the pull request must target a release branch). P3-03 must handle that, for example through payload fixtures. Pull requests from forks, which get no secrets and a read-only token, are not simulated in this version.
+
+The default title must not make common checks fail for reasons that have nothing to do with the run: it is `chore: run the Hotstage conformance suite`, which follows Conventional Commits, and the body is a fixed paragraph.
+
+### workflow_dispatch
+
+- **GitHub:** in quiet setup, the branch named by `trigger.ref` points at *P′*. The trigger is `POST /repos/{owner}/{repo}/actions/workflows/{workflow}/dispatches` with that ref and the entry's `inputs` (at most 25), which returns the run's id.
+- **Locally:** Hotstage is given the event, the ref and the inputs, and applies the inputs' defaults and types itself.
+
+## Caches and state
+
+- **Empty cache.** Every run, on both sides, starts with no Actions cache: the collector deletes all the repository's caches in quiet setup, and the local run starts with an empty cache store. Within a run, jobs share the cache as on GitHub. Otherwise a run would restore what an earlier one saved, change `cache-hit` outputs, and skip steps.
+- **No overlap.** An entry's runs, reference and local, never overlap, and no other entry's runs use the same repository at the same time.
+- **Separate runs.** Reference runs are separate workflow runs, never re-runs, which share caches and artifacts with their first attempt.
+- **Fresh machines.** In full-fidelity mode, each local job gets a fresh virtual machine, as on GitHub. Fast mode's warm machines are part of that mode's trade-offs, and its rates are reported separately ([Modes](parity-rate.md#modes)).
+
+## Moving references
+
+Actions and reusable workflows are referenced by tags (`@v4`) and branches (`@main`), and container images by tags (`postgres:16`). All of them can point to something new tomorrow. So:
+
+1. **The reference run resolves and records every reference.** The baseline records, for every job:
+   - each action reference, including actions used inside composite actions, and the commit SHA it resolved to, from the runner's `Download action repository '<action>@<ref>' (SHA:<sha>)` log lines;
+   - each reusable workflow and its SHA, from the run's `referenced_workflows`;
+   - each container image (job containers, service containers, `docker://` steps, Docker actions' published images) and its digest, from the container steps' logs.
+2. **All reference runs of a baseline must agree.** If the valid reference runs resolved any reference differently (a branch moved during the baseline), the baseline is discarded and taken again. If they disagree again, the entry is a reference error.
+3. **The local run uses exactly those SHAs and digests.** When the runner asks Hotstage where to download an action, Hotstage answers with the recorded SHA; reusable workflows are expanded at their recorded SHA; images are pulled by digest. A reference that isn't in the record, because the local run needed something the reference run didn't, is resolved normally, and the comparison records it as an **unpinned reference**.
+
+This covers everything the runner and the orchestrator resolve. It doesn't cover what a workflow fetches by other means: a `git clone` of a branch, a script downloaded from a branch, another repository checked out at a branch, a base image in an action's Dockerfile, or a package registry's latest version. Those can't be pinned without changing the workflow, so they make an entry [external-content](#determinism).
+
+## Runner images
+
+Preinstalled software differs between image versions, and GitHub updates its images often. So:
+
+- **Recorded on both sides.** Each job's log names its runner image and version, in the `Runner Image` group of `Set up job`, and its runner version. Hotstage's images must describe themselves the same way, with the name and the [runner-images](https://github.com/actions/runner-images) version they were built from.
+- **Related, per job.** Each compared job gets an **image relation**: `same` if the local image name and version equal those of every valid reference run of the job; `different` if they don't (with "mixed" noted when the reference runs used more than one version, as can happen while GitHub rolls out an image); `unknown` if either side doesn't say. An entry's relation is the worst of its jobs': `different`, then `unknown`, then `same`.
+- **Reported, not discounted.** A mismatch is a mismatch whatever the relation, because a user on an older image gets the older image's behaviour. Every mismatch lists both image versions, rates are broken down by relation ([Breakdowns](parity-rate.md#other-breakdowns)), and the share of jobs with `same` measures how well full-fidelity mode keeps up with GitHub's images.
+- **Declared.** When Hotstage knows that its image differs from GitHub's current one, its fidelity report says so as a difference.
+
+A `-latest` label moving to a new operating system release shows up as a different image name, and needs a baseline refresh ([Refreshing a baseline](baselines.md#refreshing-a-baseline)).
+
+## Determinism
+
+Entries fall into four classes. An entry can be in more than one; one in none of the last three is **deterministic** as far as anyone knows. The corpus records the classes in an entry's optional [`determinism`](../../corpus/README.md#determinism) field, from format 1.2.
+
+| Class | When an entry is in it | How it is handled |
+| --- | --- | --- |
+| deterministic | The field is absent | The baseline is reused until it is refreshed ([Baselines](baselines.md#refreshing-a-baseline)) |
+| `time-dependent` | Its results depend on the date or time of the run: a check against today's date, durations written to outputs or summaries, timestamps in artifacts | **Volatile**: see below |
+| `external-content` | Its results depend on content outside the pinned commit and the resolved references, which changes over time: latest or nightly releases, vulnerability and advisory databases, links checked on the web, scripts or repositories fetched from a branch, public APIs | **Volatile**: see below |
+| `moving-refs` | A covered job, or a local action or local reusable workflow it uses, references an action or reusable workflow by a branch name | Pinned like every reference, above. Its baselines are more likely to disagree and be retaken, and a refresh is expected to change its resolved SHAs; [attribution](baselines.md#telling-changes-apart) treats that as upstream movement |
+
+**Volatile entries** (`time-dependent` or `external-content`) get a fresh baseline in every suite run, and their runs are **interleaved**: the first local run starts after the first reference run completes and before the second starts, and all of the entry's runs in the suite run start on the same UTC day ([The procedure](results.md#the-procedure) gives the order, and what happens if that fails). Values that change by the hour, such as durations, then differ between the reference runs and are masked as [unstable values](results.md#unstable-values); values that change by the day, such as a date, are the same on both sides; and external content has the least time to change between the two sides. The egress record ([Safety](#safety-requirements-for-reference-runs)) shows what each run fetched.
+
+Almost every entry downloads packages, so `external-content` is not for every entry with `network: internet`. It is for entries whose results are expected to change as the content changes. Installing pinned versions, or versions fixed by a lock file, doesn't count.
+
+**How the v1 entries were tagged.** On 2026-12-13, for unit P0-12:
+
+- `moving-refs` was found mechanically: every `uses:` in the covered jobs, and in the local actions and local reusable workflows they use, at the pinned commit, whose ref is a branch of the referenced repository (`GET /repos/{owner}/{repo}/branches/{ref}` answers 200). Some branches look like tags: `ruby/setup-ruby@v1` is a branch. References inside remote actions and remote reusable workflows weren't scanned.
+- `time-dependent` and `external-content` were found by reading the P0-11 notes in each entry's `requirements.other` and the covered jobs of every entry whose workflow downloads, clones, checks or audits something at run time, or reads the clock.
+
+## Safety requirements for reference runs
+
+The reference collector (P3-03) must meet these requirements. Reference runs use real GitHub runners with a real `GITHUB_TOKEN`, on workflows written by other people.
+
+1. **Only covered jobs run.** The prepared workflow contains only the covered jobs and the probe job, and the collector checks this by parsing *P′* before pushing it. It refuses entries in which a covered job needs an uncovered one. After each run, it checks the run's jobs: any job that is neither covered, nor a job of a reusable workflow a covered job calls, nor the probe job, is a safety incident. The collector cancels the run, turns Actions off for the repository, records the incident and proposes quarantining the entry.
+2. **Only named secrets and variables.** The repository has exactly the secrets named in the entry's `requirements.secrets` and the variables named in `requirements.variables`, with values the project controls. They are never credentials for third-party services, and their values are never published. No organisation or environment secrets or variables are visible to corpus repositories. The organisation's default `GITHUB_TOKEN` permission is read-only, and Actions may not create or approve pull requests.
+3. **Egress is monitored.** Every reference job's network connections (destination host or address, port, protocol, time) are recorded and checked against the entry's `requirements.network`. Any connection outside GitHub's services from an entry with `none` or `github`, and any destination not seen in earlier baselines, is reviewed before the baseline is published. P3-03 must choose a mechanism that works on Linux, macOS and Windows standard runners and is the same on both sides; a step added to the prepared commit before each job's own steps is one candidate. Locally, Hotstage records each virtual machine's connections from the host.
+4. **Isolation.** The organisation holds nothing but corpus repositories. No GitHub Apps or webhooks are installed except the collector's. Features that act on their own are off: Dependabot updates, code scanning default setup, GitHub Pages and similar. An entry's runs are sequential, and never share a repository with another entry's runs at the same time.
+5. **Audit before and after.** The collector snapshots the repository's and the organisation's visible state before and after each run: refs and tags, releases, issues, pull requests and their comments and labels, deployments and environments, packages, Pages, check runs and commit statuses. Any change other than the collector's own (its branches and pull request) and the run's own (its check runs, artifacts and caches) is a safety incident.
+6. **Time limits.** The collector cancels a run that exceeds the entry's [run time limit](results.md#the-run-time-limit): the longer of 7 hours and twice the entry's longest valid run.
+7. **A kill switch.** One action stops all reference activity, by turning Actions off for the whole organisation.
+8. **Publishing.** Logs are scanned for secrets before they are published. Artifact manifests (names, files, sizes and hashes) are published; artifact contents aren't by default.

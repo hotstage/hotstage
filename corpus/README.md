@@ -2,7 +2,7 @@
 
 Hotstage measures parity with GitHub by running a fixed set of real public workflows both locally and on GitHub, and comparing the results ([charter, principle 3](../CHARTER.md#design-principles)). This folder holds that set: the conformance corpus.
 
-Each **entry** identifies one workflow file in a public repository, pinned to an exact commit. It records enough to select the entry, run it, explain what it exercises, and show that its licence allows us to use it. An entry holds no expected results: how results are compared is defined separately.
+Each **entry** identifies one workflow file in a public repository, pinned to an exact commit. It records enough to select the entry, run it, explain what it exercises, and show that its licence allows us to use it. An entry holds no expected results: how results are compared is defined in the [parity specification](../docs/parity/README.md).
 
 Today the folder holds the format and three example entries. Nothing runs the corpus yet.
 
@@ -114,7 +114,7 @@ An entry with a variant must state `schema-version` `"1.1"` or later.
 
 **`all`, or a list of job ids.** The jobs the entry covers. A job id is the key under `jobs:` in the workflow, not the job's display name.
 
-Use a list to leave out jobs that can't be run, such as a job that publishes a release. A covered job may need jobs that aren't covered; how a run handles that is defined with the comparison rules.
+Use a list to leave out jobs that can't be run, such as a job that publishes a release. A covered job may need jobs that aren't covered, but such an entry can't be compared: jobs that aren't covered are deleted from the workflow before it runs, so the reference collector refuses the entry ([The prepared commit](../docs/parity/runs.md#the-prepared-commit)). Leave out the jobs that need a left-out job too.
 
 ### `trigger`
 
