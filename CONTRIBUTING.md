@@ -16,7 +16,7 @@ Hotstage is in early planning (pre-alpha). No code exists yet, and there is noth
 ## The most useful contributions now
 
 1. **Feedback on the charter and plans.** If a goal, principle, limit or non-goal in [CHARTER.md](CHARTER.md) looks wrong, unclear or missing, open an issue and say why.
-2. **Real workflows that other tools get wrong.** Hotstage's parity will be measured against real workflows. If you have a workflow that [act](https://github.com/nektos/act) or a similar tool runs differently from GitHub, describe it in an issue (see [Reporting a workflow that runs differently](#reporting-a-workflow-that-runs-differently)).
+2. **Real workflows that run differently locally.** Hotstage's parity will be measured against real workflows. If you have a workflow that [act](https://github.com/nektos/act) or a similar tool runs differently from GitHub, describe it in an issue (see [Reporting a workflow that runs differently](#reporting-a-workflow-that-runs-differently)).
 3. **RFC discussion.** Significant decisions are made in public RFCs. Comment on open RFCs, especially from your own experience (see [Significant changes](#significant-changes)).
 
 ## Issues
