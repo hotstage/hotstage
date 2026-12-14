@@ -2,7 +2,7 @@
 
 The parity rate turns the [result categories](results.md#result-categories) of a suite run into numbers: at entry, job and step level, by operating system, architecture and feature, and per mode. This document gives the formulas and recommends the headline measure. The targets the rate should reach are in [Parity targets](targets.md).
 
-A **suite run** is one run of every active entry of the corpus, in one Hotstage mode, with one Hotstage version, compared under one [spec version](README.md#versions-of-this-specification).
+A **suite run** is one local run of every active entry of the corpus, in one Hotstage mode, with one Hotstage version, compared against the stored baselines under one [spec version](README.md#versions-of-this-specification). It uses no GitHub volume: reference runs happen separately, in [reference cycles](runs.md#reference-cycles), and a suite run on the day of a cycle also uses that day's reference runs.
 
 ## The formula
 
@@ -17,6 +17,7 @@ For any set of units at one level, count each category:
 | *F* | flaky |
 | *R* | reference error |
 | *Q* | excluded |
+| *N* | no fresh baseline |
 
 The **judged units** are *J* = *M* + *X* + *E* + *U*, and the **parity rate** is
 
@@ -24,9 +25,9 @@ The **judged units** are *J* = *M* + *X* + *E* + *U*, and the **parity rate** is
 
 It is undefined when *J* = 0, and then reported as "n/a", not as 0 or 100%.
 
-Every rate is published with its counts, never alone: *M* of *J*, then *X*, *E* and *U*, and the units left out, *F*, *R* and *Q*. The **judged share**, *J* / (*J* + *F* + *R*), says how much of the run could be judged at all.
+Every rate is published with its counts, never alone: *M* of *J*, then *X*, *E* and *U*, and the units left out, *F*, *R*, *Q* and *N*. The **judged share**, *J* / (*J* + *F* + *R*), says how much of the run could be judged at all.
 
-**Why these categories count.** Local errors and unsupported units are in the denominator because a user would not get GitHub's result from them ([principle 6](README.md#principles)). Flaky units and reference errors are out, because the reference gives no single result to compare with. Excluded entries are out because they weren't run.
+**Why these categories count.** Local errors and unsupported units are in the denominator because a user would not get GitHub's result from them ([principle 6](README.md#principles)). Flaky units and reference errors are out, because the reference gives no single result to compare with. Excluded entries are out because they weren't run, and entries with no fresh baseline because no reference from the same day exists to judge them by.
 
 **Uncertainty.** Every rate is published with its 95% Wilson score interval, so that small groups, such as a feature with 5 entries, aren't over-read. With *p* = *M* / *J* and *z* = 1.96:
 

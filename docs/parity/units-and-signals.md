@@ -221,7 +221,7 @@ These are observed for every run, but they are not signals: they don't decide a 
 | --- | --- | --- |
 | Runner image: operating system and image version | The `Runner Image` group in the `Set up job` section of each job's log (`Image:` and `Version:` lines) | The same group, from the local image's own description |
 | Runner version | `Current runner version` in each job's log | The same line |
-| Runner name | The job object's `runner_name`. Standard hosted runners don't print `Runner name:` or `Machine name:` in the job log: to be confirmed by spike (from the runner's source on its main branch) | Hotstage's job record |
+| Runner name | The job object's `runner_name`, such as `GitHub Actions 1000000000`. Standard hosted runners don't print `Runner name:` or `Machine name:` in the job log, as the P0-14 smoke test confirmed on Linux, Windows and macOS ([Open questions](open-questions.md), item 6) | Hotstage's job record |
 | Resolved actions: each action reference and the commit SHA it resolved to | `Download action repository '<action>@<ref>' (SHA:<sha>)` lines in each job's log | The same lines |
 | Resolved reusable workflows | The run object's `referenced_workflows` (`path`, `sha`, `ref`) | Hotstage's run record, same fields |
 | Container images and their digests | The `Initialize containers` step's log, and Docker action steps' logs | The same logs |

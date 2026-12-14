@@ -82,7 +82,7 @@ Each side builds a **run identity table** from its own records: every value that
 | Merge commit SHA (pull requests only) | `<merge-sha>` | `github.sha`, as the probe job records it | The same |
 | Pull request number (pull requests only) | `<pr-number>` | The probe job's `github.event.number` | The same |
 | Runner names | `<runner-name>` | Job objects `runner_name` | Job records |
-| Machine names | `<machine-name>` | `Machine name:` in each job log, if the runner prints it: to be confirmed by spike, because standard hosted runners may not ([Open questions](open-questions.md), item 6). If it doesn't, machine names are left to stability masking | Job logs |
+| Machine names | `<machine-name>` | None on GitHub: standard hosted runners don't print `Machine name:` in the job log, as the P0-14 smoke test confirmed ([Open questions](open-questions.md), item 6). A machine name that appears in a value, such as a host name a step prints, is left to stability masking | None: so that both sides are treated alike, Hotstage's machine names aren't replaced either |
 | Actions service URLs | `<runtime-url>`, `<results-url>`, `<cache-url>`, `<id-token-url>` | `ACTIONS_RUNTIME_URL`, `ACTIONS_RESULTS_URL`, `ACTIONS_CACHE_URL`, `ACTIONS_ID_TOKEN_REQUEST_URL`, as the probe job records them | The same |
 
 Matching rules:

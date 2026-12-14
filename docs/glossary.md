@@ -41,6 +41,7 @@ GitHub's own terms (workflow, job, step, action, runner, matrix, artifact, annot
 | **Mismatch** | Category of a unit with a confirmed difference in at least one compared signal |
 | **Mode** | One of Hotstage's three ways of running: fast, full fidelity or hybrid ([charter](../CHARTER.md#design-principles)). Rates are per mode |
 | **Nested virtualisation** | Running a virtual machine inside a job's virtual machine, as `/dev/kvm` on Linux or WSL 2 on Windows need. Jobs that need it are unsupported on hosts without it |
+| **No fresh baseline** | Category of a volatile entry in a suite run that has no reference runs from the same day. Left out of the parity rate. See [No fresh baseline](parity/results.md#no-fresh-baseline) |
 | **Normalisation** | Rewriting values that are expected to differ, such as ids and temporary names, into placeholders, on both sides. See [Normalisation](parity/normalisation.md) |
 | **Outcome signal** | A signal that decides whether a unit behaved the same: the trigger decision, the job set, conclusions and the step sequence. Instability in one makes a unit flaky |
 | **Parity rate** | Matched units divided by judged units, at one level. See [The parity rate](parity/parity-rate.md) |
@@ -53,19 +54,20 @@ GitHub's own terms (workflow, job, step, action, runner, matrix, artifact, annot
 | **Reference collector** | The tool that runs entries on GitHub and records baselines (unit P3-03) |
 | **Reference error** | Category of an entry whose baseline can't be trusted. Left out of the parity rate |
 | **Reference host** | A machine that local runs are measured on for targets, matching the job's operating system and architecture. See [Reference hosts](parity/targets.md#reference-hosts) |
-| **Reference organisation** | The GitHub organisation where reference runs happen, holding nothing but corpus repositories |
+| **Reference cycle** | A day of reference runs on GitHub: a release cycle (a new baseline of every entry, for each Hotstage release) or a weekly sentinel cycle (one run of each deterministic entry, and a new baseline of each volatile one). See [Reference cycles](parity/runs.md#reference-cycles) |
+| **Reference organisation** | The GitHub organisation where reference runs happen, `hotstage-reference`, holding nothing but corpus repositories, its profile and a smoke test. See [The reference organisation](reference-org.md) |
 | **Reference run** | A run of an entry on GitHub, in the reference organisation |
 | **Run identity table** | The values that identify a run on one side, such as its id and URLs, mapped to placeholders. See [N5](parity/normalisation.md#n5-run-identity) |
 | **Service URLs** | The server, API and GraphQL URLs a run presents to the workflow. Replaced with placeholders on both sides by rule [N8](parity/normalisation.md#n8-service-urls) |
 | **Signal** | One thing observed on both sides and compared, such as a job's conclusion. See [Signals](parity/units-and-signals.md#signals) |
 | **Skipped** | Fidelity report term: Hotstage didn't run something GitHub would have. In a comparison, **unsupported**. (Not to be confused with GitHub's `skipped` conclusion, for a job or step whose condition was false) |
 | **Slice** | The job units of one entry that run on one operating system or architecture, used to break the parity rate down by platform |
-| **Suite run** | One run of every active entry, in one mode, with one Hotstage version |
+| **Suite run** | One local run of every active entry, in one mode, with one Hotstage version, compared against the stored baselines. It uses no GitHub volume |
 | **System step** | A step the runner adds itself, such as `Set up job`. Part of the step sequence, but not a step unit |
 | **Target** | A parity rate that Hotstage must reach over a named subset of the corpus, at a phase or for 1.0. See [Parity targets](parity/targets.md) |
 | **Target subset** | The slices of the corpus a target applies to, such as the Linux x64 slices of entries in phase 3 scope |
 | **Unit** | What a category is given to: an entry, a job (one per matrix leg) or a step |
 | **Unobserved** | A signal whose route isn't available on a side for a unit. Unobserved on GitHub's side, it isn't compared |
 | **Unsupported** | Category of a unit that Hotstage declared, during the run, it skipped because it can't run it. Counts against the parity rate |
-| **Volatile entry** | An entry that is `time-dependent` or `external-content`: it gets a fresh baseline in every suite run |
+| **Volatile entry** | An entry that is `time-dependent` or `external-content`: it gets a fresh baseline in every reference cycle, and is judged only in those cycles' suite runs; in other suite runs it has **no fresh baseline** and is left out of the rate |
 | **x64-on-arm64 path** | How an x64 job runs on an arm64 host: `none`, `rosetta` (Rosetta user-space translation; counts as fast mode) or `emulation` (full x64 emulation; counts as full fidelity) |
