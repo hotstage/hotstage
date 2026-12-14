@@ -19,6 +19,7 @@ This is research tooling, not product code. It is written in Python with the sta
 | [`show.py`](show.py) | Prints a workflow, and everything it runs, for a person to read. |
 | [`entries.py`](entries.py) | Checks each pin and licence, and writes the entries. |
 | [`report.py`](report.py) | Writes the results tables in [docs/research/corpus-v1-results.md](../../docs/research/corpus-v1-results.md). |
+| [`subsets.py`](subsets.py) | Counts the corpus subsets the parity targets apply to, and writes the tables in [docs/parity/targets.md](../../docs/parity/targets.md#subsets). |
 | [`common.py`](common.py) | GitHub access, the cache, YAML parsing and CSV files. |
 
 ## What you need
@@ -64,6 +65,17 @@ Then run `choose.py` again. Excluding a workflow can bring others into the selec
 `fetch.py` keeps the text of every workflow and action, and the results of screening, in a cache: by default `~/.cache/hotstage-corpus`, or the folder in `HOTSTAGE_CORPUS_CACHE`. The scripts refuse a cache inside the repository. **Never commit it:** the corpus never copies workflow files into this repository.
 
 Re-running `fetch.py` reuses the cache. `fetch.py --refresh` reads every repository again, which moves every pin to the current commit: do that only for a new harvest.
+
+### Counting the target subsets
+
+`subsets.py` works on the entries in `corpus/entries/`, not on the harvest data. It reads each entry's workflow at its pinned commit, with the reusable workflows and local actions its covered jobs use, and keeps them in the same cache (`subsets.json`), so a second run needs no network. It takes about 10 seconds with an empty cache.
+
+```sh
+python3 tools/corpus/subsets.py --check docs/parity/targets.md   # do the tables match?
+python3 tools/corpus/subsets.py --write docs/parity/targets.md   # update them
+```
+
+Run it after any change to the corpus, and update the targets as [How targets change](../../docs/parity/targets.md#how-targets-change) says.
 
 ### Repeating the harvest
 
