@@ -114,7 +114,9 @@ The harvest ran on 2026-12-13 with the scripts in [tools/corpus](../../tools/cor
 3. **Screening.** `screen.py` applied every criterion that can be checked automatically to the 45,630 workflow files, and left 13,327 eligible: licence, activity, trigger, standard runners after matrix expansion, size, and the unsafe actions and commands listed in [`rules.py`](../../tools/corpus/rules.py). A job with an unsafe step was left out, with every job that needs it, and the rest of the workflow kept. Screening also suggested each workflow's features, and flagged what a reader must check: `actions/github-script`, write permissions, secrets, and actions whose metadata it couldn't read.
 4. **Selection.** `choose.py` picked workflows one at a time, each time the one that did most for the targets still unmet, within the caps per repository and per owner. It passed over workflows whose every job is guarded to the original repository, and, once a reader had excluded 3 workflows of a repository and included none, that repository's other unread workflows.
 5. **Reading.** Every selected workflow was read in full, with everything it runs: its local and remote reusable workflows, its local actions, the steps of remote composite actions, and the type and source of every other action. For each one, the reader confirmed it safe or excluded it, corrected its features, and recorded the reason in `review.csv`. Exclusions brought new workflows into the selection, which were read in turn, until every selected workflow had been read and included: 371 workflows read for 197 entries. The reader limited 22 included workflows to a subset of their jobs, set the trigger of 6, and corrected the features of 12.
-6. **Entries.** `entries.py` confirmed that each workflow is unchanged at its pin, read the licence GitHub detects at the pin, and wrote the entry in format 1.1. GitHub's licence API answered `NOASSERTION` for 16 pinned commits where the licence file is the same blob as on the default branch, for which it detects an OSI licence; those use the default branch's detection (see [Licences](../../tools/corpus/README.md#licences)).
+6. **Entries.** `entries.py` confirmed that each workflow is unchanged at its pin, read the licence GitHub detects at the pin, and wrote the entry in format 1.1.
+
+   For 16 pinned commits, GitHub's licence API answered `NOASSERTION`, although the licence file at the commit is the same blob as on the default branch, where GitHub detects an OSI licence. Those entries take the licence from the default branch and record it with the `manual` method and a note saying so. The reader read each of the 16 files and confirmed the licence: the MIT, Apache 2.0 and AGPL 3.0 texts match their standard terms word for word, and the GPL 2.0 text is the standard one. This departs from the first licence criterion, which leaves `NOASSERTION` repositories out so that every licence uses the `github-api` method: the files are identical to the ones GitHub does recognise, so leaving the workflows out would have excluded them for an API quirk, not their licence (see [Licences](../../tools/corpus/README.md#licences)).
 
 The run took about 14 minutes of machine time: discovery about 5 minutes, paced by the code search rate limit; fetching about 8 minutes; screening 25 seconds; each selection 10 seconds; entries 20 seconds; the report 2 seconds. Reading took most of the effort.
 
@@ -140,30 +142,34 @@ One included workflow isn't an entry: the selection passed it over once the othe
 
 **Exclusions after reading.** The reader excluded 173 workflows. The commonest reasons were:
 
-- `not-representative` (60): mostly repeats of an entry already selected, such as the same Gradle wrapper validation, typos, codespell or pre-commit action, or workflows whose only step echoes a line;
+- `not-representative` (65): mostly repeats of an entry already selected, such as the same Gradle wrapper validation, typos, codespell or pre-commit action, workflows whose only step echoes a line, and workflows that pass every criterion but add nothing the selected entries don't already cover;
 - `repository-specific` (20): jobs that only work in the original repository;
 - unsafe side effects screening missed (69 in all): comments, labels, review dismissals and issue locks through the API (18); releases (12); pushes and opened pull requests (12); publishing (10); deployments (8); writes to external services (6); and notifications (3); and
 - services outside GitHub (10), required secrets (7), and workflows too heavy to run (2).
 
 One selected workflow downloaded and ran a cryptocurrency miner under a misleading step name. Screening now flags miners as `external`.
 
-Five workflows were excluded with the code `naming`: their repository's or workflow's name refers to products that this project keeps out of its files.
+**Operating systems.** 46 entries have a macOS job, 47 a Windows job, and 19 an arm64 job on Linux or Windows (17 Linux, 8 Windows); 46 have a macOS arm64 job. 135 entries run on Linux x64 only. All three targets are met.
 
-**Operating systems.** 45 entries have a macOS job, 46 a Windows job, and 19 an arm64 job on Linux or Windows (17 Linux, 8 Windows); 45 have a macOS arm64 job. 136 entries run on Linux x64 only. All three targets are met.
+**Features.** Every feature reaches its target. Seven features have exactly 5 entries: `environments`, `background-steps`, `local-run-guard`, `git-lfs`, `secrets`, `variables` and `oidc`. For each of them the pool held few safe, readable workflows: environments and OIDC are mostly used for deployment, and the new background step syntax is still rare. The [coverage table](corpus-v1-results.md#feature-coverage) shows each feature against the operating systems.
 
-**Features.** Every feature reaches its target. Eight features have exactly 5 entries: `environments`, `background-steps`, `shell-python`, `local-run-guard`, `git-lfs`, `secrets`, `variables` and `oidc`. For each of them the pool held few safe, readable workflows: environments and OIDC are mostly used for deployment, and the new background step syntax is still rare. The [coverage table](corpus-v1-results.md#feature-coverage) shows each feature against the operating systems.
+**Ecosystems and popularity.** The entries span 84 primary languages; the largest, Rust, has 16 entries (8.0%). The star bands hold 79 entries under 1,000 stars (39.5%), 60 from 1,000 to 9,999 (30.0%) and 61 of 10,000 or more (30.5%). Every diversity criterion is met: no repository has more than 2 entries, and no owner more than 2.
 
-**Ecosystems and popularity.** The entries span 84 primary languages; the largest, Rust, has 16 entries (8.0%). The star bands hold 79 entries under 1,000 stars (39.5%), 59 from 1,000 to 9,999 (29.5%) and 62 of 10,000 or more (31.0%). Every diversity criterion is met: no repository has more than 2 entries, and no owner more than 2.
-
-**Triggers.** 119 entries simulate a push, 62 a pull request and 19 a dispatch.
+**Triggers.** 120 entries simulate a push, 62 a pull request and 18 a dispatch.
 
 **Secrets.** 4 entries (2%) need a secret other than `GITHUB_TOKEN`, well within the 10% allowed. In each, the secret is optional or only feeds a build setting, and the jobs that would use it to write outside the run are left out; the [results](corpus-v1-results.md#entries-that-need-secrets) list them.
+
+## Corrections after publication
+
+The first published version of the harvest data replaced workflow paths and action names that name certain products with hashes, and excluded 5 workflows for their names alone. That went beyond the project's attribution rule, which governs only how Hotstage's own commits and pull requests credit the tools used to make them, not third-party data. The follow-up restored every name, removed the hashing and the `naming` exclusion from the tooling, and read the 5 workflows again against the criteria above only.
+
+All 5 pass. One adds coverage: a Python test matrix on Linux, macOS and Windows with a `shell: python` step, a feature that had exactly 5 entries, with only 2 on macOS and Windows. It replaced the entry that added least, a manual workflow whose only step is `exit 0` and which exercises no feature. The other 4 add no feature or platform that the selected entries don't already cover, and are recorded as `not-representative` with that reason.
 
 ## Census reflection
 
 The [census categories table](corpus-v1-results.md#census-categories) compares each category's share of complaints with the share of entries that exercise one of its features.
 
-- The top categories are covered by most entries: environment drift by 73.5%, action resolution and runtime by 95.5%, expressions and contexts by 54.0%. Their oversampled targets were met with room to spare, because almost every real workflow sets up a toolchain and runs JavaScript actions.
+- The top categories are covered by most entries: environment drift by 74.0%, action resolution and runtime by 96.0%, expressions and contexts by 54.5%. Their oversampled targets were met with room to spare, because almost every real workflow sets up a toolchain and runs JavaScript actions.
 - Shares of entries are much higher than shares of complaints for nearly every category, because one workflow exercises many features. The corpus can't mirror the census proportions; what it can do is make sure that the features users complain about most are exercised the most often, and on every platform. It does.
 - The weakest categories are those the safety criteria hold back: secrets and variables (4.5% of entries), OIDC (2.5%) and the guards users add for local runs (2.5%). Secrets and OIDC mostly appear in jobs that deploy or publish, which v1 excludes. Their share of complaints is small too (2.4%, 0.5% and 0.6%), but a later version should look for safe workflows that use them, or write fixtures that do.
 - Service containers and Docker inside jobs (15.0% and 7.5% of entries) meet their targets, but mostly on Linux: GitHub supports service containers only there.
