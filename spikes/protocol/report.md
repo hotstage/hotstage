@@ -2,6 +2,8 @@
 
 Runner v2.339.0, unmodified, against github.com, captured on 14 Dec 2026 through mitmproxy, as described in [README.md](README.md). Every claim below cites a fixture under [`fixtures/`](fixtures), the runner source at the v2.339.0 tag (commit `13844c3`, paths relative to the actions/runner repository), or both. "R01" and "R02" are the research notes this spike checks.
 
+See also: [runner-server-notes.md](runner-server-notes.md), what runner.server, a third-party Actions control plane, teaches about the runner and protocol, and where Hotstage must do better (P1-03).
+
 ## 1. Summary
 
 - **The broker flow matches R01 in outline: session, long-poll, acknowledge, acquire, renew, complete.** The details differ:
