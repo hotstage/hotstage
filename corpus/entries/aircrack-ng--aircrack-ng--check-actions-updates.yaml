@@ -25,8 +25,9 @@ requirements:
 licence:
   spdx: GPL-2.0
   file: LICENSE
-  method: github-api
+  method: manual
   checked: 2026-12-13
+  note: "GitHub's licence API answers NOASSERTION for the pinned commit. The licence file there is the same blob (a1e2428b9434ee15d3f79ac03f081586345cb341) as on the default branch, where GitHub detects GPL-2.0; the licence is taken from the default branch, and the file was read to confirm it."
 status:
   state: active
 provenance:
