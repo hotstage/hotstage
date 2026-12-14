@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: starship--starship--security-audit
 source:
   owner: starship
@@ -28,6 +28,9 @@ requirements:
   network: internet
   other:
     - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
+    - "cargo-deny checks the dependencies against the RustSec advisory database, so the result can change as advisories are published."
+determinism:
+  - external-content
 licence:
   spdx: ISC
   file: LICENSE

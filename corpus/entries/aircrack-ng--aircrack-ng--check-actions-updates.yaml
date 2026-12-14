@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: aircrack-ng--aircrack-ng--check-actions-updates
 source:
   owner: aircrack-ng
@@ -22,6 +22,10 @@ requirements:
   secrets: []
   variables: []
   network: internet
+  other:
+    - "The action checks whether the workflow's actions have newer releases, so the result changes as they are released."
+determinism:
+  - external-content
 licence:
   spdx: GPL-2.0
   file: LICENSE

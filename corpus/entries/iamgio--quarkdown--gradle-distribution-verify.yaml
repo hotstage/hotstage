@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: iamgio--quarkdown--gradle-distribution-verify
 source:
   owner: iamgio
@@ -55,6 +55,8 @@ requirements:
   other:
     - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
     - "The verify jobs remove the runner's preinstalled Java and strip the tool cache from PATH before testing the bundled runtime."
+determinism:
+  - moving-refs
 licence:
   spdx: GPL-3.0
   file: LICENSE

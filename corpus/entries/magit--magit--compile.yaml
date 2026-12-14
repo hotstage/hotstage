@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: magit--magit--compile
 source:
   owner: magit
@@ -35,6 +35,8 @@ requirements:
   network: internet
   other:
     - "The remote reusable workflow is referenced at @main through a literal block scalar after uses:, which the show tool missed; it was read separately at the same ref. Its two variables are optional and unset by default."
+determinism:
+  - moving-refs
 licence:
   spdx: GPL-3.0
   file: LICENSE

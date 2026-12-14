@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: fuellabs--sway--docs
 source:
   owner: FuelLabs
@@ -34,6 +34,10 @@ requirements:
     - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
     - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
     - "The reusable workflow and the lychee action are referenced by floating refs (master, v1)."
+    - "The reusable workflow's lychee step checks external links, so its result depends on other websites."
+determinism:
+  - external-content
+  - moving-refs
 licence:
   spdx: Apache-2.0
   file: LICENSE

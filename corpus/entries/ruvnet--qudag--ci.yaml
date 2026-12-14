@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: ruvnet--qudag--ci
 source:
   owner: ruvnet
@@ -61,6 +61,11 @@ requirements:
   secrets: []
   variables: []
   network: internet
+  other:
+    - "The security job runs cargo audit against the RustSec advisory database, and the test job's matrix includes the latest nightly Rust, so results can change over time."
+determinism:
+  - external-content
+  - moving-refs
 licence:
   spdx: MIT
   file: LICENSE

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: boriken-dev--ai6--test
 source:
   owner: Boriken-Dev
@@ -66,6 +66,8 @@ requirements:
   network: internet
   other:
     - "The bootstrap job only runs for ci- tags, so a manual run skips it."
+determinism:
+  - moving-refs
 licence:
   spdx: MPL-2.0
   file: LICENSE
