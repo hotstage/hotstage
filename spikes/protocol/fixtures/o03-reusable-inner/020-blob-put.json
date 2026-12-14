@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 5.437,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/a1bbb30d-45b5-4cf8-99a3-1776fe813b27/workflow-job-run-2b9650f1-7ddf-5edc-a4be-5563697c006c/logs/steps/step-logs-b7d3467a-79b6-4295-91ca-00793bb9ab04.txt?se=2026-12-14T16%3A31%3A03Z&sig=<SAS-SIG#65>&ske=2026-12-14T19%3A20%3A04Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A04Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A30%3A58Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "28eaf61d-e7bf-4a7a-95c2-95b8d343483f"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "555"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:02.1815885Z ##[group]Run echo \"inherited secret present: $HAS_SECRET\"\n2026-12-14T15:31:02.1816860Z \u001b[36;1mecho \"inherited secret present: $HAS_SECRET\"\u001b[0m\n2026-12-14T15:31:02.1817422Z \u001b[36;1mecho \"echoed=$GREETING\" >>\"$GITHUB_OUTPUT\"\u001b[0m\n2026-12-14T15:31:02.1848329Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:31:02.1848979Z env:\n2026-12-14T15:31:02.1849341Z   GREETING: hello-from-o03\n2026-12-14T15:31:02.1849828Z   HAS_SECRET: true\n2026-12-14T15:31:02.1850187Z ##[endgroup]\n2026-12-14T15:31:02.2001389Z inherited secret present: true\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "xleH6bPKh5fU3K9NYhyqiw=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:03 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F743A87A31\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "e0345b96-101e-0057-40e0-8bac39000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "28eaf61d-e7bf-4a7a-95c2-95b8d343483f"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "e1fKwBt61PM="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:03 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.041
+  }
+}

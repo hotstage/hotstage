@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 6.031,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/a1bbb30d-45b5-4cf8-99a3-1776fe813b27/workflow-job-run-e0f50fe5-4629-5042-9397-a074c7142101/logs/steps/step-logs-af079f4f-fccc-482d-aa43-3aebe0cd8449.txt?se=2026-12-14T16%3A31%3A55Z&sig=<SAS-SIG#243>&ske=2026-12-14T19%3A23%3A17Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A23%3A17Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A50Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "9e3223fa-5072-4125-a1e4-9935c84e7d0c"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "216"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:52.9415312Z Evaluate and set environment url\n2026-12-14T15:31:52.9438123Z Evaluated environment url: https://example.com/hotstage-capture\n2026-12-14T15:31:52.9439076Z Cleaning up orphan processes\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "k2La2SX2satTaGSX58JQkw=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:55 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F76253E37C\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "f41cb7fd-701e-008e-80e0-8b7de9000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "9e3223fa-5072-4125-a1e4-9935c84e7d0c"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "FlpSzyI5/pQ="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:54 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.045
+  }
+}

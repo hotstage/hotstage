@@ -1,0 +1,89 @@
+{
+  "seconds_after_runner_start": 4.701,
+  "request": {
+    "method": "GET",
+    "url": "https://broker.actions.githubusercontent.com/_ws/ping.sock",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "broker.actions.githubusercontent.com"
+      ],
+      [
+        "Connection",
+        "Upgrade"
+      ],
+      [
+        "Upgrade",
+        "websocket"
+      ],
+      [
+        "Sec-WebSocket-Key",
+        "zZ2UjZRK/Uu/qQlZCC+l6w=="
+      ],
+      [
+        "Sec-WebSocket-Version",
+        "13"
+      ],
+      [
+        "User-Agent",
+        "OrchestrationId/172eca62-da75-41bb-b863-3ca72d7be7e3.o10-continue-on-error.__default GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/8186f06c-d4e3-4309-9d02-ff25b11fa316 RunnerId/16 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/6289 CreationTime/2026-12-14T15%3A31%3A15.3818178Z (Worker) (Ubuntu 26.04.1 LTS) VSServices/2.339.0.0 (NetStandard; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "X-Actions-Session",
+        "b2b5a058-ad84-4763-8d10-5fbcc0921356"
+      ],
+      [
+        "Authorization",
+        "Bearer <JWT#90:{\"alg\":\"RS256\",\"kid\":\"38826b17-6a30-5f9b-b169-8beb8202f723\",\"typ\":\"JWT\",\"x5t\":\"ykNaY4qM_ta4k2TgZOCEYLkcYlA\"}.{\"IdentityTypeClaim\":\"System:ServiceIdentity\",\"ac\":\"[{\\\"Scope\\\":\\\"refs/heads/main\\\",\\\"Permission\\\":3}]\",\"acsl\":\"10\",\"aud\":\"vso:671b6d88-0099-4209-99ab-d9f9529e3802\",\"billing_owner_id\":\"O_kgDOFfbhLg\",\"exp\":1797263054,\"http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"iat\":1797262274,\"iss\":\"https://token.actions.githubusercontent.com\",\"job_id\":\"623e0dd8-0582-5722-b487-ef552a85364b\",\"job_workflow_ref\":\"hotstage/protocol-capture-spike/.github/workflows/timeout.yml@refs/heads/main\",\"job_workflow_sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"nameid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"nbf\":1797261974,\"orch_id\":\"172eca62-da75-41bb-b863-3ca72d7be7e3.o10-continue-on-error.__default\",\"owner_id\":\"R_kgDOWTM1YQ\",\"plan_id\":\"172eca62-da75-41bb-b863-3ca72d7be7e3\",\"repository_id\":\"1496528225\",\"repository_owner_id\":\"368501038\",\"repository_visibility\":\"private\",\"run_id\":\"49322598699\",\"run_number\":\"1\",\"run_type\":\"full\",\"runner_id\":\"16\",\"runner_type\":\"self-hosted\",\"scp\":\"Actions.Results:172eca62-da75-41bb-b863-3ca72d7be7e3:623e0dd8-0582-5722-b487-ef552a85364b Actions.Runner:172eca62-da75-41bb-b863-3ca72d7be7e3:623e0dd8-0582-5722-b487-ef552a85364b Actions.UploadArtifacts:172eca62-da75-41bb-b863-3ca72d7be7e3:623e0dd8-0582-5722-b487-ef552a85364b Actions.GenericRead:00000000-0000-0000-0000-000000000000\",\"sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"trust_tier\":\"2\"}.signature-removed>"
+      ]
+    ],
+    "body": {
+      "text": ""
+    }
+  },
+  "response": {
+    "status": 101,
+    "reason": "Switching Protocols",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "connection",
+        "Upgrade"
+      ],
+      [
+        "sec-websocket-accept",
+        "lDt/qlbmllzG8mGs5jQlz0R87sY="
+      ],
+      [
+        "upgrade",
+        "websocket"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:16 GMT"
+      ],
+      [
+        "x-github-backend",
+        "Kubernetes"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "B872:2C5C91:9ED4A7:A0B217:6B200BC3"
+      ],
+      [
+        "x-github-edge-region",
+        "eastus"
+      ],
+      [
+        "Server",
+        "github.com"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.051
+  },
+  "websocket_frames_file": "014-broker-ws-ping-frames.jsonl"
+}

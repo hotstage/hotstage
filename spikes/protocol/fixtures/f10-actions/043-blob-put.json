@@ -1,0 +1,116 @@
+{
+  "seconds_after_runner_start": 9.639,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa30.blob.core.windows.net/actions-results/0a610ec1-bb7c-472b-8776-83ceb346cc07/workflow-job-run-b4489432-64ab-57a0-b158-86c0e4c77cec/logs/steps/step-logs-b7178e17-3c5f-4d8d-9723-e7ce3b44ef18.txt?se=2026-12-14T16%3A31%3A23Z&sig=<SAS-SIG#141>&ske=2026-12-14T19%3A20%3A46Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A46Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A18Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa30.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "46e1d924-ede3-4440-9269-6503e8255d8e"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "1789"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:20.9306422Z Post job cleanup.\n2026-12-14T15:31:21.0399203Z [command]/usr/bin/git version\n2026-12-14T15:31:21.0457044Z git version 2.53.0\n2026-12-14T15:31:21.0512007Z Temporarily overriding HOME='/home/runner/slots/3/_work/_temp/b09d6abf-0b26-423d-8774-a4d61793da76' before making global git config changes\n2026-12-14T15:31:21.0518466Z Adding repository directory to the temporary git global config as a safe directory\n2026-12-14T15:31:21.0521077Z [command]/usr/bin/git config --global --add safe.directory /home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike\n2026-12-14T15:31:21.0579309Z Removing SSH command configuration\n2026-12-14T15:31:21.0580849Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-14T15:31:21.0628143Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-14T15:31:21.1079158Z Removing HTTP extra header\n2026-12-14T15:31:21.1081207Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-14T15:31:21.1142726Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-14T15:31:21.1600846Z Removing includeIf entries pointing to credentials config files\n2026-12-14T15:31:21.1606171Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-14T15:31:21.1667728Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "Dfg30ybJtISBgaB4SAvXHw=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:23 GMT"
+      ],
+      [
+        "Server",
+        "Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F74F5FA542\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "ff6eeea6-901e-0037-73e0-8b2a7d000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "46e1d924-ede3-4440-9269-6503e8255d8e"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "fYxYy1t1yXM="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:22 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.040
+  }
+}

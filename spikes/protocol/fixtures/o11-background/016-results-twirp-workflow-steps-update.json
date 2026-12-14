@@ -1,0 +1,198 @@
+{
+  "seconds_after_runner_start": 4.577,
+  "request": {
+    "method": "POST",
+    "url": "https://results-receiver.actions.githubusercontent.com/twirp/github.actions.results.api.v1.WorkflowStepUpdateService/WorkflowStepsUpdate",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "results-receiver.actions.githubusercontent.com"
+      ],
+      [
+        "Authorization",
+        "Bearer <JWT#149:{\"alg\":\"RS256\",\"kid\":\"38826b17-6a30-5f9b-b169-8beb8202f723\",\"typ\":\"JWT\",\"x5t\":\"ykNaY4qM_ta4k2TgZOCEYLkcYlA\"}.{\"IdentityTypeClaim\":\"System:ServiceIdentity\",\"ac\":\"[{\\\"Scope\\\":\\\"refs/heads/main\\\",\\\"Permission\\\":3}]\",\"acsl\":\"10\",\"aud\":\"vso:671b6d88-0099-4209-99ab-d9f9529e3802\",\"billing_owner_id\":\"O_kgDOFfbhLg\",\"exp\":1797263204,\"http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"iat\":1797262305,\"iss\":\"https://token.actions.githubusercontent.com\",\"job_id\":\"67ed249b-9730-500e-9812-ad008fea3f70\",\"job_workflow_ref\":\"hotstage/protocol-capture-spike/.github/workflows/orchestration.yml@refs/heads/main\",\"job_workflow_sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"nameid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"nbf\":1797262005,\"orch_id\":\"a1bbb30d-45b5-4cf8-99a3-1776fe813b27.o11-background.__default\",\"owner_id\":\"R_kgDOWTM1YQ\",\"plan_id\":\"a1bbb30d-45b5-4cf8-99a3-1776fe813b27\",\"repository_id\":\"1496528225\",\"repository_owner_id\":\"368501038\",\"repository_visibility\":\"private\",\"run_id\":\"49322591428\",\"run_number\":\"1\",\"run_type\":\"full\",\"runner_id\":\"26\",\"runner_type\":\"self-hosted\",\"scp\":\"Actions.Results:a1bbb30d-45b5-4cf8-99a3-1776fe813b27:67ed249b-9730-500e-9812-ad008fea3f70 Actions.Runner:a1bbb30d-45b5-4cf8-99a3-1776fe813b27:67ed249b-9730-500e-9812-ad008fea3f70 Actions.UploadArtifacts:a1bbb30d-45b5-4cf8-99a3-1776fe813b27:67ed249b-9730-500e-9812-ad008fea3f70 Actions.GenericRead:00000000-0000-0000-0000-000000000000\",\"sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"trust_tier\":\"2\"}.signature-removed>"
+      ],
+      [
+        "Accept",
+        "application/json"
+      ],
+      [
+        "User-Agent",
+        "VSServices/2.339.0.0 (NetStandard; Ubuntu 26.04.1 LTS) OrchestrationId/a1bbb30d-45b5-4cf8-99a3-1776fe813b27.o11-background.__default GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/bb30fd94-3900-4504-8d61-bf2eb42ecc9c RunnerId/26 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/9136 CreationTime/2026-12-14T15%3A31%3A45.5559815Z (Worker) (Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "X-Actions-Session",
+        "f335965c-b10a-464f-82fc-fe8a59522838"
+      ],
+      [
+        "Content-Type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "Content-Length",
+        "2402"
+      ]
+    ],
+    "body": {
+      "json": {
+        "steps": [
+          {
+            "external_id": "3178602d-4fee-4160-b9ff-50583f6255aa",
+            "number": 1,
+            "name": "Set up job",
+            "status": 6,
+            "started_at": "2026-12-14T15:31:45.901Z",
+            "completed_at": "2026-12-14T15:31:46.055Z",
+            "conclusion": 2
+          },
+          {
+            "external_id": "4e461938-42f0-4dd2-83ce-7a94cb83c588",
+            "number": 2,
+            "name": "Background step",
+            "status": 3,
+            "started_at": "2026-12-14T15:31:46.089Z",
+            "completed_at": null,
+            "conclusion": 0,
+            "is_background": true
+          },
+          {
+            "external_id": "b03cb54c-0f48-453f-8471-63e5e75ec075",
+            "number": 3,
+            "name": "Foreground step",
+            "status": 6,
+            "started_at": "2026-12-14T15:31:46.150Z",
+            "completed_at": "2026-12-14T15:31:46.179Z",
+            "conclusion": 2
+          },
+          {
+            "external_id": "d3d230b6-539f-4b37-b1f6-4a194a073155",
+            "number": 4,
+            "name": "Wait for the background step",
+            "status": 3,
+            "started_at": "2026-12-14T15:31:46.180Z",
+            "completed_at": null,
+            "conclusion": 0,
+            "background_control_type": "wait",
+            "background_control_step_ids": [
+              "4e46193842f04dd283ce7a94cb83c588"
+            ]
+          },
+          {
+            "external_id": "8c1617ba-0932-48ef-b993-9c6e96de63fe",
+            "number": 5,
+            "name": "Long background step",
+            "status": 5,
+            "started_at": null,
+            "completed_at": null,
+            "conclusion": 0,
+            "is_background": true
+          },
+          {
+            "external_id": "1858cb2b-1a9d-450c-999a-d0593de1adf5",
+            "number": 6,
+            "name": "Cancel the long background step",
+            "status": 5,
+            "started_at": null,
+            "completed_at": null,
+            "conclusion": 0,
+            "background_control_type": "cancel",
+            "background_control_step_ids": [
+              "8c1617ba093248efb9939c6e96de63fe"
+            ]
+          },
+          {
+            "external_id": "f45cfc00-300e-41c6-b575-af0b0e3ea650",
+            "number": 7,
+            "name": "Parallel one",
+            "status": 5,
+            "started_at": null,
+            "completed_at": null,
+            "conclusion": 0,
+            "is_background": true,
+            "parallel_group_id": "__parallel_0"
+          },
+          {
+            "external_id": "11c5d1a3-cdbd-442a-9bd9-77b1746deed8",
+            "number": 8,
+            "name": "Parallel two",
+            "status": 5,
+            "started_at": null,
+            "completed_at": null,
+            "conclusion": 0,
+            "is_background": true,
+            "parallel_group_id": "__parallel_0"
+          },
+          {
+            "external_id": "14230682-5c12-488a-ae8d-39f087eb4a5f",
+            "number": 9,
+            "name": "Parallel group",
+            "status": 5,
+            "started_at": null,
+            "completed_at": null,
+            "conclusion": 0,
+            "background_control_type": "wait",
+            "background_control_step_ids": [
+              "f45cfc00300e41c6b575af0b0e3ea650",
+              "11c5d1a3cdbd442a9bd977b1746deed8"
+            ],
+            "parallel_group_id": "__parallel_0"
+          },
+          {
+            "external_id": "aacab8f1-3d44-4ae4-a75e-d80d2617697c",
+            "number": 10,
+            "name": "After the parallel group",
+            "status": 5,
+            "started_at": null,
+            "completed_at": null,
+            "conclusion": 0
+          }
+        ],
+        "change_order": 1,
+        "workflow_job_run_backend_id": "67ed249b-9730-500e-9812-ad008fea3f70",
+        "workflow_run_backend_id": "a1bbb30d-45b5-4cf8-99a3-1776fe813b27"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "11"
+      ],
+      [
+        "Content-Type",
+        "application/json"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:46 GMT"
+      ],
+      [
+        "x-github-backend",
+        "Kubernetes"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "A7D2:19DE04:4C2ECF:51929D:6B200BE2"
+      ],
+      [
+        "x-github-edge-region",
+        "iad"
+      ],
+      [
+        "Server",
+        "github.com"
+      ]
+    ],
+    "body": {
+      "json": {
+        "ok": true
+      }
+    },
+    "seconds_to_respond": 0.049
+  }
+}

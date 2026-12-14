@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# hs-slot <slot> <port> <jitfile>: start one unmodified just-in-time runner
+# in a fresh copy of the runner directory, behind the capture proxy at
+# 10.0.2.2:<port>. Runs as root from the spike's guest agent; the runner
+# itself runs as user runner.
+#
+# The JIT config is read from <jitfile> (written by the host, mode 0600),
+# which is removed at once. It reaches the runner only through the
+# environment variable ACTIONS_RUNNER_INPUT_JITCONFIG, which the runner
+# reads, masks and removes from its own environment
+# (src/Runner.Listener/CommandSettings.cs at v2.339.0). It is never on a
+# command line and never logged.
+#
+# Reports to the host over the virtio console:
+#   E slot-start <uptime> <slot>
+#   E slot-exit <uptime> <slot> <exit code>
+set -euo pipefail
+slot=$1 port=$2 jitfile=$3
+ca=/usr/local/share/ca-certificates/hotstage-spike-protocol.crt
+dir=/home/runner/slots/$slot
+log=/run/hs/slot-$slot.log
+mono() { cut -d' ' -f1 /proc/uptime; }
+
+install -d -m 0755 /run/hs
+install -d -o runner -g runner /home/runner/slots
+rm -rf "$dir"
+cp -a /home/runner/actions-runner "$dir"
+
+jit=$(<"$jitfile")
+rm -f "$jitfile"
+
+hs-emit "E slot-start $(mono) $slot"
+(
+  export ACTIONS_RUNNER_INPUT_JITCONFIG=$jit
+  export HOME=/home/runner USER=runner LOGNAME=runner SHELL=/bin/bash
+  export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  export https_proxy=http://10.0.2.2:$port http_proxy=http://10.0.2.2:$port
+  export NODE_EXTRA_CA_CERTS=$ca
+  cd "$dir"
+  rc=0
+  setpriv --reuid=runner --regid=runner --init-groups ./run.sh </dev/null >"$log" 2>&1 || rc=$?
+  hs-emit "E slot-exit $(mono) $slot $rc"
+) </dev/null >/dev/null 2>&1 &
+disown
+unset jit

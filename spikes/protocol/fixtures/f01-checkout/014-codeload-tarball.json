@@ -1,0 +1,98 @@
+{
+  "seconds_after_runner_start": 4.332,
+  "request": {
+    "method": "GET",
+    "url": "https://codeload.github.com/actions/checkout/tar.gz/3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "codeload.github.com"
+      ],
+      [
+        "Authorization",
+        "Basic <BASIC-CREDENTIALS#1>"
+      ],
+      [
+        "User-Agent",
+        "OrchestrationId/0a610ec1-bb7c-472b-8776-83ceb346cc07.f01-checkout.__default GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/36e31f51-707a-4e15-a1b9-3d6c7c8aac51 RunnerId/12 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/5284 CreationTime/2026-12-14T15%3A31%3A06.0874931Z (Worker)"
+      ]
+    ],
+    "body": {
+      "text": ""
+    }
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Access-Control-Allow-Origin",
+        "https://render.githubusercontent.com"
+      ],
+      [
+        "content-disposition",
+        "attachment; filename=checkout-3d3c42e5aac5ba805825da76410c181273ba90b1.tar.gz"
+      ],
+      [
+        "Content-Length",
+        "476180"
+      ],
+      [
+        "Content-Security-Policy",
+        "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+      ],
+      [
+        "Content-Type",
+        "application/x-gzip"
+      ],
+      [
+        "cross-origin-resource-policy",
+        "cross-origin"
+      ],
+      [
+        "ETag",
+        "\"89a63775e0ba075b5539a4f1ff94dfb48a13a80313855748bf4f1f1463921ecb\""
+      ],
+      [
+        "Strict-Transport-Security",
+        "max-age=31536000"
+      ],
+      [
+        "Vary",
+        "Authorization,Accept-Encoding"
+      ],
+      [
+        "X-Content-Type-Options",
+        "nosniff"
+      ],
+      [
+        "X-Frame-Options",
+        "deny"
+      ],
+      [
+        "X-XSS-Protection",
+        "1; mode=block"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:06 GMT"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "BD14:163AE4:5A290:6B186:6B200BBA"
+      ],
+      [
+        "x-github-edge-region",
+        "iad"
+      ]
+    ],
+    "body": {
+      "omitted": "binary",
+      "size": 476180,
+      "sha256": "b59292069298c7be5ffd9c636431a229faff70ece00e0c24fd31baeb7b309fa3"
+    },
+    "seconds_to_respond": 0.208
+  }
+}

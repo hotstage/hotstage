@@ -1,0 +1,88 @@
+{
+  "seconds_after_runner_start": 5.802,
+  "request": {
+    "method": "POST",
+    "url": "https://results-receiver.actions.githubusercontent.com/twirp/results.services.receiver.Receiver/CreateStepLogsMetadata",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "results-receiver.actions.githubusercontent.com"
+      ],
+      [
+        "Authorization",
+        "Bearer <JWT#90:{\"alg\":\"RS256\",\"kid\":\"38826b17-6a30-5f9b-b169-8beb8202f723\",\"typ\":\"JWT\",\"x5t\":\"ykNaY4qM_ta4k2TgZOCEYLkcYlA\"}.{\"IdentityTypeClaim\":\"System:ServiceIdentity\",\"ac\":\"[{\\\"Scope\\\":\\\"refs/heads/main\\\",\\\"Permission\\\":3}]\",\"acsl\":\"10\",\"aud\":\"vso:671b6d88-0099-4209-99ab-d9f9529e3802\",\"billing_owner_id\":\"O_kgDOFfbhLg\",\"exp\":1797263054,\"http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"iat\":1797262274,\"iss\":\"https://token.actions.githubusercontent.com\",\"job_id\":\"623e0dd8-0582-5722-b487-ef552a85364b\",\"job_workflow_ref\":\"hotstage/protocol-capture-spike/.github/workflows/timeout.yml@refs/heads/main\",\"job_workflow_sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"nameid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"nbf\":1797261974,\"orch_id\":\"172eca62-da75-41bb-b863-3ca72d7be7e3.o10-continue-on-error.__default\",\"owner_id\":\"R_kgDOWTM1YQ\",\"plan_id\":\"172eca62-da75-41bb-b863-3ca72d7be7e3\",\"repository_id\":\"1496528225\",\"repository_owner_id\":\"368501038\",\"repository_visibility\":\"private\",\"run_id\":\"49322598699\",\"run_number\":\"1\",\"run_type\":\"full\",\"runner_id\":\"16\",\"runner_type\":\"self-hosted\",\"scp\":\"Actions.Results:172eca62-da75-41bb-b863-3ca72d7be7e3:623e0dd8-0582-5722-b487-ef552a85364b Actions.Runner:172eca62-da75-41bb-b863-3ca72d7be7e3:623e0dd8-0582-5722-b487-ef552a85364b Actions.UploadArtifacts:172eca62-da75-41bb-b863-3ca72d7be7e3:623e0dd8-0582-5722-b487-ef552a85364b Actions.GenericRead:00000000-0000-0000-0000-000000000000\",\"sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"trust_tier\":\"2\"}.signature-removed>"
+      ],
+      [
+        "Accept",
+        "application/json"
+      ],
+      [
+        "User-Agent",
+        "VSServices/2.339.0.0 (NetStandard; Ubuntu 26.04.1 LTS) OrchestrationId/172eca62-da75-41bb-b863-3ca72d7be7e3.o10-continue-on-error.__default GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/8186f06c-d4e3-4309-9d02-ff25b11fa316 RunnerId/16 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/6289 CreationTime/2026-12-14T15%3A31%3A15.3818178Z (Worker) (Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "X-Actions-Session",
+        "b2b5a058-ad84-4763-8d10-5fbcc0921356"
+      ],
+      [
+        "Content-Type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "Content-Length",
+        "249"
+      ]
+    ],
+    "body": {
+      "json": {
+        "workflow_run_backend_id": "172eca62-da75-41bb-b863-3ca72d7be7e3",
+        "workflow_job_run_backend_id": "623e0dd8-0582-5722-b487-ef552a85364b",
+        "step_backend_id": "9a10c1fa-7f21-43c3-b6fc-13c9b314c515",
+        "uploaded_at": "2026-12-14T15:31:17.103Z",
+        "line_count": 15
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "11"
+      ],
+      [
+        "Content-Type",
+        "application/json"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:17 GMT"
+      ],
+      [
+        "x-github-backend",
+        "Kubernetes"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "E252:8EFF6:4D0428:52596B:6B200BC4"
+      ],
+      [
+        "x-github-edge-region",
+        "iad"
+      ],
+      [
+        "Server",
+        "github.com"
+      ]
+    ],
+    "body": {
+      "json": {
+        "ok": true
+      }
+    },
+    "seconds_to_respond": 0.152
+  }
+}

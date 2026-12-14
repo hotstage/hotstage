@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 41.586,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/8116d64d-b013-4afe-9673-0ea79361b961/workflow-job-run-13bc42f0-d1b3-5ead-a27f-4e344be6e851/logs/steps/step-logs-9a85c7a9-ca59-4b31-9e93-ba4410f1406e.txt?se=2026-12-14T16%3A31%3A35Z&sig=<SAS-SIG#173>&ske=2026-12-14T19%3A20%3A15Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A15Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A30Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "1e35d8e2-1157-449a-8016-fe3c34405af2"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "418"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:30:58.3217386Z ##[group]Run echo \"waiting for cancellation\"\n2026-12-14T15:30:58.3218251Z \u001b[36;1mecho \"waiting for cancellation\"\u001b[0m\n2026-12-14T15:30:58.3219025Z \u001b[36;1msleep 600\u001b[0m\n2026-12-14T15:30:58.3255770Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:30:58.3256447Z ##[endgroup]\n2026-12-14T15:30:58.3412957Z waiting for cancellation\n2026-12-14T15:31:35.4844457Z ##[error]The operation was canceled.\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "5Fg78EbEMGWfCml/sdXn1Q=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:35 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F756B68923\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "0e01fc42-401e-0091-56e0-8b67b8000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "1e35d8e2-1157-449a-8016-fe3c34405af2"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "FIMXew/k2LQ="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:35 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.049
+  }
+}

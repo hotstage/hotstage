@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 5.184,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/a1bbb30d-45b5-4cf8-99a3-1776fe813b27/workflow-job-run-67ed249b-9730-500e-9812-ad008fea3f70/logs/steps/step-logs-3178602d-4fee-4160-b9ff-50583f6255aa.txt?se=2026-12-14T16%3A31%3A46Z&sig=<SAS-SIG#217>&ske=2026-12-14T19%3A20%3A16Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A16Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A41Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "0e8cb87e-85f9-4fd6-9bd3-64f6c34e38a5"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "983"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:45.9031762Z Current runner version: '2.339.0'\n2026-12-14T15:31:45.9041365Z Runner name: 'hs-cap-2-25-6b48'\n2026-12-14T15:31:45.9042548Z Runner group name: 'Default'\n2026-12-14T15:31:45.9043799Z Machine name: 'hs-capture'\n2026-12-14T15:31:45.9047719Z ##[group]GITHUB_TOKEN Permissions\n2026-12-14T15:31:45.9051017Z Contents: read\n2026-12-14T15:31:45.9051823Z Metadata: read\n2026-12-14T15:31:45.9052541Z Packages: read\n2026-12-14T15:31:45.9053388Z ##[endgroup]\n2026-12-14T15:31:45.9056068Z Secret source: Actions\n2026-12-14T15:31:45.9057362Z Cache mode: write\n2026-12-14T15:31:45.9058732Z Runner is running behind proxy server 'http://10.0.2.2:18082' for all HTTP requests.\n2026-12-14T15:31:45.9060652Z Runner is running behind proxy server 'http://10.0.2.2:18082' for all HTTPS requests.\n2026-12-14T15:31:45.9061869Z Prepare workflow directory\n2026-12-14T15:31:45.9632793Z Prepare all required actions\n2026-12-14T15:31:45.9743614Z Complete job name: o11-background\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "m7ch5/YnTP6/cX7EVJQtJQ=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:47 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F75D8D89D4\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "5212469b-601e-001b-68e0-8be4a2000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "0e8cb87e-85f9-4fd6-9bd3-64f6c34e38a5"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "gN0ZehG9oRM="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:47 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.322
+  }
+}

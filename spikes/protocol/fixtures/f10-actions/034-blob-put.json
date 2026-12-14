@@ -1,0 +1,116 @@
+{
+  "seconds_after_runner_start": 8.829,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa30.blob.core.windows.net/actions-results/0a610ec1-bb7c-472b-8776-83ceb346cc07/workflow-job-run-b4489432-64ab-57a0-b158-86c0e4c77cec/logs/steps/step-logs-4c2d5c1c-31ae-4009-98c2-1d04979a80a3.txt?se=2026-12-14T16%3A31%3A22Z&sig=<SAS-SIG#129>&ske=2026-12-14T19%3A20%3A05Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A05Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A17Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa30.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "9e6b40b7-140a-4dc8-9d1d-f2b6f6aff56c"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "1217"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:20.7094712Z Prepare all required actions\n2026-12-14T15:31:20.7195495Z ##[group]Run ./.github/actions/composite\n2026-12-14T15:31:20.7196558Z ##[endgroup]\n2026-12-14T15:31:20.7285962Z ##[start-action display=Shell step inside the composite action;id=__self_2.__run]\n2026-12-14T15:31:20.7379156Z ##[group]Run echo \"inside the composite action\"\n2026-12-14T15:31:20.7380624Z \u001b[36;1mecho \"inside the composite action\"\u001b[0m\n2026-12-14T15:31:20.7417006Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}\n2026-12-14T15:31:20.7418221Z ##[endgroup]\n2026-12-14T15:31:20.7511941Z inside the composite action\n2026-12-14T15:31:20.7536491Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=24]\n2026-12-14T15:31:20.7543207Z ##[start-action display=Nested JavaScript action with a post step;id=__self_2.__self]\n2026-12-14T15:31:20.7607135Z ##[group]Run ./.github/actions/js-post\n2026-12-14T15:31:20.7608079Z with:\n2026-12-14T15:31:20.7608757Z   who: composite\n2026-12-14T15:31:20.7609567Z ##[endgroup]\n2026-12-14T15:31:20.7867403Z js-post main, called by composite\n2026-12-14T15:31:20.7918077Z ##[end-action id=__self_2.__self;outcome=success;conclusion=success;duration_ms=37]\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "svpZ1m2aJHytwKzRBTFIrg=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:22 GMT"
+      ],
+      [
+        "Server",
+        "Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F74EE3D47B\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "ff6eec49-901e-0037-39e0-8b2a7d000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "9e6b40b7-140a-4dc8-9d1d-f2b6f6aff56c"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "qG2YotQ2Rno="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:22 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.038
+  }
+}

@@ -1,0 +1,11 @@
+name: js-post
+description: Spike JavaScript action with main and post steps, no dependencies.
+inputs:
+  who:
+    description: Who called the action, printed in the log.
+    required: false
+    default: unknown
+runs:
+  using: node24
+  main: main.js
+  post: post.js

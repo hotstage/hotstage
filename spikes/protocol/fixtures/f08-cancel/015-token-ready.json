@@ -1,0 +1,52 @@
+{
+  "seconds_after_runner_start": 4.319,
+  "request": {
+    "method": "GET",
+    "url": "https://token.actions.githubusercontent.com/ready",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "token.actions.githubusercontent.com"
+      ],
+      [
+        "User-Agent",
+        "OrchestrationId/8116d64d-b013-4afe-9673-0ea79361b961.f08-cancel.__default GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/6163464b-7e49-452a-a8a0-ef0ecd3bef5f RunnerId/9 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/4726 CreationTime/2026-12-14T15%3A30%3A57.8314661Z (Worker)"
+      ]
+    ],
+    "body": {
+      "text": ""
+    }
+  },
+  "response": {
+    "status": 204,
+    "reason": "No Content",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:30:58 GMT"
+      ],
+      [
+        "x-github-backend",
+        "Kubernetes"
+      ],
+      [
+        "Server",
+        "github.com"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "84BC:EE1AC:7E769C:838304:6B200BB2"
+      ],
+      [
+        "x-github-edge-region",
+        "iad"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.151
+  }
+}

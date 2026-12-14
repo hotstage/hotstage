@@ -1,0 +1,116 @@
+{
+  "seconds_after_runner_start": 41.069,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa30.blob.core.windows.net/actions-results/0a610ec1-bb7c-472b-8776-83ceb346cc07/workflow-job-run-3dab4a1a-e925-51e1-9da8-3bd8efa931c6/logs/steps/step-logs-683a8473-e237-43d9-a74c-48dcdd40899d.txt?se=2026-12-14T16%3A30%3A51Z&sig=<SAS-SIG#21>&ske=2026-12-14T19%3A21%3A38Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A21%3A38Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A30%3A46Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa30.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "d9b46b1a-13e9-421d-a19a-a69c02911c36"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "764"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:30:49.8006999Z ##[group]Run echo \"::warning file=README.md,line=1,col=1,endColumn=5,title=Spike warning::A warning annotation\"\n2026-12-14T15:30:49.8009653Z \u001b[36;1mecho \"::warning file=README.md,line=1,col=1,endColumn=5,title=Spike warning::A warning annotation\"\u001b[0m\n2026-12-14T15:30:49.8011632Z \u001b[36;1mecho \"::error file=src/app.js,line=3,endLine=4,title=Spike error::An error annotation\"\u001b[0m\n2026-12-14T15:30:49.8012945Z \u001b[36;1mecho \"::notice::A notice annotation\"\u001b[0m\n2026-12-14T15:30:49.8072423Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:30:49.8073982Z ##[endgroup]\n2026-12-14T15:30:50.0181158Z ##[warning]A warning annotation\n2026-12-14T15:30:50.0193272Z ##[error]An error annotation\n2026-12-14T15:30:50.0196827Z ##[notice]A notice annotation\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "uOPhrKnLorFVEV4SKXq6ow=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:30:51 GMT"
+      ],
+      [
+        "Server",
+        "Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F73C507FD3\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "71b8e311-a01e-003f-7ae0-8bd81a000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "d9b46b1a-13e9-421d-a19a-a69c02911c36"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "PZK6WBPXKDE="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:30:50 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.051
+  }
+}

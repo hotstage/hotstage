@@ -1,0 +1,116 @@
+{
+  "seconds_after_runner_start": 12.800,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa30.blob.core.windows.net/actions-results/0a610ec1-bb7c-472b-8776-83ceb346cc07/workflow-job-run-84bc6fce-35ca-5ab6-9529-485e30743f31/logs/steps/step-logs-38c7a955-b835-4821-909b-6b0b833ba3e6.txt?se=2026-12-14T16%3A31%3A19Z&sig=<SAS-SIG#111>&ske=2026-12-14T19%3A23%3A11Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A23%3A11Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A14Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa30.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "0b63955c-53de-4053-a240-115ed1d6b11d"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "5207"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:11.2342488Z ##[group]Checking docker version\n2026-12-14T15:31:11.2356746Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'\n2026-12-14T15:31:11.2804602Z '1.52'\n2026-12-14T15:31:11.2831918Z Docker daemon API version: '1.52'\n2026-12-14T15:31:11.2832670Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'\n2026-12-14T15:31:11.3047062Z '1.52'\n2026-12-14T15:31:11.3069195Z Docker client API version: '1.52'\n2026-12-14T15:31:11.3078272Z ##[endgroup]\n2026-12-14T15:31:11.3081543Z ##[group]Clean up resources from previous jobs\n2026-12-14T15:31:11.3087702Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter \"label=80e459\"\n2026-12-14T15:31:11.3341027Z ##[command]/usr/bin/docker network prune --force --filter \"label=80e459\"\n2026-12-14T15:31:11.3674250Z ##[endgroup]\n2026-12-14T15:31:11.3675065Z ##[group]Create local container network\n2026-12-14T15:31:11.3778999Z ##[command]/usr/bin/docker network create --label 80e459 github_network_aa9856a3dfb24d8ba0b991af16bd862a\n2026-12-14T15:31:11.6496665Z 590c3c6a2414d8e7b36af818228062a7c0dbf4ba00e7871321ef40a68bbba4a9\n2026-12-14T15:31:11.6533240Z ##[endgroup]\n2026-12-14T15:31:11.6565139Z ##[group]Starting cache service container\n2026-12-14T15:31:11.6592723Z ##[command]/usr/bin/docker pull redis:7-alpine\n2026-12-14T15:31:12.3327276Z 7-alpine: Pulling from library/redis\n2026-12-14T15:31:13.1456907Z 4a603bc2424c: Pulling fs layer\n2026-12-14T15:31:13.1458792Z 0e50696bc150: Pulling fs layer\n2026-12-14T15:31:13.1459936Z 4f4fb700ef54: Pulling fs layer\n2026-12-14T15:31:13.1461163Z f55179448640: Pulling fs layer\n2026-12-14T15:31:13.1462220Z ad83137ff0b2: Pulling fs layer\n2026-12-14T15:31:13.1463295Z 6c0bde7286d0: Pulling fs layer\n2026-12-14T15:31:13.1464415Z 710f3da1112f: Pulling fs layer\n2026-12-14T15:31:13.2013916Z 5864e364268f: Download complete\n2026-12-14T15:31:13.2989605Z dfed3a5d50b9: Download complete\n2026-12-14T15:31:13.8971230Z 6c0bde7286d0: Download complete\n2026-12-14T15:31:13.9972508Z 4a603bc2424c: Download complete\n2026-12-14T15:31:13.9974821Z 0e50696bc150: Download complete\n2026-12-14T15:31:13.9979873Z 4f4fb700ef54: Download complete\n2026-12-14T15:31:13.9982752Z ad83137ff0b2: Download complete\n2026-12-14T15:31:14.0967081Z f55179448640: Download complete\n2026-12-14T15:31:14.0968208Z 710f3da1112f: Download complete\n2026-12-14T15:31:14.2979535Z 710f3da1112f: Pull complete\n2026-12-14T15:31:14.3966446Z 6c0bde7286d0: Pull complete\n2026-12-14T15:31:14.4971521Z ad83137ff0b2: Pull complete\n2026-12-14T15:31:14.7978643Z 0e50696bc150: Pull complete\n2026-12-14T15:31:14.7983675Z f55179448640: Pull complete\n2026-12-14T15:31:14.8976465Z 4f4fb700ef54: Pull complete\n2026-12-14T15:31:14.9974653Z 4a603bc2424c: Pull complete\n2026-12-14T15:31:15.0364071Z Digest: sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe\n2026-12-14T15:31:15.0364923Z Status: Downloaded newer image for redis:7-alpine\n2026-12-14T15:31:15.0489423Z docker.io/library/redis:7-alpine\n2026-12-14T15:31:15.0561412Z ##[command]/usr/bin/docker create --name c4c214d9aea3440e903bfa07dc1271b7_redis7alpine_9af722 --label 80e459 --network github_network_aa9856a3dfb24d8ba0b991af16bd862a --network-alias cache -p 6379:6379 --health-cmd \"redis-cli ping\" --health-interval 2s --health-timeout 2s --health-retries 10 -e \"HTTP_PROXY=http://10.0.2.2:18085\" -e \"http_proxy=http://10.0.2.2:18085\" -e \"HTTPS_PROXY=http://10.0.2.2:18085\" -e \"https_proxy=http://10.0.2.2:18085\" -e GITHUB_ACTIONS=true -e CI=true redis:7-alpine\n2026-12-14T15:31:16.3989389Z 4e703a8847664447930b0703fe512731321a2290fc3e40ce9680f6c7ffadc8f3\n2026-12-14T15:31:16.4021228Z ##[command]/usr/bin/docker start 4e703a8847664447930b0703fe512731321a2290fc3e40ce9680f6c7ffadc8f3\n2026-12-14T15:31:16.8391926Z 4e703a8847664447930b0703fe512731321a2290fc3e40ce9680f6c7ffadc8f3\n2026-12-14T15:31:16.8418882Z ##[command]/usr/bin/docker ps --all --filter id=4e703a8847664447930b0703fe512731321a2290fc3e40ce9680f6c7ffadc8f3 --filter status=running --no-trunc --format \"{{.ID}} {{.Status}}\"\n2026-12-14T15:31:16.8844794Z 4e703a8847664447930b0703fe512731321a2290fc3e40ce9680f6c7ffadc8f3 Up Less than a second (health: starting)\n2026-12-14T15:31:16.8878714Z ##[command]/usr/bin/docker port 4e703a8847664447930b0703fe512731321a2290fc3e40ce9680f6c7ffadc8f3\n2026-12-14T15:31:16.9112213Z 6379/tcp -> 0.0.0.0:6379\n2026-12-14T15:31:16.9112732Z 6379/tcp -> [::]:6379\n2026-12-14T15:31:16.9172809Z ##[endgroup]\n2026-12-14T15:31:16.9181971Z ##[group]Waiting for all services to be ready\n2026-12-14T15:31:16.9193507Z ##[command]/usr/bin/docker inspect --format=\"{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}\" 4e703a8847664447930b0703fe512731321a2290fc3e40ce9680f6c7ffadc8f3\n2026-12-14T15:31:16.9421712Z starting\n2026-12-14T15:31:16.9433403Z cache service is starting, waiting 2 seconds before checking again.\n2026-12-14T15:31:18.9438008Z ##[command]/usr/bin/docker inspect --format=\"{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}\" 4e703a8847664447930b0703fe512731321a2290fc3e40ce9680f6c7ffadc8f3\n2026-12-14T15:31:18.9655783Z healthy\n2026-12-14T15:31:18.9669159Z cache service is healthy.\n2026-12-14T15:31:18.9669642Z ##[endgroup]\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "v7kCUDyf5/H8rJvwyTMwaQ=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:19 GMT"
+      ],
+      [
+        "Server",
+        "Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F74D1E4DE6\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "264a3743-c01e-0049-6ee0-8bb5b2000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "0b63955c-53de-4053-a240-115ed1d6b11d"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "s7OMNy94vo8="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:18 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.038
+  }
+}

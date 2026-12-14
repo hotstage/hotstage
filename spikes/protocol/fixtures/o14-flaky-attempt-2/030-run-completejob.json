@@ -1,0 +1,143 @@
+{
+  "seconds_after_runner_start": 7.543,
+  "request": {
+    "method": "POST",
+    "url": "https://run-actions-1-azure-eastus.actions.githubusercontent.com/344/completejob",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "run-actions-1-azure-eastus.actions.githubusercontent.com"
+      ],
+      [
+        "Accept",
+        "application/json"
+      ],
+      [
+        "User-Agent",
+        "VSServices/2.339.0.0 (NetStandard; Ubuntu 26.04.1 LTS) OrchestrationId/afd86554-b027-85a2-a396-065e9dfa048a.o14-flaky.__default GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/b8d94883-bccf-4751-a9c5-db888302d322 RunnerId/36 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/11336 CreationTime/2026-12-14T15%3A32%3A13.4090993Z (Worker) (Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "X-Actions-Session",
+        "03b65f61-62d8-4136-92f4-688f5a7f86d3"
+      ],
+      [
+        "Authorization",
+        "Bearer <JWT#205:{\"alg\":\"RS256\",\"kid\":\"38826b17-6a30-5f9b-b169-8beb8202f723\",\"typ\":\"JWT\",\"x5t\":\"ykNaY4qM_ta4k2TgZOCEYLkcYlA\"}.{\"IdentityTypeClaim\":\"System:ServiceIdentity\",\"ac\":\"[{\\\"Scope\\\":\\\"refs/heads/main\\\",\\\"Permission\\\":3}]\",\"acsl\":\"10\",\"aud\":\"vso:671b6d88-0099-4209-99ab-d9f9529e3802\",\"billing_owner_id\":\"O_kgDOFfbhLg\",\"exp\":1797263232,\"http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"iat\":1797262332,\"iss\":\"https://token.actions.githubusercontent.com\",\"job_id\":\"498f79a4-b450-548f-9b53-27f2e2fdd206\",\"job_workflow_ref\":\"hotstage/protocol-capture-spike/.github/workflows/rerun.yml@refs/heads/main\",\"job_workflow_sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"nameid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"nbf\":1797262032,\"orch_id\":\"afd86554-b027-85a2-a396-065e9dfa048a.o14-flaky.__default\",\"owner_id\":\"R_kgDOWTM1YQ\",\"plan_id\":\"afd86554-b027-85a2-a396-065e9dfa048a\",\"repository_id\":\"1496528225\",\"repository_owner_id\":\"368501038\",\"repository_visibility\":\"private\",\"run_id\":\"49322603791\",\"run_number\":\"1\",\"run_type\":\"partial\",\"runner_id\":\"36\",\"runner_type\":\"self-hosted\",\"scp\":\"Actions.Results:afd86554-b027-85a2-a396-065e9dfa048a:498f79a4-b450-548f-9b53-27f2e2fdd206 Actions.Runner:afd86554-b027-85a2-a396-065e9dfa048a:498f79a4-b450-548f-9b53-27f2e2fdd206 Actions.UploadArtifacts:afd86554-b027-85a2-a396-065e9dfa048a:498f79a4-b450-548f-9b53-27f2e2fdd206 Actions.GenericRead:00000000-0000-0000-0000-000000000000\",\"sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"trust_tier\":\"2\"}.signature-removed>"
+      ],
+      [
+        "Content-Type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "Content-Length",
+        "1562"
+      ]
+    ],
+    "body": {
+      "json": {
+        "planId": "afd86554-b027-85a2-a396-065e9dfa048a",
+        "jobId": "498f79a4-b450-548f-9b53-27f2e2fdd206",
+        "conclusion": "succeeded",
+        "outputs": {},
+        "stepResults": [
+          {
+            "external_id": "66f51835-3ce0-43bd-8593-1c86c50258db",
+            "number": 1,
+            "name": "Set up job",
+            "action_name": "setup_job",
+            "type": "runner",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:32:13.9167673Z",
+            "completed_at": "2026-12-14T15:32:14.0538235Z",
+            "annotations": []
+          },
+          {
+            "external_id": "8582aaa2-3dee-41d3-b321-1a9217a73d4c",
+            "number": 2,
+            "name": "Fail on the first attempt only",
+            "action_name": "sh",
+            "type": "run",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:32:14.0699818Z",
+            "completed_at": "2026-12-14T15:32:14.1487982Z",
+            "annotations": []
+          },
+          {
+            "external_id": "a3b1f37f-ddb7-454a-85b0-92e92ee517d8",
+            "number": 3,
+            "name": "Complete job",
+            "action_name": "complete_job",
+            "type": "runner",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:32:14.1625372Z",
+            "completed_at": "2026-12-14T15:32:14.345064Z",
+            "annotations": []
+          }
+        ],
+        "annotations": [],
+        "telemetry": [
+          {
+            "message": "https://broker.actions.githubusercontent.com/health: http_OK",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "https://token.actions.githubusercontent.com/ready: http_NoContent",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "https://run.actions.githubusercontent.com/health: http_OK",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "broker_websocket_telemetry:{\"connected\":true,\"connectCount\":1,\"lastCloseReason\":\"job_completed\",\"totalDurationMs\":314,\"errors\":[]}",
+            "type": "ConnectivityCheck"
+          }
+        ],
+        "billingOwnerId": "O_kgDOFfbhLg"
+      }
+    }
+  },
+  "response": {
+    "status": 204,
+    "reason": "No Content",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "x-job-name",
+        "o14-flaky.__default"
+      ],
+      [
+        "x-plan-id",
+        "afd86554-b027-85a2-a396-065e9dfa048a"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:32:16 GMT"
+      ],
+      [
+        "Server",
+        "envoy"
+      ],
+      [
+        "x-github-backend",
+        "Kubernetes"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "CF78:204355:5EB024:601FEB:6B200C00"
+      ],
+      [
+        "x-github-edge-region",
+        "eastus"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.052
+  }
+}

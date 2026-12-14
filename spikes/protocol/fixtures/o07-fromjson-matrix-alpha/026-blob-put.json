@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 5.476,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/a1bbb30d-45b5-4cf8-99a3-1776fe813b27/workflow-job-run-965b90d2-a42b-58ff-a396-2157efa5dc12/logs/job/job-logs.txt?se=2026-12-14T16%3A32%3A06Z&sig=<SAS-SIG#303>&ske=2026-12-14T19%3A21%3A54Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A21%3A54Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A32%3A01Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "ed15e071-1a40-44d2-be46-96678e948cf0"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "1449"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:32:04.6667974Z Current runner version: '2.339.0'\n2026-12-14T15:32:04.6674990Z Runner name: 'hs-cap-3-32-49b1'\n2026-12-14T15:32:04.6675909Z Runner group name: 'Default'\n2026-12-14T15:32:04.6677103Z Machine name: 'hs-capture'\n2026-12-14T15:32:04.6685276Z ##[group]GITHUB_TOKEN Permissions\n2026-12-14T15:32:04.6689497Z Contents: read\n2026-12-14T15:32:04.6690119Z Metadata: read\n2026-12-14T15:32:04.6690854Z Packages: read\n2026-12-14T15:32:04.6691403Z ##[endgroup]\n2026-12-14T15:32:04.6694041Z Secret source: Actions\n2026-12-14T15:32:04.6695007Z Cache mode: write\n2026-12-14T15:32:04.6695897Z Runner is running behind proxy server 'http://10.0.2.2:18083' for all HTTP requests.\n2026-12-14T15:32:04.6697023Z Runner is running behind proxy server 'http://10.0.2.2:18083' for all HTTPS requests.\n2026-12-14T15:32:04.6699084Z Prepare workflow directory\n2026-12-14T15:32:04.7230081Z Prepare all required actions\n2026-12-14T15:32:04.7332368Z Complete job name: o07-fromjson-matrix (alpha)\n2026-12-14T15:32:04.8525572Z ##[group]Run echo \"word=$WORD\"\n2026-12-14T15:32:04.8526130Z \u001b[36;1mecho \"word=$WORD\"\u001b[0m\n2026-12-14T15:32:04.8555521Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:32:04.8556327Z env:\n2026-12-14T15:32:04.8556685Z   WORKFLOW_LEVEL: from-workflow\n2026-12-14T15:32:04.8557194Z   WORD: alpha\n2026-12-14T15:32:04.8557531Z ##[endgroup]\n2026-12-14T15:32:04.8699633Z word=alpha\n2026-12-14T15:32:04.8971836Z Cleaning up orphan processes\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "Y24kloN7rrHEPrAP4doXnQ=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:32:06 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F7692D236A\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "88c21a78-e01e-003a-1ee0-8bc0d9000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "ed15e071-1a40-44d2-be46-96678e948cf0"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "jDN3IkstldY="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:32:05 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.045
+  }
+}

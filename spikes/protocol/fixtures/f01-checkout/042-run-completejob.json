@@ -1,0 +1,181 @@
+{
+  "seconds_after_runner_start": 8.229,
+  "request": {
+    "method": "POST",
+    "url": "https://run-actions-1-azure-eastus.actions.githubusercontent.com/283/completejob",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "run-actions-1-azure-eastus.actions.githubusercontent.com"
+      ],
+      [
+        "Accept",
+        "application/json"
+      ],
+      [
+        "User-Agent",
+        "VSServices/2.339.0.0 (NetStandard; Ubuntu 26.04.1 LTS) OrchestrationId/0a610ec1-bb7c-472b-8776-83ceb346cc07.f01-checkout.__default GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True ClientId/36e31f51-707a-4e15-a1b9-3d6c7c8aac51 RunnerId/12 GroupId/1 CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/5284 CreationTime/2026-12-14T15%3A31%3A06.0874931Z (Worker) (Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "X-Actions-Session",
+        "81b0c9e1-af06-4715-a38a-352468480650"
+      ],
+      [
+        "Authorization",
+        "Bearer <JWT#66:{\"alg\":\"RS256\",\"kid\":\"38826b17-6a30-5f9b-b169-8beb8202f723\",\"typ\":\"JWT\",\"x5t\":\"ykNaY4qM_ta4k2TgZOCEYLkcYlA\"}.{\"IdentityTypeClaim\":\"System:ServiceIdentity\",\"ac\":\"[{\\\"Scope\\\":\\\"refs/heads/main\\\",\\\"Permission\\\":3}]\",\"acsl\":\"10\",\"aud\":\"vso:671b6d88-0099-4209-99ab-d9f9529e3802\",\"billing_owner_id\":\"O_kgDOFfbhLg\",\"exp\":1797263465,\"http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"iat\":1797262265,\"iss\":\"https://token.actions.githubusercontent.com\",\"job_id\":\"e97bc2c0-b8a7-52e2-aad8-ffc69dd91fa3\",\"job_workflow_ref\":\"hotstage/protocol-capture-spike/.github/workflows/features.yml@refs/heads/main\",\"job_workflow_sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"nameid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"nbf\":1797261965,\"orch_id\":\"0a610ec1-bb7c-472b-8776-83ceb346cc07.f01-checkout.__default\",\"owner_id\":\"R_kgDOWTM1YQ\",\"plan_id\":\"0a610ec1-bb7c-472b-8776-83ceb346cc07\",\"repository_id\":\"1496528225\",\"repository_owner_id\":\"368501038\",\"repository_visibility\":\"private\",\"run_id\":\"49322584605\",\"run_number\":\"1\",\"run_type\":\"full\",\"runner_id\":\"12\",\"runner_type\":\"self-hosted\",\"scp\":\"Actions.Results:0a610ec1-bb7c-472b-8776-83ceb346cc07:e97bc2c0-b8a7-52e2-aad8-ffc69dd91fa3 Actions.Runner:0a610ec1-bb7c-472b-8776-83ceb346cc07:e97bc2c0-b8a7-52e2-aad8-ffc69dd91fa3 Actions.UploadArtifacts:0a610ec1-bb7c-472b-8776-83ceb346cc07:e97bc2c0-b8a7-52e2-aad8-ffc69dd91fa3 Actions.GenericRead:00000000-0000-0000-0000-000000000000\",\"sha\":\"dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\",\"trust_tier\":\"2\"}.signature-removed>"
+      ],
+      [
+        "Content-Type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "Content-Length",
+        "2668"
+      ]
+    ],
+    "body": {
+      "json": {
+        "planId": "0a610ec1-bb7c-472b-8776-83ceb346cc07",
+        "jobId": "e97bc2c0-b8a7-52e2-aad8-ffc69dd91fa3",
+        "conclusion": "succeeded",
+        "outputs": {},
+        "stepResults": [
+          {
+            "external_id": "1f1de12d-5f40-4044-b735-200d08d6f361",
+            "number": 1,
+            "name": "Set up job",
+            "action_name": "setup_job",
+            "type": "runner",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:06.3078552Z",
+            "completed_at": "2026-12-14T15:31:07.2395207Z",
+            "annotations": []
+          },
+          {
+            "external_id": "3680d9b1-8261-4e8c-b23f-f18800ca0b2e",
+            "number": 2,
+            "name": "Check out over HTTPS",
+            "action_name": "actions/checkout",
+            "ref": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "type": "node24",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:07.2494552Z",
+            "completed_at": "2026-12-14T15:31:07.9725181Z",
+            "annotations": []
+          },
+          {
+            "external_id": "e234a935-e2d1-43ca-9390-6e15786a8e90",
+            "number": 3,
+            "name": "Show the commit",
+            "action_name": "sh",
+            "type": "run",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:07.9749592Z",
+            "completed_at": "2026-12-14T15:31:08.002647Z",
+            "annotations": []
+          },
+          {
+            "external_id": "7a1ca045-fb0e-4f56-94fe-0ee7fccdff42",
+            "number": 6,
+            "name": "Post Check out over HTTPS",
+            "action_name": "actions/checkout",
+            "ref": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "type": "node24",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:08.0070124Z",
+            "completed_at": "2026-12-14T15:31:08.3085627Z",
+            "annotations": []
+          },
+          {
+            "external_id": "7b868128-41ed-4f71-958e-521216a3be76",
+            "number": 7,
+            "name": "Complete job",
+            "action_name": "complete_job",
+            "type": "runner",
+            "status": "completed",
+            "conclusion": "succeeded",
+            "started_at": "2026-12-14T15:31:08.3145429Z",
+            "completed_at": "2026-12-14T15:31:08.3877006Z",
+            "annotations": []
+          }
+        ],
+        "annotations": [],
+        "telemetry": [
+          {
+            "message": "resolve_download_actions_telemetry:{\"operation\":\"resolve_actions\",\"result\":\"succeeded\"}",
+            "type": "General"
+          },
+          {
+            "message": "Action archive cache usage: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 use cache False has cache False size 476180 bytes",
+            "type": "General"
+          },
+          {
+            "message": "resolve_download_actions_telemetry:{\"operation\":\"download_action\",\"result\":\"succeeded\"}",
+            "type": "General"
+          },
+          {
+            "message": "https://broker.actions.githubusercontent.com/health: http_OK",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "https://token.actions.githubusercontent.com/ready: http_NoContent",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "https://run.actions.githubusercontent.com/health: http_OK",
+            "type": "ConnectivityCheck"
+          },
+          {
+            "message": "broker_websocket_telemetry:{\"connected\":true,\"connectCount\":1,\"lastCloseReason\":\"job_completed\",\"totalDurationMs\":1147,\"errors\":[]}",
+            "type": "ConnectivityCheck"
+          }
+        ],
+        "billingOwnerId": "O_kgDOFfbhLg"
+      }
+    }
+  },
+  "response": {
+    "status": 204,
+    "reason": "No Content",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "x-job-name",
+        "f01-checkout.__default"
+      ],
+      [
+        "x-plan-id",
+        "0a610ec1-bb7c-472b-8776-83ceb346cc07"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:10 GMT"
+      ],
+      [
+        "Server",
+        "envoy"
+      ],
+      [
+        "x-github-backend",
+        "Kubernetes"
+      ],
+      [
+        "X-GitHub-Request-Id",
+        "B7DA:399EB6:5ADBC2:5C45DE:6B200BBE"
+      ],
+      [
+        "x-github-edge-region",
+        "eastus"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.041
+  }
+}

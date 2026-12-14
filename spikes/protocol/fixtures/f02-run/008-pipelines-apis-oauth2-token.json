@@ -1,0 +1,100 @@
+{
+  "seconds_after_runner_start": 48.471,
+  "request": {
+    "method": "POST",
+    "url": "https://pipelinesghubeus8.actions.githubusercontent.com/ZjMm6WkpezxJVNDHZA9gcd82RLF8QzvbstnvbtG8Xl0dYS9a3N/_apis/oauth2/token",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "pipelinesghubeus8.actions.githubusercontent.com"
+      ],
+      [
+        "Accept",
+        "application/json"
+      ],
+      [
+        "User-Agent",
+        "GitHubActionsRunner-linux-x64/2.339.0 HttpProxyConfigured/True CommitSHA/13844c3ec5197013b6e4d18e8931a5abaf4d6c37 Pid/3539 CreationTime/2026-12-14T15%3A29%3A58.9932517Z (Runner) ClientId/3e29429b-9f0f-42e2-be86-318edae69b84 RunnerId/3 GroupId/1 CreationTime/2026-12-14T15%3A29%3A59.1100066Z (Ubuntu 26.04.1 LTS) VSServices/2.339.0.0 (NetStandard; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Type",
+        "application/x-www-form-urlencoded"
+      ],
+      [
+        "Content-Length",
+        "920"
+      ]
+    ],
+    "body": {
+      "form": {
+        "grant_type": "client_credentials",
+        "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+        "client_assertion": "<JWT#21:{\"typ\":\"JWT\",\"alg\":\"RS256\"}.{\"sub\":\"3e29429b-9f0f-42e2-be86-318edae69b84\",\"jti\":\"<dropped>\",\"iss\":\"3e29429b-9f0f-42e2-be86-318edae69b84\",\"aud\":\"https://pipelinesghubeus8.actions.githubusercontent.com/ZjMm6WkpezxJVNDHZA9gcd82RLF8QzvbstnvbtG8Xl0dYS9a3N/_apis/oauth2/token\",\"nbf\":1797262247,\"exp\":1797262547}.signature-removed>"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "1648"
+      ],
+      [
+        "Content-Type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:30:46 GMT"
+      ],
+      [
+        "Server",
+        "Kestrel"
+      ],
+      [
+        "Cache-Control",
+        "no-store,no-cache"
+      ],
+      [
+        "Pragma",
+        "no-cache"
+      ],
+      [
+        "Strict-Transport-Security",
+        "max-age=2592000"
+      ],
+      [
+        "X-TFS-ProcessId",
+        "15f300e7-2a58-48f1-9265-9694f50bcda8"
+      ],
+      [
+        "ActivityId",
+        "a5c0af9d-eefb-42c8-a183-812bb8de9066"
+      ],
+      [
+        "X-TFS-Session",
+        "a5c0af9d-eefb-42c8-a183-812bb8de9066"
+      ],
+      [
+        "X-VSS-E2EID",
+        "a5c0af9d-eefb-42c8-a183-812bb8de9066"
+      ],
+      [
+        "X-VSS-SenderDeploymentId",
+        "d8e2ca4d-fc49-4fde-de7b-4a7ca9dd6aba"
+      ]
+    ],
+    "body": {
+      "json": {
+        "access_token": "<JWT#22:{\"typ\":\"JWT\",\"alg\":\"RS256\",\"x5t\":\"K5erQiAIs1q3ZkkRDq_bvSzJ7YQ\",\"kid\":\"2B97AB422008B35AB76649110EAFDBBD2CC9ED84\"}.{\"appid\":\"3e29429b-9f0f-42e2-be86-318edae69b84\",\"name\":\"hs-cap-2-2-9109\",\"nameid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"scp\":\"ActionsRuntime.RunnerListen:3 Framework.GenericRead Identity.ReadRefs LocationService.Connect\",\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"IdentityTypeClaim\":\"System:ServiceIdentity\",\"http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid\":\"dddddddd-dddd-dddd-dddd-dddddddddddd\",\"runner_id\":\"3\",\"owner_id\":\"R_kgDOWTM1YQ\",\"labels\":\"[\\\"self-hosted\\\",\\\"Linux\\\",\\\"X64\\\",\\\"hotstage-capture\\\"]\",\"runner_group_id\":\"1\",\"billing_owner_id\":\"O_kgDOFfbhLg\",\"is_ephemeral\":\"true\",\"runner_name\":\"hs-cap-2-2-9109\",\"iss\":\"d8e2ca4d-fc49-4fde-de7b-4a7ca9dd6aba\",\"aud\":\"vso:671b6d88-0099-4209-99ab-d9f9529e3802\",\"nbf\":1797261647,\"exp\":1797265247}.signature-removed>",
+        "expires_in": 2999,
+        "token_type": "JWT"
+      }
+    },
+    "seconds_to_respond": 0.032
+  }
+}

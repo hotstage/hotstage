@@ -1,0 +1,116 @@
+{
+  "seconds_after_runner_start": 7.858,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa30.blob.core.windows.net/actions-results/0a610ec1-bb7c-472b-8776-83ceb346cc07/workflow-job-run-e97bc2c0-b8a7-52e2-aad8-ffc69dd91fa3/logs/job/job-logs.txt?se=2026-12-14T16%3A31%3A10Z&sig=<SAS-SIG#95>&ske=2026-12-14T19%3A21%3A25Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A21%3A25Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A05Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa30.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "7a5493d0-b3f5-4458-bed0-1a5992bcf32f"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "13670"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:06.3088804Z Current runner version: '2.339.0'\n2026-12-14T15:31:06.3094405Z Runner name: 'hs-cap-3-11-568d'\n2026-12-14T15:31:06.3095132Z Runner group name: 'Default'\n2026-12-14T15:31:06.3095912Z Machine name: 'hs-capture'\n2026-12-14T15:31:06.3098259Z ##[group]GITHUB_TOKEN Permissions\n2026-12-14T15:31:06.3100627Z Contents: read\n2026-12-14T15:31:06.3101125Z Metadata: read\n2026-12-14T15:31:06.3101705Z ##[endgroup]\n2026-12-14T15:31:06.3103688Z Secret source: Actions\n2026-12-14T15:31:06.3104660Z Cache mode: write\n2026-12-14T15:31:06.3105767Z Runner is running behind proxy server 'http://10.0.2.2:18083' for all HTTP requests.\n2026-12-14T15:31:06.3106750Z Runner is running behind proxy server 'http://10.0.2.2:18083' for all HTTPS requests.\n2026-12-14T15:31:06.3107655Z Prepare workflow directory\n2026-12-14T15:31:06.3457132Z Prepare all required actions\n2026-12-14T15:31:06.3513698Z Getting action download info\n2026-12-14T15:31:06.7624968Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)\n2026-12-14T15:31:07.1972534Z Complete job name: f01-checkout\n2026-12-14T15:31:07.2799948Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1\n2026-12-14T15:31:07.2800977Z with:\n2026-12-14T15:31:07.2801367Z   repository: hotstage/protocol-capture-spike\n2026-12-14T15:31:07.2804361Z   token: ***\n2026-12-14T15:31:07.2804926Z   ssh-strict: true\n2026-12-14T15:31:07.2805314Z   ssh-user: git\n2026-12-14T15:31:07.2805671Z   persist-credentials: true\n2026-12-14T15:31:07.2806049Z   clean: true\n2026-12-14T15:31:07.2806381Z   sparse-checkout-cone-mode: true\n2026-12-14T15:31:07.2806788Z   fetch-depth: 1\n2026-12-14T15:31:07.2807121Z   fetch-tags: false\n2026-12-14T15:31:07.2807462Z   show-progress: true\n2026-12-14T15:31:07.2807792Z   lfs: false\n2026-12-14T15:31:07.2808094Z   submodules: false\n2026-12-14T15:31:07.2808428Z   set-safe-directory: true\n2026-12-14T15:31:07.2808812Z   allow-unsafe-pr-checkout: false\n2026-12-14T15:31:07.2809416Z ##[endgroup]\n2026-12-14T15:31:07.3978320Z Syncing repository: hotstage/protocol-capture-spike\n2026-12-14T15:31:07.3980196Z ##[group]Getting Git version info\n2026-12-14T15:31:07.3981077Z Working directory is '/home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike'\n2026-12-14T15:31:07.3982017Z [command]/usr/bin/git version\n2026-12-14T15:31:07.4010233Z git version 2.53.0\n2026-12-14T15:31:07.4037078Z ##[endgroup]\n2026-12-14T15:31:07.4049596Z Temporarily overriding HOME='/home/runner/slots/3/_work/_temp/0f36b3cf-9850-47d8-b2ba-4c62a82785ca' before making global git config changes\n2026-12-14T15:31:07.4051412Z Adding repository directory to the temporary git global config as a safe directory\n2026-12-14T15:31:07.4055215Z [command]/usr/bin/git config --global --add safe.directory /home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike\n2026-12-14T15:31:07.4106872Z Deleting the contents of '/home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike'\n2026-12-14T15:31:07.4110551Z ##[group]Determining repository object format\n2026-12-14T15:31:07.4114144Z ##[endgroup]\n2026-12-14T15:31:07.4114953Z ##[group]Initializing the repository\n2026-12-14T15:31:07.4118409Z [command]/usr/bin/git init /home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike\n2026-12-14T15:31:07.4266675Z hint: Using 'master' as the name for the initial branch. This default branch name\n2026-12-14T15:31:07.4267802Z hint: will change to \"main\" in Git 3.0. To configure the initial branch name\n2026-12-14T15:31:07.4268725Z hint: to use in all of your new repositories, which will suppress this warning,\n2026-12-14T15:31:07.4269435Z hint: call:\n2026-12-14T15:31:07.4269931Z hint:\n2026-12-14T15:31:07.4270593Z hint: \tgit config --global init.defaultBranch <name>\n2026-12-14T15:31:07.4271191Z hint:\n2026-12-14T15:31:07.4271751Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\n2026-12-14T15:31:07.4272623Z hint: 'development'. The just-created branch can be renamed via this command:\n2026-12-14T15:31:07.4273260Z hint:\n2026-12-14T15:31:07.4305747Z hint: \tgit branch -m <name>\n2026-12-14T15:31:07.4306621Z hint:\n2026-12-14T15:31:07.4307520Z hint: Disable this message with \"git config set advice.defaultBranchName false\"\n2026-12-14T15:31:07.4309232Z Initialized empty Git repository in /home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike/.git/\n2026-12-14T15:31:07.4312144Z [command]/usr/bin/git remote add origin https://github.com/hotstage/protocol-capture-spike\n2026-12-14T15:31:07.4332386Z ##[endgroup]\n2026-12-14T15:31:07.4333010Z ##[group]Disabling automatic garbage collection\n2026-12-14T15:31:07.4336180Z [command]/usr/bin/git config --local gc.auto 0\n2026-12-14T15:31:07.4382952Z ##[endgroup]\n2026-12-14T15:31:07.4384002Z ##[group]Setting up auth\n2026-12-14T15:31:07.4384517Z Removing SSH command configuration\n2026-12-14T15:31:07.4389712Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-14T15:31:07.4432525Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-14T15:31:07.4893907Z Removing HTTP extra header\n2026-12-14T15:31:07.4899176Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-14T15:31:07.4947368Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-14T15:31:07.5316298Z Removing includeIf entries pointing to credentials config files\n2026-12-14T15:31:07.5324539Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-14T15:31:07.5384033Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-14T15:31:07.5761741Z [command]/usr/bin/git config --file /home/runner/slots/3/_work/_temp/git-credentials-b08dbd3c-dd14-4ced-afb6-24c0cdb0fed3.config http.https://github.com/.extraheader AUTHORIZATION: basic ***\n2026-12-14T15:31:07.5858985Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike/.git.path /home/runner/slots/3/_work/_temp/git-credentials-b08dbd3c-dd14-4ced-afb6-24c0cdb0fed3.config\n2026-12-14T15:31:07.5916656Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike/.git/worktrees/*.path /home/runner/slots/3/_work/_temp/git-credentials-b08dbd3c-dd14-4ced-afb6-24c0cdb0fed3.config\n2026-12-14T15:31:07.5969193Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b08dbd3c-dd14-4ced-afb6-24c0cdb0fed3.config\n2026-12-14T15:31:07.6016032Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b08dbd3c-dd14-4ced-afb6-24c0cdb0fed3.config\n2026-12-14T15:31:07.6066995Z ##[endgroup]\n2026-12-14T15:31:07.6068024Z ##[group]Fetching the repository\n2026-12-14T15:31:07.6075567Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be:refs/remotes/origin/main\n2026-12-14T15:31:07.9072546Z From https://github.com/hotstage/protocol-capture-spike\n2026-12-14T15:31:07.9073804Z  * [new ref]         dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be -> origin/main\n2026-12-14T15:31:07.9182523Z [command]/usr/bin/git branch --list --remote origin/main\n2026-12-14T15:31:07.9183507Z   origin/main\n2026-12-14T15:31:07.9185115Z [command]/usr/bin/git rev-parse refs/remotes/origin/main\n2026-12-14T15:31:07.9216281Z dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\n2026-12-14T15:31:07.9219949Z ##[endgroup]\n2026-12-14T15:31:07.9221418Z ##[group]Determining the checkout info\n2026-12-14T15:31:07.9222867Z ##[endgroup]\n2026-12-14T15:31:07.9224652Z [command]/usr/bin/git sparse-checkout disable\n2026-12-14T15:31:07.9297820Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig\n2026-12-14T15:31:07.9356186Z ##[group]Checking out the ref\n2026-12-14T15:31:07.9357675Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main\n2026-12-14T15:31:07.9441904Z Switched to a new branch 'main'\n2026-12-14T15:31:07.9443327Z branch 'main' set up to track 'origin/main'.\n2026-12-14T15:31:07.9451056Z ##[endgroup]\n2026-12-14T15:31:07.9509720Z [command]/usr/bin/git log -1 --format=%H\n2026-12-14T15:31:07.9548535Z dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be\n2026-12-14T15:31:07.9847780Z ##[group]Run git log -1 --format='%H %s'\n2026-12-14T15:31:07.9849618Z \u001b[36;1mgit log -1 --format='%H %s'\u001b[0m\n2026-12-14T15:31:07.9883480Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:31:07.9884907Z ##[endgroup]\n2026-12-14T15:31:08.0004753Z dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be Add the P1-01 capture workflows\n2026-12-14T15:31:08.0298306Z Post job cleanup.\n2026-12-14T15:31:08.1326654Z [command]/usr/bin/git version\n2026-12-14T15:31:08.1378381Z git version 2.53.0\n2026-12-14T15:31:08.1419162Z Temporarily overriding HOME='/home/runner/slots/3/_work/_temp/b5a4f290-0ed2-4e02-a475-5e15d15dec07' before making global git config changes\n2026-12-14T15:31:08.1423261Z Adding repository directory to the temporary git global config as a safe directory\n2026-12-14T15:31:08.1491744Z [command]/usr/bin/git config --global --add safe.directory /home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike\n2026-12-14T15:31:08.1508417Z Removing SSH command configuration\n2026-12-14T15:31:08.1515115Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-14T15:31:08.1556942Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-14T15:31:08.1892051Z Removing HTTP extra header\n2026-12-14T15:31:08.1897089Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-14T15:31:08.1944444Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-14T15:31:08.2271168Z Removing includeIf entries pointing to credentials config files\n2026-12-14T15:31:08.2275353Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-14T15:31:08.2311408Z includeif.gitdir:/home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike/.git.path\n2026-12-14T15:31:08.2314528Z includeif.gitdir:/home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike/.git/worktrees/*.path\n2026-12-14T15:31:08.2316335Z includeif.gitdir:/github/workspace/.git.path\n2026-12-14T15:31:08.2317478Z includeif.gitdir:/github/workspace/.git/worktrees/*.path\n2026-12-14T15:31:08.2320863Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike/.git.path\n2026-12-14T15:31:08.2351313Z /home/runner/slots/3/_work/_temp/git-credentials-b08dbd3c-dd14-4ced-afb6-24c0cdb0fed3.config\n2026-12-14T15:31:08.2361604Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike/.git.path \\/home\\/runner\\/slots\\/3\\/_work\\/_temp\\/git\\-credentials\\-b08dbd3c\\-dd14\\-4ced\\-afb6\\-24c0cdb0fed3\\.config\n2026-12-14T15:31:08.2400966Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike/.git/worktrees/*.path\n2026-12-14T15:31:08.2432302Z /home/runner/slots/3/_work/_temp/git-credentials-b08dbd3c-dd14-4ced-afb6-24c0cdb0fed3.config\n2026-12-14T15:31:08.2443892Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/slots/3/_work/protocol-capture-spike/protocol-capture-spike/.git/worktrees/*.path \\/home\\/runner\\/slots\\/3\\/_work\\/_temp\\/git\\-credentials\\-b08dbd3c\\-dd14\\-4ced\\-afb6\\-24c0cdb0fed3\\.config\n2026-12-14T15:31:08.2480742Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path\n2026-12-14T15:31:08.2512737Z /github/runner_temp/git-credentials-b08dbd3c-dd14-4ced-afb6-24c0cdb0fed3.config\n2026-12-14T15:31:08.2519702Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \\/github\\/runner_temp\\/git\\-credentials\\-b08dbd3c\\-dd14\\-4ced\\-afb6\\-24c0cdb0fed3\\.config\n2026-12-14T15:31:08.2568507Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path\n2026-12-14T15:31:08.2580928Z /github/runner_temp/git-credentials-b08dbd3c-dd14-4ced-afb6-24c0cdb0fed3.config\n2026-12-14T15:31:08.2587585Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \\/github\\/runner_temp\\/git\\-credentials\\-b08dbd3c\\-dd14\\-4ced\\-afb6\\-24c0cdb0fed3\\.config\n2026-12-14T15:31:08.2619562Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-14T15:31:08.2985913Z Removing credentials config '/home/runner/slots/3/_work/_temp/git-credentials-b08dbd3c-dd14-4ced-afb6-24c0cdb0fed3.config'\n2026-12-14T15:31:08.3152799Z Cleaning up orphan processes\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "Xw0VlXRWcldUfVp+cbavIQ=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:10 GMT"
+      ],
+      [
+        "Server",
+        "Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F747ABC5A6\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "f8eb0eb0-301e-004a-26e0-8bd672000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "7a5493d0-b3f5-4458-bed0-1a5992bcf32f"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "4+NLGUudLp8="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:09 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.065
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 11.406,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/a1bbb30d-45b5-4cf8-99a3-1776fe813b27/workflow-job-run-34834c93-fa8e-5f39-a63f-c2442f221872/logs/job/job-logs.txt?se=2026-12-14T16%3A31%3A47Z&sig=<SAS-SIG#223>&ske=2026-12-14T19%3A23%3A07Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A23%3A07Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A31%3A42Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "1b570309-a82a-436e-a9ae-4da9d050f440"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "6369"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:40.5581594Z Current runner version: '2.339.0'\n2026-12-14T15:31:40.5589360Z Runner name: 'hs-cap-3-23-35b4'\n2026-12-14T15:31:40.5590334Z Runner group name: 'Default'\n2026-12-14T15:31:40.5591720Z Machine name: 'hs-capture'\n2026-12-14T15:31:40.5594891Z ##[group]GITHUB_TOKEN Permissions\n2026-12-14T15:31:40.5598266Z Contents: read\n2026-12-14T15:31:40.5599115Z Metadata: read\n2026-12-14T15:31:40.5599854Z Packages: read\n2026-12-14T15:31:40.5600820Z ##[endgroup]\n2026-12-14T15:31:40.5603212Z Secret source: Actions\n2026-12-14T15:31:40.5604325Z Cache mode: write\n2026-12-14T15:31:40.5605508Z Runner is running behind proxy server 'http://10.0.2.2:18083' for all HTTP requests.\n2026-12-14T15:31:40.5606949Z Runner is running behind proxy server 'http://10.0.2.2:18083' for all HTTPS requests.\n2026-12-14T15:31:40.5608231Z Prepare workflow directory\n2026-12-14T15:31:40.6301664Z Prepare all required actions\n2026-12-14T15:31:40.6432257Z Complete job name: o01-matrix-container (ubuntu:24.04)\n2026-12-14T15:31:40.7411156Z ##[group]Checking docker version\n2026-12-14T15:31:40.7426569Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'\n2026-12-14T15:31:40.7715738Z '1.52'\n2026-12-14T15:31:40.7745141Z Docker daemon API version: '1.52'\n2026-12-14T15:31:40.7745738Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'\n2026-12-14T15:31:40.7967742Z '1.52'\n2026-12-14T15:31:40.7995198Z Docker client API version: '1.52'\n2026-12-14T15:31:40.8000366Z ##[endgroup]\n2026-12-14T15:31:40.8004094Z ##[group]Clean up resources from previous jobs\n2026-12-14T15:31:40.8010878Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter \"label=16b707\"\n2026-12-14T15:31:40.8190929Z ##[command]/usr/bin/docker network prune --force --filter \"label=16b707\"\n2026-12-14T15:31:40.8373326Z ##[endgroup]\n2026-12-14T15:31:40.8427276Z ##[group]Create local container network\n2026-12-14T15:31:40.8438330Z ##[command]/usr/bin/docker network create --label 16b707 github_network_f280de3b188040e488fb5ed219dbd18a\n2026-12-14T15:31:40.9368188Z ae2041d7d2e3e720edcec1f432c25c92251c86c8ada7daf5d2efed7dbf54d8df\n2026-12-14T15:31:40.9398696Z ##[endgroup]\n2026-12-14T15:31:40.9418754Z ##[group]Starting job container\n2026-12-14T15:31:40.9437545Z ##[command]/usr/bin/docker pull ubuntu:24.04\n2026-12-14T15:31:41.4750556Z 24.04: Pulling from library/ubuntu\n2026-12-14T15:31:42.1714383Z 245c91b0e5fd: Pulling fs layer\n2026-12-14T15:31:42.4798135Z 76ff2a55b4b8: Download complete\n2026-12-14T15:31:42.8800753Z 245c91b0e5fd: Download complete\n2026-12-14T15:31:43.5458236Z 245c91b0e5fd: Pull complete\n2026-12-14T15:31:43.5459028Z Digest: sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391\n2026-12-14T15:31:43.5459615Z Status: Downloaded newer image for ubuntu:24.04\n2026-12-14T15:31:43.5581587Z docker.io/library/ubuntu:24.04\n2026-12-14T15:31:43.5689874Z ##[command]/usr/bin/docker create --name 35fa09fecb4c4104bfd27e11e3fd3a6a_ubuntu2404_861023 --label 16b707 --workdir /__w/protocol-capture-spike/protocol-capture-spike --network github_network_f280de3b188040e488fb5ed219dbd18a  -e \"HTTP_PROXY=http://10.0.2.2:18083\" -e \"http_proxy=http://10.0.2.2:18083\" -e \"HTTPS_PROXY=http://10.0.2.2:18083\" -e \"https_proxy=http://10.0.2.2:18083\" -e \"HOME=/github/home\" -e GITHUB_ACTIONS=true -e CI=true -v \"/var/run/docker.sock\":\"/var/run/docker.sock\" -v \"/home/runner/slots/3/_work\":\"/__w\" -v \"/home/runner/slots/3/externals\":\"/__e\":ro -v \"/home/runner/slots/3/_work/_temp\":\"/__w/_temp\" -v \"/home/runner/slots/3/_work/_actions\":\"/__w/_actions\" -v \"/home/runner/slots/3/_work/_tool\":\"/__w/_tool\" -v \"/home/runner/slots/3/_work/_temp/_github_home\":\"/github/home\" -v \"/home/runner/slots/3/_work/_temp/_github_workflow\":\"/github/workflow\" --entrypoint \"tail\" ubuntu:24.04 \"-f\" \"/dev/null\"\n2026-12-14T15:31:44.8378623Z ae31e757b15ee05059d23f2cc3fc30a9596b3ae360c2d337ecd85ade4c4d4ae3\n2026-12-14T15:31:44.8419576Z ##[command]/usr/bin/docker start ae31e757b15ee05059d23f2cc3fc30a9596b3ae360c2d337ecd85ade4c4d4ae3\n2026-12-14T15:31:45.1470200Z ae31e757b15ee05059d23f2cc3fc30a9596b3ae360c2d337ecd85ade4c4d4ae3\n2026-12-14T15:31:45.1498281Z ##[command]/usr/bin/docker ps --all --filter id=ae31e757b15ee05059d23f2cc3fc30a9596b3ae360c2d337ecd85ade4c4d4ae3 --filter status=running --no-trunc --format \"{{.ID}} {{.Status}}\"\n2026-12-14T15:31:45.1788458Z ae31e757b15ee05059d23f2cc3fc30a9596b3ae360c2d337ecd85ade4c4d4ae3 Up Less than a second\n2026-12-14T15:31:45.1820852Z ##[command]/usr/bin/docker inspect --format \"{{range .Config.Env}}{{println .}}{{end}}\" ae31e757b15ee05059d23f2cc3fc30a9596b3ae360c2d337ecd85ade4c4d4ae3\n2026-12-14T15:31:45.2011932Z CI=true\n2026-12-14T15:31:45.2012306Z HTTP_PROXY=http://10.0.2.2:18083\n2026-12-14T15:31:45.2012610Z http_proxy=http://10.0.2.2:18083\n2026-12-14T15:31:45.2016395Z HTTPS_PROXY=http://10.0.2.2:18083\n2026-12-14T15:31:45.2016705Z https_proxy=http://10.0.2.2:18083\n2026-12-14T15:31:45.2016957Z HOME=/github/home\n2026-12-14T15:31:45.2017154Z GITHUB_ACTIONS=true\n2026-12-14T15:31:45.2017912Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n2026-12-14T15:31:45.2026426Z ##[endgroup]\n2026-12-14T15:31:45.2035144Z ##[group]Waiting for all services to be ready\n2026-12-14T15:31:45.2036908Z ##[endgroup]\n2026-12-14T15:31:45.2235356Z ##[group]Run head -n 2 /etc/os-release\n2026-12-14T15:31:45.2235900Z \u001b[36;1mhead -n 2 /etc/os-release\u001b[0m\n2026-12-14T15:31:45.2239150Z shell: sh -e {0}\n2026-12-14T15:31:45.2239598Z env:\n2026-12-14T15:31:45.2239849Z   WORKFLOW_LEVEL: from-workflow\n2026-12-14T15:31:45.2240087Z ##[endgroup]\n2026-12-14T15:31:45.2821786Z PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\n2026-12-14T15:31:45.2822489Z NAME=\"Ubuntu\"\n2026-12-14T15:31:45.2979451Z Stop and remove container: 35fa09fecb4c4104bfd27e11e3fd3a6a_ubuntu2404_861023\n2026-12-14T15:31:45.2984798Z ##[command]/usr/bin/docker rm --force ae31e757b15ee05059d23f2cc3fc30a9596b3ae360c2d337ecd85ade4c4d4ae3\n2026-12-14T15:31:45.6518885Z ae31e757b15ee05059d23f2cc3fc30a9596b3ae360c2d337ecd85ade4c4d4ae3\n2026-12-14T15:31:45.6551797Z Remove container network: github_network_f280de3b188040e488fb5ed219dbd18a\n2026-12-14T15:31:45.6555555Z ##[command]/usr/bin/docker network rm github_network_f280de3b188040e488fb5ed219dbd18a\n2026-12-14T15:31:45.7937123Z github_network_f280de3b188040e488fb5ed219dbd18a\n2026-12-14T15:31:45.8068899Z Cleaning up orphan processes\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "oUFyjpG/z1fyDwtbCLGfWg=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:47 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F75E080E0C\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "2d28f4cc-f01e-00f6-0de0-8b7744000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "1b570309-a82a-436e-a9ae-4da9d050f440"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "fuuU/JRkLKE="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:47 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.041
+  }
+}

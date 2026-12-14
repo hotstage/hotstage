@@ -1,0 +1,112 @@
+{
+  "seconds_after_runner_start": 5.925,
+  "request": {
+    "method": "PUT",
+    "url": "https://productionresultssa16.blob.core.windows.net/actions-results/a1bbb30d-45b5-4cf8-99a3-1776fe813b27/workflow-job-run-2b9650f1-7ddf-5edc-a4be-5563697c006c/logs/job/job-logs.txt?se=2026-12-14T16%3A31%3A04Z&sig=<SAS-SIG#69>&ske=2026-12-14T19%3A20%3A04Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-14T15%3A20%3A04Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-14T15%3A30%3A59Z&sv=2025-11-05",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Host",
+        "productionresultssa16.blob.core.windows.net"
+      ],
+      [
+        "x-ms-blob-type",
+        "BlockBlob"
+      ],
+      [
+        "x-ms-blob-content-type",
+        "text/plain"
+      ],
+      [
+        "If-None-Match",
+        "*"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "Accept",
+        "application/xml"
+      ],
+      [
+        "x-ms-client-request-id",
+        "9f17e7ba-c1ad-44e1-b18e-5dfabdb0775f"
+      ],
+      [
+        "x-ms-return-client-request-id",
+        "true"
+      ],
+      [
+        "User-Agent",
+        "azsdk-net-Storage.Blobs/12.30.2 (.NET 8.0.34; Ubuntu 26.04.1 LTS)"
+      ],
+      [
+        "Content-Length",
+        "1962"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ]
+    ],
+    "body": {
+      "text": "﻿2026-12-14T15:31:02.0340384Z Current runner version: '2.339.0'\n2026-12-14T15:31:02.0346188Z Runner name: 'hs-cap-1-9-dfc8'\n2026-12-14T15:31:02.0346884Z Runner group name: 'Default'\n2026-12-14T15:31:02.0347893Z Machine name: 'hs-capture'\n2026-12-14T15:31:02.0350577Z ##[group]GITHUB_TOKEN Permissions\n2026-12-14T15:31:02.0352594Z Contents: read\n2026-12-14T15:31:02.0353129Z Metadata: read\n2026-12-14T15:31:02.0353602Z ##[endgroup]\n2026-12-14T15:31:02.0355568Z Secret source: Actions\n2026-12-14T15:31:02.0356472Z Cache mode: write\n2026-12-14T15:31:02.0357225Z Runner is running behind proxy server 'http://10.0.2.2:18081' for all HTTP requests.\n2026-12-14T15:31:02.0358253Z Runner is running behind proxy server 'http://10.0.2.2:18081' for all HTTPS requests.\n2026-12-14T15:31:02.0359039Z Prepare workflow directory\n2026-12-14T15:31:02.0724418Z Prepare all required actions\n2026-12-14T15:31:02.0818785Z Uses: hotstage/protocol-capture-spike/.github/workflows/reusable.yml@refs/heads/main (dc47a1cfb5f32d0139e119bb0a30e1f42b8bb1be)\n2026-12-14T15:31:02.0823097Z ##[group] Inputs\n2026-12-14T15:31:02.0823547Z   greeting: hello-from-o03\n2026-12-14T15:31:02.0823955Z ##[endgroup]\n2026-12-14T15:31:02.0824346Z Complete job name: o03-reusable / inner\n2026-12-14T15:31:02.1815914Z ##[group]Run echo \"inherited secret present: $HAS_SECRET\"\n2026-12-14T15:31:02.1816869Z \u001b[36;1mecho \"inherited secret present: $HAS_SECRET\"\u001b[0m\n2026-12-14T15:31:02.1817424Z \u001b[36;1mecho \"echoed=$GREETING\" >>\"$GITHUB_OUTPUT\"\u001b[0m\n2026-12-14T15:31:02.1848351Z shell: /usr/bin/bash -e {0}\n2026-12-14T15:31:02.1848987Z env:\n2026-12-14T15:31:02.1849344Z   GREETING: hello-from-o03\n2026-12-14T15:31:02.1849830Z   HAS_SECRET: true\n2026-12-14T15:31:02.1850190Z ##[endgroup]\n2026-12-14T15:31:02.2001428Z inherited secret present: true\n2026-12-14T15:31:02.2219584Z Evaluate and set job outputs\n2026-12-14T15:31:02.2226148Z Set output 'echoed'\n2026-12-14T15:31:02.2228050Z Cleaning up orphan processes\n"
+    }
+  },
+  "response": {
+    "status": 201,
+    "reason": "Created",
+    "http_version": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0"
+      ],
+      [
+        "Content-MD5",
+        "3K3grW/CtIwdt/5rgzOaJA=="
+      ],
+      [
+        "Last-Modified",
+        "Mon, 14 Dec 2026 15:31:04 GMT"
+      ],
+      [
+        "ETag",
+        "\"0x8DF59F743F30CBB\""
+      ],
+      [
+        "Server",
+        "Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0"
+      ],
+      [
+        "x-ms-request-id",
+        "e0345c66-101e-0057-05e0-8bac39000000"
+      ],
+      [
+        "x-ms-client-request-id",
+        "9f17e7ba-c1ad-44e1-b18e-5dfabdb0775f"
+      ],
+      [
+        "x-ms-version",
+        "2026-10-06"
+      ],
+      [
+        "x-ms-content-crc64",
+        "yOgFKTJPrCQ="
+      ],
+      [
+        "x-ms-request-server-encrypted",
+        "true"
+      ],
+      [
+        "Date",
+        "Mon, 14 Dec 2026 15:31:03 GMT"
+      ]
+    ],
+    "body": {
+      "text": ""
+    },
+    "seconds_to_respond": 0.051
+  }
+}
