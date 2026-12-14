@@ -5,7 +5,7 @@ authors:
   - "Thomas Bernier (@thomasbernier97)"
 status: draft
 created: 2026-12-14
-discussion: https://github.com/hotstage/hotstage/pull/NNNN
+discussion: https://github.com/hotstage/hotstage/pull/18
 discussion-started:
 fcp-started:
 decided:
