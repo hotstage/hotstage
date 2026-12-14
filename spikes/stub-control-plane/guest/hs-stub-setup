@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# hs-stub-setup: run once, as root, in the template guest before it is
+# parked. Expects the spike CA at /usr/local/share/ca-certificates/
+# hotstage-spike.crt. Every clone inherits the result.
+#   - trusts the spike CA in the guest's system store (never the host's);
+#   - points hotstage.localhost at 10.0.2.100, QEMU's guestfwd address,
+#     which the host connects to the stub's Unix socket;
+#   - forwards loopback port 443 to the same place, for clients that
+#     resolve *.localhost to loopback without asking /etc/hosts;
+#   - tells Node actions about the CA through the runner's .env.
+set -euo pipefail
+
+ca=/usr/local/share/ca-certificates/hotstage-spike.crt
+[[ -s $ca ]] || { echo "missing $ca" >&2; exit 1; }
+update-ca-certificates >/dev/null
+
+sed -i '/hotstage\.localhost/d' /etc/hosts
+printf '10.0.2.100 hotstage.localhost\n' >>/etc/hosts
+
+cat >/etc/systemd/system/hs-stub-fwd.socket <<'EOF'
+[Unit]
+Description=Forward loopback:443 to the Hotstage stub (P1-02 spike)
+
+[Socket]
+ListenStream=127.0.0.1:443
+ListenStream=[::1]:443
+
+[Install]
+WantedBy=sockets.target
+EOF
+cat >/etc/systemd/system/hs-stub-fwd.service <<'EOF'
+[Unit]
+Description=Forward loopback:443 to the Hotstage stub (P1-02 spike)
+
+[Service]
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd 10.0.2.100:443
+EOF
+systemctl daemon-reload
+systemctl enable --now hs-stub-fwd.socket
+
+env=/home/runner/actions-runner/.env
+printf 'NODE_EXTRA_CA_CERTS=%s\n' "$ca" >"$env"
+chown runner:runner "$env"
