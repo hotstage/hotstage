@@ -95,7 +95,7 @@ A workflow that a reader includes stays in the pool, but the greedy selection ca
 
 ## Licences
 
-`entries.py` reads the licence GitHub detects at the pinned commit, with `?ref=`. For a ref, GitHub often doesn't run its detection, and answers `NOASSERTION`. In that case, if the licence file at the commit is the same blob as on the default branch, the licence detected on the default branch applies, since the text is the same. Otherwise the workflow is left out.
+`entries.py` reads the licence GitHub detects at the pinned commit, with `?ref=`. For a ref, GitHub often doesn't run its detection, and answers `NOASSERTION`. In that case, if the licence file at the commit is the same blob as on the default branch, the licence detected on the default branch applies, since the text is the same. The entry records such a licence with the `manual` method and a note that says where it came from, and the reader reads each such licence file before the entries are published. Otherwise the workflow is left out.
 
 ## Rate limits
 

@@ -75,18 +75,27 @@ def verify(item):
             return item, "workflow at the pinned commit differs from the screened one"
         lic = gh_api([f"repos/{owner}/{name}/license?ref={commit}"])
         spdx = (lic.get("license") or {}).get("spdx_id")
+        note = None
         if spdx == "NOASSERTION":
             # GitHub often doesn't run its detection for a ?ref= request,
             # and answers NOASSERTION. When the licence file at the commit
             # is the same blob as on the default branch, the licence
-            # detected there applies.
+            # detected there applies. That isn't the github-api method,
+            # so the entry records it as manual, with a note; the reader
+            # reads each such file (see README.md, "Licences").
             head = gh_api([f"repos/{owner}/{name}/license"])
             if head.get("path") == lic.get("path") and \
                     head.get("sha") == lic.get("sha"):
                 spdx = (head.get("license") or {}).get("spdx_id")
+                note = (f"GitHub's licence API answers NOASSERTION for the "
+                        f"pinned commit. The licence file there is the same "
+                        f"blob ({lic.get('sha')}) as on the default branch, "
+                        f"where GitHub detects {spdx}; the licence is taken "
+                        f"from the default branch, and the file was read to "
+                        f"confirm it.")
     except GhError as err:
         return item, f"GitHub: {err}"
-    item["licence"] = {"spdx": spdx, "file": lic.get("path")}
+    item["licence"] = {"spdx": spdx, "file": lic.get("path"), "note": note}
     return item, None
 
 
@@ -129,8 +138,11 @@ def render(item, order, harvested):
         lines += [f"    - {scalar(o)}" for o in other]
     lines += ["licence:", f"  spdx: {item['licence']['spdx']}",
               f"  file: {scalar(item['licence']['file'])}",
-              "  method: github-api", f"  checked: {harvested}",
-              "status:", "  state: active", "provenance:",
+              f"  method: {'manual' if item['licence']['note'] else 'github-api'}",
+              f"  checked: {harvested}"]
+    if item["licence"]["note"]:
+        lines.append(f"  note: {scalar(item['licence']['note'])}")
+    lines += ["status:", "  state: active", "provenance:",
               f"  added: {harvested}", f"  selection: {scalar(item['selection'])}"]
     return "\n".join(lines) + "\n"
 

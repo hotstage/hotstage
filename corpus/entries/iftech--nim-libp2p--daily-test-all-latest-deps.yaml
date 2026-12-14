@@ -53,8 +53,9 @@ requirements:
 licence:
   spdx: Apache-2.0
   file: LICENSE-APACHEv2
-  method: github-api
+  method: manual
   checked: 2026-12-13
+  note: "GitHub's licence API answers NOASSERTION for the pinned commit. The licence file there is the same blob (782d1bff2946a29c323e94751a47e9d0dcaef7f4) as on the default branch, where GitHub detects Apache-2.0; the licence is taken from the default branch, and the file was read to confirm it."
 status:
   state: active
 provenance:

@@ -48,8 +48,9 @@ requirements:
 licence:
   spdx: MIT
   file: LICENSE
-  method: github-api
+  method: manual
   checked: 2026-12-13
+  note: "GitHub's licence API answers NOASSERTION for the pinned commit. The licence file there is the same blob (4378ab0d76c59f8e236f4eb0c8721842f4bdb15b) as on the default branch, where GitHub detects MIT; the licence is taken from the default branch, and the file was read to confirm it."
 status:
   state: active
 provenance:

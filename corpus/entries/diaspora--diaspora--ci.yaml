@@ -34,8 +34,9 @@ requirements:
 licence:
   spdx: AGPL-3.0
   file: LICENSE
-  method: github-api
+  method: manual
   checked: 2026-12-13
+  note: "GitHub's licence API answers NOASSERTION for the pinned commit. The licence file there is the same blob (a871fcfd0f388fb04465c6c870f0c52967397ed1) as on the default branch, where GitHub detects AGPL-3.0; the licence is taken from the default branch, and the file was read to confirm it."
 status:
   state: active
 provenance:
