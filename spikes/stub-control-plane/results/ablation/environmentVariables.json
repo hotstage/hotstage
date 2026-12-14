@@ -1,0 +1,1196 @@
+{
+  "case": "hello",
+  "label": "ablation/environmentVariables",
+  "runs": [
+    {
+      "run": 0,
+      "case": "hello",
+      "runner": 5,
+      "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+      "spec": {
+        "runner": 5,
+        "case": "hello",
+        "timeout_minutes": 0,
+        "fail_renew": 0,
+        "fail_renew_count": 1,
+        "sleep_seconds": 0,
+        "drop": [
+          "environmentVariables"
+        ]
+      },
+      "host_before": {
+        "loadavg": [
+          "2.46",
+          "2.61",
+          "13.56"
+        ]
+      },
+      "t0_epoch": 1797266206.9024222,
+      "hook_steps": "start 10.78\nclock 10.79\nrng 10.81\nmachine-id 10.82\nhostname 10.90\nssh-keys 11.23\ndhcp 11.24\nneigh 11.25",
+      "guest_clock_offset_s": -0.0236,
+      "t_hook_done": 1.233,
+      "t_runner_started": 1.505,
+      "listening": 322266.114260326,
+      "runner_exited": true,
+      "runner_log": "\n√ Connected to GitHub\n\nCurrent runner version: '2.339.0'\n2026-12-14 16:36:50Z: Listening for Jobs\n2026-12-14 16:36:50Z: Running job: hello\n2026-12-14 16:36:51Z: Job hello completed with result: Succeeded\n√ Removed .credentials\n√ Removed .runner\nRunner listener exit with 0 return code, stop the service, no retry needed.\nExiting runner...",
+      "state": "completed",
+      "conclusion": "succeeded",
+      "to_first_step_s": 3.998,
+      "to_first_step_reported_s": 5.027,
+      "to_done_s": 5.098,
+      "stub": {
+        "case": "hello",
+        "completejob": {
+          "planId": "d5707e60-4577-4090-8bae-87ac6e6de40b",
+          "jobId": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "conclusion": "succeeded",
+          "outputs": {},
+          "stepResults": [
+            {
+              "external_id": "047e1e94-239f-4ac1-807d-7b74f88ffc3a",
+              "number": 1,
+              "name": "Set up job",
+              "action_name": "setup_job",
+              "type": "runner",
+              "status": "completed",
+              "conclusion": "succeeded",
+              "started_at": "2026-12-14T16:36:50.7473558Z",
+              "completed_at": "2026-12-14T16:36:50.8678705Z",
+              "annotations": []
+            },
+            {
+              "external_id": "a7aa6829-2ba8-456d-b8e5-5210dabb9072",
+              "number": 2,
+              "name": "Say hello",
+              "action_name": "sh",
+              "type": "run",
+              "status": "completed",
+              "conclusion": "succeeded",
+              "started_at": "2026-12-14T16:36:50.8775604Z",
+              "completed_at": "2026-12-14T16:36:50.9491986Z",
+              "annotations": []
+            },
+            {
+              "external_id": "2d00a21b-cba1-4d30-a486-ea53c17e9702",
+              "number": 3,
+              "name": "Complete job",
+              "action_name": "complete_job",
+              "type": "runner",
+              "status": "completed",
+              "conclusion": "succeeded",
+              "started_at": "2026-12-14T16:36:50.9541895Z",
+              "completed_at": "2026-12-14T16:36:50.9907266Z",
+              "annotations": []
+            }
+          ],
+          "annotations": [],
+          "telemetry": [
+            {
+              "message": "https://hotstage.localhost/_broker/health: http_OK",
+              "type": "ConnectivityCheck"
+            },
+            {
+              "message": "https://hotstage.localhost/_token/ready: http_NoContent",
+              "type": "ConnectivityCheck"
+            },
+            {
+              "message": "https://hotstage.localhost/_run/health: http_OK",
+              "type": "ConnectivityCheck"
+            },
+            {
+              "message": "broker_websocket_telemetry:{\"connected\":true,\"connectCount\":1,\"lastCloseReason\":\"job_completed\",\"totalDurationMs\":142,\"errors\":[]}",
+              "type": "ConnectivityCheck"
+            }
+          ],
+          "billingOwnerId": "hotstage"
+        },
+        "id": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+        "ingest_frames": 3,
+        "notes": [
+          "1797266211.007 ping.sock closed, code 1006, 0 messages"
+        ],
+        "renewals": 1,
+        "runner": 5,
+        "state": "completed",
+        "steps_updates": [
+          {
+            "steps": [
+              {
+                "external_id": "047e1e94-239f-4ac1-807d-7b74f88ffc3a",
+                "number": 1,
+                "name": "Set up job",
+                "status": 6,
+                "started_at": "2026-12-14T16:36:50.747Z",
+                "completed_at": "2026-12-14T16:36:50.867Z",
+                "conclusion": 2
+              },
+              {
+                "external_id": "a7aa6829-2ba8-456d-b8e5-5210dabb9072",
+                "number": 2,
+                "name": "Say hello",
+                "status": 6,
+                "started_at": "2026-12-14T16:36:50.877Z",
+                "completed_at": "2026-12-14T16:36:50.949Z",
+                "conclusion": 2
+              },
+              {
+                "external_id": "2d00a21b-cba1-4d30-a486-ea53c17e9702",
+                "number": 3,
+                "name": "Complete job",
+                "status": 6,
+                "started_at": "2026-12-14T16:36:50.954Z",
+                "completed_at": "2026-12-14T16:36:50.990Z",
+                "conclusion": 2
+              }
+            ],
+            "change_order": 1,
+            "workflow_job_run_backend_id": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+            "workflow_run_backend_id": "d5707e60-4577-4090-8bae-87ac6e6de40b"
+          }
+        ],
+        "times": {
+          "acknowledged": 3.17,
+          "acquired": 3.278,
+          "completed": 5.098,
+          "first_steps_update": 5.027,
+          "ingest_ws_open": 3.915,
+          "job_request_delivered": 3.164,
+          "ping_ws_open": 4.032,
+          "queued": -0.0,
+          "renew_1": 3.434,
+          "step2_reported": 5.027,
+          "step2_started_runner_clock": 3.975
+        }
+      },
+      "requests": [
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.116,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.27
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.114,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.27
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.118,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.27
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.087,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.581
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.066,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.581
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.059,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.581
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.086,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.664
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.068,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.664
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.091,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.664
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.101,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.747
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.091,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.747
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.086,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.747
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.067,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.993
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.086,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.993
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.071,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.993
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.085,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 2.135
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.065,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 2.135
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.068,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 2.135
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.143,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 2.204
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.2,
+          "note": "runner 1 (stub-hello-0-2e80) version 2.339.0",
+          "path": "/_broker/session",
+          "req_bytes": 297,
+          "res_bytes": 143,
+          "status": 201,
+          "t": 2.271
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 0.029,
+          "note": "delivered RunnerJobRequest",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 0,
+          "res_bytes": 242,
+          "status": 200,
+          "t": 2.287
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.03,
+          "path": "/_broker/acknowledge",
+          "query": "architecture=X64&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 58,
+          "res_bytes": 0,
+          "status": 200,
+          "t": 2.293
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.075,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 2.348
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.088,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 2.718
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.136,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 2.735
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.055,
+          "note": "runner 3 (stub-hello-0-67ca) version 2.339.0",
+          "path": "/_broker/session",
+          "req_bytes": 297,
+          "res_bytes": 143,
+          "status": 201,
+          "t": 2.783
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 0.056,
+          "note": "delivered RunnerJobRequest",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 0,
+          "res_bytes": 242,
+          "status": 200,
+          "t": 2.797
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.033,
+          "note": "runner 2 (stub-hello-0-67cc) version 2.339.0",
+          "path": "/_broker/session",
+          "req_bytes": 297,
+          "res_bytes": 143,
+          "status": 201,
+          "t": 2.799
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.037,
+          "path": "/_broker/acknowledge",
+          "query": "architecture=X64&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 58,
+          "res_bytes": 0,
+          "status": 200,
+          "t": 2.803
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 0.047,
+          "note": "delivered RunnerJobRequest",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 0,
+          "res_bytes": 242,
+          "status": 200,
+          "t": 2.814
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.056,
+          "path": "/_broker/acknowledge",
+          "query": "architecture=X64&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 58,
+          "res_bytes": 0,
+          "status": 200,
+          "t": 2.821
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.117,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 2.862
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.109,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 2.876
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.121,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 2.948
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.067,
+          "note": "runner 4 (stub-hello-0-2771) version 2.339.0",
+          "path": "/_broker/session",
+          "req_bytes": 297,
+          "res_bytes": 143,
+          "status": 201,
+          "t": 3.016
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 0.07,
+          "note": "delivered RunnerJobRequest",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 0,
+          "res_bytes": 242,
+          "status": 200,
+          "t": 3.031
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.027,
+          "path": "/_broker/acknowledge",
+          "query": "architecture=X64&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 58,
+          "res_bytes": 0,
+          "status": 200,
+          "t": 3.039
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.095,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 3.083
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.135,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 3.096
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.015,
+          "path": "/_broker/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 3.099
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.005,
+          "path": "/_token/ready",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 3.099
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.004,
+          "path": "/_run/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 3.101
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.108,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 3.12
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.061,
+          "note": "runner 5 (stub-hello-0-b314) version 2.339.0",
+          "path": "/_broker/session",
+          "req_bytes": 297,
+          "res_bytes": 143,
+          "status": 201,
+          "t": 3.149
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 0.064,
+          "note": "delivered RunnerJobRequest",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 0,
+          "res_bytes": 242,
+          "status": 200,
+          "t": 3.164
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.033,
+          "path": "/_broker/acknowledge",
+          "query": "architecture=X64&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 58,
+          "res_bytes": 0,
+          "status": 200,
+          "t": 3.17
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.049,
+          "note": "runner 6 (stub-hello-0-d87c) version 2.339.0",
+          "path": "/_broker/session",
+          "req_bytes": 297,
+          "res_bytes": 143,
+          "status": 201,
+          "t": 3.184
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 0.048,
+          "note": "delivered RunnerJobRequest",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 0,
+          "res_bytes": 242,
+          "status": 200,
+          "t": 3.203
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.026,
+          "path": "/_broker/acknowledge",
+          "query": "architecture=X64&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 58,
+          "res_bytes": 0,
+          "status": 200,
+          "t": 3.212
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.068,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 3.227
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.117,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 3.267
+        },
+        {
+          "auth": "runner",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "POST",
+          "ms": 0.048,
+          "path": "/_run/acquirejob",
+          "req_bytes": 102,
+          "res_bytes": 7461,
+          "status": 200,
+          "t": 3.278
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "POST",
+          "ms": 0.04,
+          "path": "/_run/renewjob",
+          "req_bytes": 96,
+          "res_bytes": 48,
+          "status": 200,
+          "t": 3.434
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.01,
+          "path": "/_token/ready",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 3.646
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.013,
+          "path": "/_broker/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 3.646
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.006,
+          "path": "/_run/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 3.652
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.012,
+          "path": "/_broker/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 3.881
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.006,
+          "path": "/_token/ready",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 3.881
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.005,
+          "path": "/_run/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 3.882
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.004,
+          "path": "/_token/ready",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 4.024
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.006,
+          "path": "/_broker/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 4.024
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.004,
+          "path": "/_run/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 4.028
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.003,
+          "path": "/_token/ready",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 4.06
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.01,
+          "path": "/_broker/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 4.06
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.005,
+          "path": "/_run/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 4.061
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "GET",
+          "ms": 72.357,
+          "note": "closed after 0 messages, code 1006",
+          "path": "/_broker/_ws/ping.sock",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 101,
+          "t": 4.032,
+          "upgrade": "websocket"
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 1696.9,
+          "note": "client went away",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Busy",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 0,
+          "t": 2.503
+        },
+        {
+          "auth": "runner",
+          "method": "DELETE",
+          "ms": 0.025,
+          "path": "/_broker/session",
+          "query": "sessionId=…",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 4.265
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 1556.1,
+          "note": "client went away",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Busy",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 0,
+          "t": 3.01
+        },
+        {
+          "auth": "runner",
+          "method": "DELETE",
+          "ms": 0.022,
+          "path": "/_broker/session",
+          "query": "sessionId=…",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 4.629
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 1697.213,
+          "note": "client went away",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Busy",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 0,
+          "t": 3.032
+        },
+        {
+          "auth": "runner",
+          "method": "DELETE",
+          "ms": 0.013,
+          "path": "/_broker/session",
+          "query": "sessionId=…",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 4.793
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "POST",
+          "ms": 0.037,
+          "path": "/_results/twirp/results.services.receiver.Receiver/GetStepLogsSignedBlobURL",
+          "req_bytes": 192,
+          "res_bytes": 278,
+          "status": 200,
+          "t": 4.897
+        },
+        {
+          "auth": "signed-url",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "PUT",
+          "ms": 0.08,
+          "path": "/_blob/7ae52ebf-82bb-4b64-8f0b-82cbcb616f03/step-047e1e94-239f-4ac1-807d-7b74f88ffc3a.log",
+          "query": "se=…&sig=…",
+          "req_bytes": 709,
+          "res_bytes": 0,
+          "status": 201,
+          "t": 4.916
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "POST",
+          "ms": 0.026,
+          "path": "/_results/twirp/results.services.receiver.Receiver/CreateStepLogsMetadata",
+          "req_bytes": 249,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 4.923
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "POST",
+          "ms": 0.037,
+          "path": "/_results/twirp/results.services.receiver.Receiver/GetStepLogsSignedBlobURL",
+          "req_bytes": 192,
+          "res_bytes": 278,
+          "status": 200,
+          "t": 4.925
+        },
+        {
+          "auth": "signed-url",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "PUT",
+          "ms": 0.074,
+          "path": "/_blob/7ae52ebf-82bb-4b64-8f0b-82cbcb616f03/step-a7aa6829-2ba8-456d-b8e5-5210dabb9072.log",
+          "query": "se=…&sig=…",
+          "req_bytes": 737,
+          "res_bytes": 0,
+          "status": 201,
+          "t": 4.926
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "POST",
+          "ms": 0.016,
+          "path": "/_results/twirp/results.services.receiver.Receiver/CreateStepLogsMetadata",
+          "req_bytes": 249,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 4.926
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "POST",
+          "ms": 0.022,
+          "path": "/_results/twirp/results.services.receiver.Receiver/GetStepLogsSignedBlobURL",
+          "req_bytes": 192,
+          "res_bytes": 278,
+          "status": 200,
+          "t": 4.927
+        },
+        {
+          "auth": "signed-url",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "PUT",
+          "ms": 0.065,
+          "path": "/_blob/7ae52ebf-82bb-4b64-8f0b-82cbcb616f03/step-2d00a21b-cba1-4d30-a486-ea53c17e9702.log",
+          "query": "se=…&sig=…",
+          "req_bytes": 61,
+          "res_bytes": 0,
+          "status": 201,
+          "t": 4.927
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "POST",
+          "ms": 0.023,
+          "path": "/_results/twirp/results.services.receiver.Receiver/CreateStepLogsMetadata",
+          "req_bytes": 248,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 4.928
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "POST",
+          "ms": 0.037,
+          "path": "/_results/twirp/results.services.receiver.Receiver/GetJobLogsSignedBlobURL",
+          "req_bytes": 135,
+          "res_bytes": 212,
+          "status": 200,
+          "t": 4.93
+        },
+        {
+          "auth": "signed-url",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "PUT",
+          "ms": 0.064,
+          "path": "/_blob/7ae52ebf-82bb-4b64-8f0b-82cbcb616f03/job.log",
+          "query": "se=…&sig=…",
+          "req_bytes": 1501,
+          "res_bytes": 0,
+          "status": 201,
+          "t": 4.973
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "POST",
+          "ms": 0.022,
+          "path": "/_results/twirp/results.services.receiver.Receiver/CreateJobLogsMetadata",
+          "req_bytes": 192,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 4.975
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 1726.468,
+          "note": "client went away",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Busy",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 0,
+          "t": 3.251
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "POST",
+          "ms": 0.034,
+          "path": "/_results/twirp/github.actions.results.api.v1.WorkflowStepUpdateService/WorkflowStepsUpdate",
+          "req_bytes": 745,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 5.027
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "GET",
+          "ms": 1113.835,
+          "note": "closed after 3 messages, code 1000",
+          "path": "/_results/_ws/ingest.sock",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 101,
+          "t": 3.915,
+          "upgrade": "websocket"
+        },
+        {
+          "auth": "runner",
+          "method": "DELETE",
+          "ms": 0.012,
+          "path": "/_broker/session",
+          "query": "sessionId=…",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 5.04
+        },
+        {
+          "auth": "job",
+          "job": "7ae52ebf-82bb-4b64-8f0b-82cbcb616f03",
+          "method": "POST",
+          "ms": 0.083,
+          "note": "conclusion succeeded",
+          "path": "/_run/completejob",
+          "req_bytes": 1508,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 5.098
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 1728.283,
+          "note": "client went away",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Busy",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 0,
+          "t": 3.389
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 1729.683,
+          "note": "client went away",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Busy",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 0,
+          "t": 3.428
+        },
+        {
+          "auth": "runner",
+          "method": "DELETE",
+          "ms": 0.02,
+          "path": "/_broker/session",
+          "query": "sessionId=…",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 5.181
+        },
+        {
+          "auth": "runner",
+          "method": "DELETE",
+          "ms": 0.026,
+          "path": "/_broker/session",
+          "query": "sessionId=…",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 5.223
+        }
+      ],
+      "label": "ablation/environmentVariables",
+      "concurrent_with": [
+        "ablation/billingOwnerId",
+        "ablation/contextData",
+        "ablation/defaults",
+        "ablation/fileTable",
+        "ablation/jobContainer"
+      ]
+    }
+  ],
+  "mem_gib": 4,
+  "cpus": 4
+}

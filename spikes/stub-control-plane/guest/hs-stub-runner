@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# hs-stub-runner FILE: start the unmodified runner in the background as user
+# runner, with the JIT config from FILE. The config travels only through
+# ACTIONS_RUNNER_INPUT_JITCONFIG, which the runner reads and removes
+# (CommandSettings.cs, v2.339.0): never a command line, never a log.
+# Milestones go to the host as E lines (see P1-14's hs-agent):
+#   net-online, runner-exec, listening, job-start, job-done, runner-exit.
+set -euo pipefail
+jitfile=$1
+mono() { cut -d' ' -f1 /proc/uptime; }
+
+/usr/lib/systemd/systemd-networkd-wait-online -q --timeout=60 || true
+hs-emit "E net-online $(mono)"
+
+install -o runner -g runner -m 0600 "$jitfile" /home/runner/.hs-jitconfig
+rm -f "$jitfile"
+hs-emit "E runner-exec $(mono)"
+# shellcheck disable=SC2016 # expanded by the inner shells
+setsid bash -c '
+  runuser -u runner -- bash -c "cd /home/runner/actions-runner &&
+    ACTIONS_RUNNER_INPUT_JITCONFIG=\$(cat /home/runner/.hs-jitconfig) &&
+    export ACTIONS_RUNNER_INPUT_JITCONFIG && rm -f /home/runner/.hs-jitconfig && exec ./run.sh" 2>&1 |
+  while IFS= read -r l; do
+    printf "%s\n" "$l" >>/run/hs-runner.log
+    m=$(cut -d" " -f1 /proc/uptime)
+    case $l in
+      *"Listening for Jobs"*) hs-emit "E listening $m" ;;
+      *"Running job:"*) hs-emit "E job-start $m" ;;
+      *"completed with result"*) hs-emit "E job-done $m ${l##*result: }" ;;
+    esac
+  done
+  hs-emit "E runner-exit $(cut -d" " -f1 /proc/uptime)"
+' </dev/null >/dev/null 2>&1 &

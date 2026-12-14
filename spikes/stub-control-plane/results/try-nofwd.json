@@ -1,0 +1,806 @@
+{
+  "case": "checkout",
+  "label": "try-nofwd",
+  "runs": [
+    {
+      "run": 0,
+      "case": "checkout",
+      "runner": 1,
+      "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+      "spec": {
+        "runner": 1,
+        "case": "checkout",
+        "timeout_minutes": 0,
+        "fail_renew": 0,
+        "sleep_seconds": 0,
+        "drop": []
+      },
+      "host_before": {
+        "loadavg": [
+          "1.66",
+          "8.26",
+          "24.81"
+        ]
+      },
+      "t0_epoch": 1797265594.628926,
+      "hook_steps": "start 10.77\nclock 10.78\nrng 10.80\nmachine-id 10.81\nhostname 10.89\nssh-keys 11.07\ndhcp 11.08\nneigh 11.09",
+      "guest_clock_offset_s": -0.0254,
+      "name_probes": {
+        "getent_hotstage": {
+          "rc": 0,
+          "out": "10.0.2.100      STREAM hotstage.localhost\n10.0.2.100      DGRAM  \n10.0.2.100      RAW    "
+        },
+        "curl_hotstage_no_fwd": {
+          "rc": 0,
+          "out": "*   Trying [::1]:443...\n*   Trying 127.0.0.1:443...\n* Failed to connect to hotstage.localhost port 443 after 1 ms: Could not connect to server\ncurl: (7) Failed to connect to hotstage.localhost port 443 after 1 ms: Could not connect to server"
+        },
+        "curl_resolve_ip": {
+          "rc": 0,
+          "out": "ok"
+        }
+      },
+      "t_hook_done": 0.757,
+      "t_runner_started": 0.974,
+      "listening": 321653.152767576,
+      "runner_exited": true,
+      "runner_log": "\n√ Connected to GitHub\n\nCurrent runner version: '2.339.0'\n2026-12-14 16:26:37Z: Listening for Jobs\n2026-12-14 16:26:37Z: Running job: checkout\n2026-12-14 16:27:16Z: Job checkout completed with result: Failed\n√ Removed .credentials\n√ Removed .runner\nRunner listener exit with 0 return code, stop the service, no retry needed.\nExiting runner...",
+      "state": "completed",
+      "conclusion": "failed",
+      "to_first_step_s": 3.492,
+      "to_first_step_reported_s": 3.637,
+      "to_done_s": 41.398,
+      "stub": {
+        "case": "checkout",
+        "completejob": {
+          "planId": "9f94aa4b-048e-49a4-985e-fe92dfcfbc25",
+          "jobId": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "conclusion": "failed",
+          "outputs": {},
+          "stepResults": [
+            {
+              "external_id": "1bc24962-db42-4e68-b369-3309416eadba",
+              "number": 1,
+              "name": "Set up job",
+              "action_name": "setup_job",
+              "type": "runner",
+              "status": "completed",
+              "conclusion": "succeeded",
+              "started_at": "2026-12-14T16:26:37.7053223Z",
+              "completed_at": "2026-12-14T16:26:38.0870395Z",
+              "annotations": []
+            },
+            {
+              "external_id": "647c7909-dc2b-4c98-a860-f274295442fa",
+              "number": 2,
+              "name": "Check out the test repository",
+              "action_name": "actions/checkout",
+              "ref": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "type": "node24",
+              "status": "completed",
+              "conclusion": "failed",
+              "started_at": "2026-12-14T16:26:38.0961344Z",
+              "completed_at": "2026-12-14T16:27:14.5803916Z",
+              "annotations": [
+                {
+                  "level": "failure",
+                  "message": "unable to access 'https://hotstage.localhost/hotstage/hello/': Failed to connect to hotstage.localhost port 443 after 0 ms: Could not connect to server",
+                  "startLine": 69,
+                  "endLine": 69,
+                  "stepNumber": 2
+                },
+                {
+                  "level": "failure",
+                  "message": "unable to access 'https://hotstage.localhost/hotstage/hello/': Failed to connect to hotstage.localhost port 443 after 0 ms: Could not connect to server",
+                  "startLine": 73,
+                  "endLine": 73,
+                  "stepNumber": 2
+                },
+                {
+                  "level": "failure",
+                  "message": "unable to access 'https://hotstage.localhost/hotstage/hello/': Failed to connect to hotstage.localhost port 443 after 0 ms: Could not connect to server",
+                  "startLine": 77,
+                  "endLine": 77,
+                  "stepNumber": 2
+                },
+                {
+                  "level": "failure",
+                  "message": "The process '/usr/bin/git' failed with exit code 128",
+                  "startLine": 78,
+                  "endLine": 78,
+                  "stepNumber": 2
+                }
+              ]
+            },
+            {
+              "external_id": "11a3b3dd-92bf-4949-92ae-04865f063f44",
+              "number": 3,
+              "name": "List the checked-out files",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-12-14T16:27:14.581948Z",
+              "completed_at": "2026-12-14T16:27:14.5823053Z",
+              "annotations": []
+            },
+            {
+              "external_id": "11c66349-5307-4626-b036-9032e4c24490",
+              "number": 6,
+              "name": "Post Check out the test repository",
+              "action_name": "actions/checkout",
+              "ref": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "type": "node24",
+              "status": "completed",
+              "conclusion": "succeeded",
+              "started_at": "2026-12-14T16:27:14.584367Z",
+              "completed_at": "2026-12-14T16:27:14.806954Z",
+              "annotations": []
+            },
+            {
+              "external_id": "77ba4231-925c-4f52-9680-297900d901d8",
+              "number": 7,
+              "name": "Complete job",
+              "action_name": "complete_job",
+              "type": "runner",
+              "status": "completed",
+              "conclusion": "succeeded",
+              "started_at": "2026-12-14T16:27:14.8110032Z",
+              "completed_at": "2026-12-14T16:27:14.8587101Z",
+              "annotations": []
+            }
+          ],
+          "annotations": [],
+          "telemetry": [
+            {
+              "message": "resolve_download_actions_telemetry:{\"operation\":\"resolve_actions\",\"result\":\"succeeded\"}",
+              "type": "General"
+            },
+            {
+              "message": "Action archive cache usage: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 use cache False has cache False size 476180 bytes",
+              "type": "General"
+            },
+            {
+              "message": "resolve_download_actions_telemetry:{\"operation\":\"download_action\",\"result\":\"succeeded\"}",
+              "type": "General"
+            },
+            {
+              "message": "https://hotstage.localhost/_broker/health: http_OK",
+              "type": "ConnectivityCheck"
+            },
+            {
+              "message": "https://hotstage.localhost/_token/ready: http_NoContent",
+              "type": "ConnectivityCheck"
+            },
+            {
+              "message": "https://hotstage.localhost/_run/health: http_OK",
+              "type": "ConnectivityCheck"
+            },
+            {
+              "message": "broker_websocket_telemetry:{\"connected\":true,\"connectCount\":1,\"lastCloseReason\":\"job_completed\",\"totalDurationMs\":36776,\"errors\":[]}",
+              "type": "ConnectivityCheck"
+            }
+          ],
+          "billingOwnerId": "hotstage"
+        },
+        "id": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+        "ingest_frames": 10,
+        "notes": [
+          "1797265634.878 ping.sock closed, code 1006, 0 messages"
+        ],
+        "renewals": 1,
+        "runner": 1,
+        "state": "completed",
+        "steps_updates": [
+          {
+            "steps": [
+              {
+                "external_id": "1bc24962-db42-4e68-b369-3309416eadba",
+                "number": 1,
+                "name": "Set up job",
+                "status": 6,
+                "started_at": "2026-12-14T16:26:37.705Z",
+                "completed_at": "2026-12-14T16:26:38.087Z",
+                "conclusion": 2
+              },
+              {
+                "external_id": "647c7909-dc2b-4c98-a860-f274295442fa",
+                "number": 2,
+                "name": "Check out the test repository",
+                "status": 3,
+                "started_at": "2026-12-14T16:26:38.096Z",
+                "completed_at": null,
+                "conclusion": 0
+              },
+              {
+                "external_id": "11a3b3dd-92bf-4949-92ae-04865f063f44",
+                "number": 3,
+                "name": "List the checked-out files",
+                "status": 5,
+                "started_at": null,
+                "completed_at": null,
+                "conclusion": 0
+              },
+              {
+                "external_id": "11c66349-5307-4626-b036-9032e4c24490",
+                "number": 6,
+                "name": "Post Check out the test repository",
+                "status": 5,
+                "started_at": null,
+                "completed_at": null,
+                "conclusion": 0
+              }
+            ],
+            "change_order": 1,
+            "workflow_job_run_backend_id": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+            "workflow_run_backend_id": "9f94aa4b-048e-49a4-985e-fe92dfcfbc25"
+          },
+          {
+            "steps": [
+              {
+                "external_id": "647c7909-dc2b-4c98-a860-f274295442fa",
+                "number": 2,
+                "name": "Check out the test repository",
+                "status": 3,
+                "started_at": "2026-12-14T16:26:38.096Z",
+                "completed_at": null,
+                "conclusion": 0
+              }
+            ],
+            "change_order": 2,
+            "workflow_job_run_backend_id": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+            "workflow_run_backend_id": "9f94aa4b-048e-49a4-985e-fe92dfcfbc25"
+          },
+          {
+            "steps": [
+              {
+                "external_id": "647c7909-dc2b-4c98-a860-f274295442fa",
+                "number": 2,
+                "name": "Check out the test repository",
+                "status": 3,
+                "started_at": "2026-12-14T16:26:38.096Z",
+                "completed_at": null,
+                "conclusion": 0
+              }
+            ],
+            "change_order": 3,
+            "workflow_job_run_backend_id": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+            "workflow_run_backend_id": "9f94aa4b-048e-49a4-985e-fe92dfcfbc25"
+          },
+          {
+            "steps": [
+              {
+                "external_id": "647c7909-dc2b-4c98-a860-f274295442fa",
+                "number": 2,
+                "name": "Check out the test repository",
+                "status": 6,
+                "started_at": "2026-12-14T16:26:38.096Z",
+                "completed_at": "2026-12-14T16:27:14.580Z",
+                "conclusion": 3
+              },
+              {
+                "external_id": "11a3b3dd-92bf-4949-92ae-04865f063f44",
+                "number": 3,
+                "name": "List the checked-out files",
+                "status": 6,
+                "started_at": "2026-12-14T16:27:14.581Z",
+                "completed_at": "2026-12-14T16:27:14.582Z",
+                "conclusion": 7
+              },
+              {
+                "external_id": "11c66349-5307-4626-b036-9032e4c24490",
+                "number": 6,
+                "name": "Post Check out the test repository",
+                "status": 6,
+                "started_at": "2026-12-14T16:27:14.584Z",
+                "completed_at": "2026-12-14T16:27:14.806Z",
+                "conclusion": 2
+              },
+              {
+                "external_id": "77ba4231-925c-4f52-9680-297900d901d8",
+                "number": 7,
+                "name": "Complete job",
+                "status": 3,
+                "started_at": "2026-12-14T16:27:14.811Z",
+                "completed_at": null,
+                "conclusion": 0
+              }
+            ],
+            "change_order": 4,
+            "workflow_job_run_backend_id": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+            "workflow_run_backend_id": "9f94aa4b-048e-49a4-985e-fe92dfcfbc25"
+          },
+          {
+            "steps": [
+              {
+                "external_id": "77ba4231-925c-4f52-9680-297900d901d8",
+                "number": 7,
+                "name": "Complete job",
+                "status": 6,
+                "started_at": "2026-12-14T16:27:14.811Z",
+                "completed_at": "2026-12-14T16:27:14.858Z",
+                "conclusion": 2
+              }
+            ],
+            "change_order": 5,
+            "workflow_job_run_backend_id": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+            "workflow_run_backend_id": "9f94aa4b-048e-49a4-985e-fe92dfcfbc25"
+          }
+        ],
+        "times": {
+          "acknowledged": 2.482,
+          "acquired": 2.586,
+          "actions_resolved": 3.222,
+          "completed": 41.398,
+          "first_steps_update": 3.637,
+          "ingest_ws_open": 3.154,
+          "job_request_delivered": 2.475,
+          "ping_ws_open": 3.525,
+          "queued": -0.0,
+          "renew_1": 2.724,
+          "step2_reported": 3.637,
+          "step2_started_runner_clock": 3.467,
+          "tarball_served": 3.299
+        }
+      },
+      "requests": [
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.009,
+          "path": "/_broker/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 0.745
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.086,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.433
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.081,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.433
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.06,
+          "path": "/_pipelines/_apis/connectionData",
+          "query": "connectOptions=1&lastChangeId=-1&lastChangeId64=-1",
+          "req_bytes": 0,
+          "res_bytes": 43105,
+          "status": 200,
+          "t": 1.433
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.107,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 2.397
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.066,
+          "note": "runner 1 (stub-checkout-0-b4bc) version 2.339.0",
+          "path": "/_broker/session",
+          "req_bytes": 303,
+          "res_bytes": 146,
+          "status": 201,
+          "t": 2.461
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 0.042,
+          "note": "delivered RunnerJobRequest",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 0,
+          "res_bytes": 242,
+          "status": 200,
+          "t": 2.475
+        },
+        {
+          "auth": "runner",
+          "method": "POST",
+          "ms": 0.044,
+          "path": "/_broker/acknowledge",
+          "query": "architecture=X64&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Online",
+          "req_bytes": 58,
+          "res_bytes": 0,
+          "status": 200,
+          "t": 2.482
+        },
+        {
+          "auth": "assertion",
+          "method": "POST",
+          "ms": 0.068,
+          "path": "/_pipelines/_apis/oauth2/token",
+          "req_bytes": 828,
+          "res_bytes": 378,
+          "status": 200,
+          "t": 2.536
+        },
+        {
+          "auth": "runner",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.048,
+          "path": "/_run/acquirejob",
+          "req_bytes": 102,
+          "res_bytes": 7849,
+          "status": 200,
+          "t": 2.586
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.034,
+          "path": "/_run/renewjob",
+          "req_bytes": 96,
+          "res_bytes": 49,
+          "status": 200,
+          "t": 2.724
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.06,
+          "path": "/actions/build/9f94aa4b-048e-49a4-985e-fe92dfcfbc25/jobs/c6fadb32-c0f5-470c-bd14-5fca9792db2b/runnerresolve/actions",
+          "req_bytes": 96,
+          "res_bytes": 548,
+          "status": 200,
+          "t": 3.222
+        },
+        {
+          "auth": "basic",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "GET",
+          "ms": 0.898,
+          "path": "/_codeload/actions/checkout/tar.gz/3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "req_bytes": 0,
+          "res_bytes": 476180,
+          "status": 200,
+          "t": 3.299
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.01,
+          "path": "/_broker/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 3.518
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.007,
+          "path": "/_run/health",
+          "req_bytes": 0,
+          "res_bytes": 2,
+          "status": 200,
+          "t": 3.519
+        },
+        {
+          "auth": "",
+          "method": "GET",
+          "ms": 0.005,
+          "path": "/_token/ready",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 3.522
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.082,
+          "path": "/_results/twirp/github.actions.results.api.v1.WorkflowStepUpdateService/WorkflowStepsUpdate",
+          "req_bytes": 887,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 3.637
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.062,
+          "path": "/_results/twirp/results.services.receiver.Receiver/GetStepLogsSignedBlobURL",
+          "req_bytes": 192,
+          "res_bytes": 278,
+          "status": 200,
+          "t": 4.076
+        },
+        {
+          "auth": "signed-url",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "PUT",
+          "ms": 0.133,
+          "path": "/_blob/c6fadb32-c0f5-470c-bd14-5fca9792db2b/step-1bc24962-db42-4e68-b369-3309416eadba.log",
+          "query": "se=…&sig=…",
+          "req_bytes": 939,
+          "res_bytes": 0,
+          "status": 201,
+          "t": 4.136
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.043,
+          "path": "/_results/twirp/results.services.receiver.Receiver/CreateStepLogsMetadata",
+          "req_bytes": 249,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 4.139
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.052,
+          "path": "/_results/twirp/github.actions.results.api.v1.WorkflowStepUpdateService/WorkflowStepsUpdate",
+          "req_bytes": 353,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 4.181
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.052,
+          "path": "/_results/twirp/github.actions.results.api.v1.WorkflowStepUpdateService/WorkflowStepsUpdate",
+          "req_bytes": 353,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 24.235
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.05,
+          "path": "/_results/twirp/results.services.receiver.Receiver/GetStepLogsSignedBlobURL",
+          "req_bytes": 192,
+          "res_bytes": 278,
+          "status": 200,
+          "t": 40.148
+        },
+        {
+          "auth": "signed-url",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "PUT",
+          "ms": 0.161,
+          "path": "/_blob/c6fadb32-c0f5-470c-bd14-5fca9792db2b/step-647c7909-dc2b-4c98-a860-f274295442fa.log",
+          "query": "se=…&sig=…",
+          "req_bytes": 7591,
+          "res_bytes": 0,
+          "status": 201,
+          "t": 40.189
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.032,
+          "path": "/_results/twirp/results.services.receiver.Receiver/CreateStepLogsMetadata",
+          "req_bytes": 249,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 40.191
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "GET",
+          "ms": 36723.389,
+          "note": "closed after 0 messages, code 1006",
+          "path": "/_broker/_ws/ping.sock",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 101,
+          "t": 3.525,
+          "upgrade": "websocket"
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.057,
+          "path": "/_results/twirp/github.actions.results.api.v1.WorkflowStepUpdateService/WorkflowStepsUpdate",
+          "req_bytes": 977,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 40.285
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.052,
+          "path": "/_results/twirp/results.services.receiver.Receiver/GetStepLogsSignedBlobURL",
+          "req_bytes": 192,
+          "res_bytes": 278,
+          "status": 200,
+          "t": 41.192
+        },
+        {
+          "auth": "signed-url",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "PUT",
+          "ms": 0.122,
+          "path": "/_blob/c6fadb32-c0f5-470c-bd14-5fca9792db2b/step-11c66349-5307-4626-b036-9032e4c24490.log",
+          "query": "se=…&sig=…",
+          "req_bytes": 4332,
+          "res_bytes": 0,
+          "status": 201,
+          "t": 41.233
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.029,
+          "path": "/_results/twirp/results.services.receiver.Receiver/CreateStepLogsMetadata",
+          "req_bytes": 249,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 41.234
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.021,
+          "path": "/_results/twirp/results.services.receiver.Receiver/GetStepLogsSignedBlobURL",
+          "req_bytes": 192,
+          "res_bytes": 278,
+          "status": 200,
+          "t": 41.235
+        },
+        {
+          "auth": "signed-url",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "PUT",
+          "ms": 0.09,
+          "path": "/_blob/c6fadb32-c0f5-470c-bd14-5fca9792db2b/step-77ba4231-925c-4f52-9680-297900d901d8.log",
+          "query": "se=…&sig=…",
+          "req_bytes": 61,
+          "res_bytes": 0,
+          "status": 201,
+          "t": 41.236
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.029,
+          "path": "/_results/twirp/results.services.receiver.Receiver/CreateStepLogsMetadata",
+          "req_bytes": 248,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 41.236
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.028,
+          "path": "/_results/twirp/results.services.receiver.Receiver/GetJobLogsSignedBlobURL",
+          "req_bytes": 135,
+          "res_bytes": 212,
+          "status": 200,
+          "t": 41.24
+        },
+        {
+          "auth": "signed-url",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "PUT",
+          "ms": 0.106,
+          "path": "/_blob/c6fadb32-c0f5-470c-bd14-5fca9792db2b/job.log",
+          "query": "se=…&sig=…",
+          "req_bytes": 12914,
+          "res_bytes": 0,
+          "status": 201,
+          "t": 41.283
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.022,
+          "path": "/_results/twirp/results.services.receiver.Receiver/CreateJobLogsMetadata",
+          "req_bytes": 193,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 41.286
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.028,
+          "path": "/_results/twirp/github.actions.results.api.v1.WorkflowStepUpdateService/WorkflowStepsUpdate",
+          "req_bytes": 358,
+          "res_bytes": 12,
+          "status": 200,
+          "t": 41.328
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "GET",
+          "ms": 38176.565,
+          "note": "closed after 10 messages, code 1000",
+          "path": "/_results/_ws/ingest.sock",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 101,
+          "t": 3.154,
+          "upgrade": "websocket"
+        },
+        {
+          "auth": "job",
+          "job": "c6fadb32-c0f5-470c-bd14-5fca9792db2b",
+          "method": "POST",
+          "ms": 0.096,
+          "note": "conclusion failed",
+          "path": "/_run/completejob",
+          "req_bytes": 3430,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 41.397
+        },
+        {
+          "auth": "runner",
+          "method": "GET",
+          "ms": 38737.958,
+          "note": "client went away",
+          "path": "/_broker/message",
+          "query": "architecture=X64&disableUpdate=true&os=Linux&runnerVersion=2.339.0&sessionId=…&status=Busy",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 0,
+          "t": 2.681
+        },
+        {
+          "auth": "runner",
+          "method": "DELETE",
+          "ms": 0.025,
+          "path": "/_broker/session",
+          "query": "sessionId=…",
+          "req_bytes": 0,
+          "res_bytes": 0,
+          "status": 204,
+          "t": 41.482
+        }
+      ]
+    }
+  ],
+  "mem_gib": 4,
+  "cpus": 4
+}
