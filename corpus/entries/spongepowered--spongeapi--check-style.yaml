@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: spongepowered--spongeapi--check-style
 source:
   owner: SpongePowered
@@ -33,6 +33,8 @@ requirements:
   network: internet
   other:
     - "The remote reusable workflow is referenced at @master and inherits secrets, which it does not use."
+determinism:
+  - moving-refs
 licence:
   spdx: MIT
   file: LICENSE.txt

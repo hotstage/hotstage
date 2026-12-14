@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: marekmatejak--chemical--main
 source:
   owner: MarekMatejak
@@ -23,6 +23,10 @@ requirements:
   secrets: []
   variables: []
   network: internet
+  other:
+    - "The job clones the default branch of ModelicaSyntaxChecker at run time."
+determinism:
+  - external-content
 licence:
   spdx: BSD-3-Clause
   file: LICENSE

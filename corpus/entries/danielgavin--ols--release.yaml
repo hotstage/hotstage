@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: danielgavin--ols--release
 source:
   owner: DanielGavin
@@ -50,6 +50,9 @@ requirements:
   network: internet
   other:
     - "The publish job is left out: it creates a GitHub release through a local Docker action. The Windows job calls a Visual Studio 2019 vcvars64.bat path that current images may not have."
+    - "Each job clones the master branch of the Odin compiler at run time."
+determinism:
+  - external-content
 licence:
   spdx: MIT
   file: LICENSE

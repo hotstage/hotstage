@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: nvidia--cudf-spark-jni--shell-check
 source:
   owner: NVIDIA
@@ -32,6 +32,8 @@ requirements:
   network: internet
   other:
     - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
+determinism:
+  - moving-refs
 licence:
   spdx: Apache-2.0
   file: LICENSE

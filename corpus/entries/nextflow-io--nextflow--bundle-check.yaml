@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: nextflow-io--nextflow--bundle-check
 source:
   owner: nextflow-io
@@ -49,6 +49,8 @@ requirements:
     - "The trigger has path filters, so the simulated event must change a matching path, or the workflow doesn't run."
     - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
     - "The NXF_BUNDLE_JRE_VERSION variable is optional: when it is empty the latest Temurin 25 runtime is used."
+determinism:
+  - external-content
 licence:
   spdx: Apache-2.0
   file: COPYING

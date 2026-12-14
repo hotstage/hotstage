@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/entry.schema.json
-schema-version: "1.1"
+schema-version: "1.2"
 id: symfony--symfony--fabbot
 source:
   owner: symfony
@@ -34,6 +34,8 @@ requirements:
   other:
     - "The pull request number in ref is a placeholder: a run uses the number of the pull request it opens."
     - "The remote reusable workflow is referenced at @main; the checks read the pull request's files and commits from the API and its title and body from the payload."
+determinism:
+  - moving-refs
 licence:
   spdx: MIT
   file: LICENSE
