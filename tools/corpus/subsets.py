@@ -87,6 +87,23 @@ NAMES = {
     ("macos", "arm64"): "macOS arm64", ("macos", "x64"): "macOS x64",
     ("windows", "x64"): "Windows x64", ("windows", "arm64"): "Windows arm64",
 }
+# Workflow syntax that parity-spec/2 doesn't cover yet (open-questions.md,
+# "Not yet covered"), matched in the texts an entry's covered jobs use.
+# Step keywords count only with a value on the same line, or as a list
+# item (`- parallel:`), so that a job called `cancel` doesn't count. The
+# lockfile is .github/workflows/actions.lock, which `gh actions-lock`
+# writes (https://gh.io/actions-lockfile); `*.lock.yml` files are compiled
+# agentic workflows, not lockfiles.
+NEW_SYNTAX = {
+    "step `background`, `parallel`, `wait`, `wait-all`, `cancel`": re.compile(
+        r"^\s*-\s+(background|parallel|wait|wait-all|cancel):|"
+        r"^\s*(background|parallel|wait|wait-all|cancel):[ \t]*[^\s#]", re.M),
+    "`$/` self-repository reference": re.compile(
+        r"^\s*(-\s+)?uses:\s*['\"]?\$/", re.M),
+    "`cache-mode`": re.compile(r"^\s*cache-mode:", re.M),
+    "concurrency `queue: max`": re.compile(r"^\s*queue:\s*['\"]?max", re.M),
+}
+LOCKFILE = re.compile(r"^actions\.lock$")
 MIN_ENTRIES = 30
 REUSABLE = re.compile(r"^([\w.-]+)/([\w.-]+)/(\.github/workflows/[^@]+)@(.+)$")
 
@@ -122,10 +139,18 @@ class Texts:
             parts.append(
                 f"r{i}: repository(owner: {json.dumps(owner)}, name: "
                 f"{json.dumps(repo)}) {{ object(expression: "
-                f"{json.dumps(f'{ref}:{path}')}) {{ ... on Blob {{ text }} }} }}")
+                f"{json.dumps(f'{ref}:{path}')}) {{ ... on Blob {{ text }} "
+                "... on Tree { entries { name } } } }")
         data = (graphql("query { " + " ".join(parts) + " }") or {}).get("data") or {}
-        return {key: ((data.get(f"r{i}") or {}).get("object") or {}).get("text")
-                for i, key in enumerate(batch)}
+        out = {}
+        for i, key in enumerate(batch):
+            obj = (data.get(f"r{i}") or {}).get("object") or {}
+            if "entries" in obj:
+                # A folder: its file names, one per line.
+                out[key] = "\n".join(e["name"] for e in obj["entries"])
+            else:
+                out[key] = obj.get("text")
+        return out
 
 
 def callee_ref(uses, owner, repo, sha):
@@ -197,6 +222,8 @@ def analyse(entries, texts):
                 if ref:
                     more.add(ref)
             more |= {(o, r, s, p) for p in local_actions(job)}
+    trees = {e["id"]: src[e["id"]] + (".github/workflows",) for e in entries}
+    more |= set(trees.values())
     got.update(texts.get(more))
     # Reusable workflows can call others; one more level is read on demand.
     docs.update(parse_yaml_texts({k: v for k, v in got.items()
@@ -205,25 +232,30 @@ def analyse(entries, texts):
         o, r, s = src[e["id"]]
         doc = docs.get(wanted[e["id"]]) or {}
         covered = list(doc.get("jobs") or {}) if e["jobs"] == "all" else e["jobs"]
-        legs, unknown, kvm_texts = [], [], [got.get(wanted[e["id"]]) or ""]
+        legs, unknown, texts_used = [], [], [got.get(wanted[e["id"]]) or ""]
         for jid in covered:
             job = (doc.get("jobs") or {}).get(jid) or {}
             for sub, os_, arch in units(job, None, {}, docs, o, r, s):
                 (legs if os_ else unknown).append((f"{jid}{sub}", os_, arch))
             if isinstance(job.get("uses"), str):
-                kvm_texts.append(got.get(callee_ref(job["uses"], o, r, s)) or "")
-            kvm_texts += [got.get((o, r, s, p)) or "" for p in local_actions(job)]
+                texts_used.append(got.get(callee_ref(job["uses"], o, r, s)) or "")
+            texts_used += [got.get((o, r, s, p)) or "" for p in local_actions(job)]
+        syntax = [name for name, pattern in NEW_SYNTAX.items()
+                  if any(pattern.search(text) for text in texts_used)]
+        names = (got.get(trees[e["id"]]) or "").splitlines()
+        if any(LOCKFILE.search(name) for name in names):
+            syntax.append("workflow lockfile")
         kvm = {}
         for need, pattern in NESTED.items():
             found = {
-                m.group(0) for text in kvm_texts
+                m.group(0) for text in texts_used
                 for m in pattern.finditer(text)
             }
             if found:
                 kvm[need] = sorted(found)
         result[e["id"]] = {
             "features": e.get("features") or [], "legs": legs,
-            "unknown": unknown, "kvm": kvm,
+            "unknown": unknown, "kvm": kvm, "syntax": syntax,
             "platforms": {(p["os"], p["arch"]) for p in e["platforms"]},
             "active": e["status"]["state"] == "active",
         }
@@ -322,6 +354,13 @@ def render(data):
         for need, found in data[k]["kvm"].items():
             out.append(row([f"`{k}`", need, plats,
                             ", ".join(f"`{m}`" for m in found)]))
+    out += ["", "### Workflow syntax not covered yet", "",
+            row(["Syntax", "Entries"]), row(["---", "---"])]
+    for name in [*NEW_SYNTAX, "workflow lockfile"]:
+        users = sorted(k for k, d in data.items() if name in d["syntax"])
+        out.append(row([name, ", ".join(f"`{k}`" for k in users) or "none"]))
+    anyone = sum(1 for d in data.values() if d["syntax"])
+    out += ["", f"Entries that use any of them: {anyone}."]
     return "\n".join(out) + "\n"
 
 

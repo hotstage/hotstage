@@ -10,7 +10,7 @@ A baseline is identified by the entry id and the start time of its first referen
 
 - The entry: the git blob SHA of the entry file, the corpus commit, and the **run key**, a SHA-256 of the fields that affect a run (`source`, `workflow`, `jobs`, `trigger`, `requirements.secrets` and `requirements.variables`), serialised with the JSON Canonicalization Scheme.
 - The commits: the pinned commit *P*, the prepared commit *P′*, the base commit *B*, and for pull requests each run's merge commit as a raw commit object ([Triggers](runs.md#triggers)).
-- The versions of the tools: the spec version, the probe, the collector, and the revision of the [maintained lists](results.md#maintained-lists).
+- The versions of the tools and services: the spec version, the GitHub REST API version the collector pinned (`2026-03-10` today; see [Units and signals](units-and-signals.md)), the probe, the collector, and the revision of the [maintained lists](results.md#maintained-lists).
 
 **For every reference run**, valid or not:
 
@@ -21,7 +21,7 @@ A baseline is identified by the entry id and the start time of its first referen
 
 **The primary reference run** is the baseline's first valid run. The local run takes its run number, pull request number and merge commit from it ([Identity](runs.md#identity)).
 
-Raw observations are kept so that a comparison can be repeated under a later spec version without running anything again, and because GitHub deletes logs and artifacts after at most 90 days in a public repository. The collector must copy them before then.
+Raw observations are kept so that a comparison can be repeated under a later spec version without running anything again. GitHub's log download links expire after 1 minute, and a public repository keeps runs, logs and artifacts for at most 90 days, so the collector archives everything a baseline holds as soon as each run finishes, not later.
 
 ## Where baselines are stored
 
@@ -42,7 +42,9 @@ The file formats are for P3-03. This specification defines what they must contai
 
 Each run is a new workflow run, with an empty cache. Within a baseline, every run uses the same *P′* and *B*; each pull request run opens its own pull request, so their numbers and merge commits differ. The merge commit, and the number where it appears in a ref or a pull request URL, are normalised ([N5](normalisation.md#n5-run-identity)); other values that contain them differ between reference runs, and are left to stability masking. If [comparing](results.md#the-procedure) needs more reference runs, up to 6 valid runs in all, they are added to the same baseline.
 
-**Why three runs.** One run can't show that GitHub is inconsistent; two can show it but can't tell which outcome is usual; three can, at three times the cost of one. Ten repeats, as web-platform-tests uses to check a new test's stability, would cost too much for 200 entries with up to 30 jobs each. Three runs miss rare flakiness: an outcome that occurs in 10% of runs shows up in three runs only 27% of the time. The procedure makes up for that where it matters: when a local result differs, the entry is run locally twice more and, if either side varies, three more reference runs are taken ([The procedure](results.md#the-procedure)). The empirical pilot that research run R05 designs should measure how often GitHub disagrees with itself across the corpus, to check this choice ([Open questions](open-questions.md#for-research-run-r05)).
+**Why three runs.** One run can't show that GitHub is inconsistent; two can show it but can't tell which outcome is usual; three can, at three times the cost of one. Ten repeats, as web-platform-tests uses to check a new test's stability, would cost too much for 200 entries with up to 30 jobs each. Three runs miss rare flakiness: an outcome that occurs in 10% of runs shows up in three runs only 27% of the time. The procedure makes up for that where it matters: when a local result differs, the entry is run locally twice more and, if either side varies, three more reference runs are taken ([The procedure](results.md#the-procedure)).
+
+**The rule is provisional.** Three reference runs, with confirmation and extension runs on a difference, is the starting rule. It will be recalibrated by the empirical pilot that R05 designs, before the corpus runs at scale, with this stop rule: **if any stratum of the pilot shows more than 20% disagreement between GitHub's runs, entries in that stratum move to 5 reference runs.** The reason: for a signal that flips with probability *p* in each run, *k* runs show any disagreement with probability 1 − *p*^*k* − (1 − *p*)^*k*. For *p* = 0.10 that is 0.27 with 3 runs and 0.41 with 5; for *p* = 0.30, 0.63 and 0.83. Where GitHub disagrees with itself often, 3 runs miss too much of it ([Open questions](open-questions.md#for-research-run-r05)).
 
 ## Refreshing a baseline
 

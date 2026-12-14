@@ -13,7 +13,9 @@ This document sets the parity rates Hotstage must reach at each phase of the pro
 3. **Met means held.** A target is **met** when it holds in the stated number of consecutive nightly suite runs. A suite run that doesn't finish, or that fails the [measurement conditions](#measurement-conditions), breaks the sequence; the count starts again.
 4. **Entry parity per platform.** A target on the entries of one operating system and architecture is a target on their [slices](parity-rate.md#by-operating-system-and-architecture): the job units of each entry that run there, combined by the entry-level order. An entry with Linux and Windows jobs counts once in the Linux subset and once in the Windows subset. Entry signals (the trigger decision, artifacts) belong to no slice, so a per-platform rate doesn't judge them; the full-corpus entry parity does.
 5. **Job parity.** Each target's job parity is the **entry-weighted job parity** over the same slices: the mean, over the subset's slices, of each slice's share of matching job units. It is the progress measure the specification recommends ([Entry-weighted job parity](parity-rate.md#entry-weighted-job-parity)). The raw job parity, with its Wilson interval, is reported beside it.
-6. **Subsets by phase.** A phase's subset holds the entries whose every [feature](../../corpus/features.yaml) belongs to that phase or an earlier one, by the [feature-to-phase mapping](#feature-to-phase-mapping). An entry with no features belongs to phase 3.
+6. **What is compared.** The signals of [Units and signals](units-and-signals.md), except **step summaries**, which are left out of every target until a spike finds a way to read them on GitHub ([Step summaries](units-and-signals.md#step-summaries)).
+7. **Egress.** Any target that depends on recording network egress applies to Linux jobs only at first, because the recording mechanism is expected on Linux first ([Safety](runs.md#safety-requirements-for-reference-runs)).
+8. **Subsets by phase.** A phase's subset holds the entries whose every [feature](../../corpus/features.yaml) belongs to that phase or an earlier one, by the [feature-to-phase mapping](#feature-to-phase-mapping). An entry with no features belongs to phase 3.
 
 ## The targets
 
@@ -33,6 +35,7 @@ Notes on the table:
 - **Platforms.** "Linux x64" means jobs on GitHub's Linux x64 labels; "macOS" means macOS arm64 (Apple silicon) jobs; "Windows" means Windows x64 jobs. The 1.0 targets use the same three. Jobs on Linux arm64 and Windows arm64, and macOS x64 (Intel) jobs, have no target (below).
 - **No ignored workflow keys** (phase 5). Every key of GitHub's workflow syntax that appears in a Linux x64 entry is either acted on as GitHub does, or named in the fidelity report as skipped or different. A key that Hotstage reads past without doing anything, and without saying so, fails the condition, whatever the rates.
 - **Phase 8.** OIDC tokens in hybrid mode come from GitHub, so their claims can match. In local-issuer mode, Hotstage issues its own tokens, whose issuer and claims differ from GitHub's by design: that mode's rate is reported, with no target.
+- **Figures that depend on flakiness** (how many units are flaky and left out, the rates of mismatch and extension runs, the run volume) are estimates today. They will be restated with intervals from the empirical pilot that research run R05 designs.
 - **No single-run drop of more than 2 points** (1.0). In none of the 30 runs may an operating system's entry parity be more than 2 percentage points below its value in the run before.
 
 **Reported, with no target until a later decision:**
@@ -100,7 +103,7 @@ Entries that need `/dev/kvm` inside the job, such as Android emulator jobs, are 
 
 [`tools/corpus/subsets.py`](../../tools/corpus/subsets.py) counts the subsets. It reads each entry's workflow at its pinned commit, and the reusable workflows and local actions its covered jobs use, and expands matrices the way the corpus harvest did. Run `python3 tools/corpus/subsets.py --check docs/parity/targets.md` to check that the tables below match it, and `--write` to update them. A subset with fewer than 30 entries is flagged as **indicative only**, with the number of entries it would need to reach 30.
 
-"Entries" counts slices, "jobs" counts covered job ids (and jobs of called reusable workflows) with a unit on that platform, and "job units" counts matrix legs: the denominators of entry and raw job parity, before flaky entries and reference errors are left out. Job units of matrices built at run time can't be counted from the workflow; those entries are listed, and count as entries on the platforms they list, so their job units are a lower bound.
+"Entries" counts slices, "jobs" counts covered job ids (and jobs of called reusable workflows) with a unit on that platform, and "job units" counts matrix legs: the denominators of entry and raw job parity, before flaky entries and reference errors are left out. Job units of matrices built at run time can't be counted from the workflow; those entries are listed, and count as entries on the platforms they list, so their job units are a lower bound. The last table counts the entries that use workflow syntax this specification doesn't cover yet ([Not yet covered](open-questions.md#not-yet-covered)).
 
 The mapping below assigns each feature to the phase that implements it. Phases 6 and 7 are about operating systems, not features, so no feature maps to them. Where a feature could belong to two phases:
 
@@ -186,6 +189,18 @@ Each cell: entries / jobs / job units.
 | `beeware--briefcase-android-gradle-template--ci` | /dev/kvm | linux x64, macos arm64, windows x64 | `KVM`, `kvm` |
 | `nix-community--nixos-wsl--on-push` | WSL 2 or Hyper-V | linux arm64, linux x64, windows x64 | `wsl --update` |
 
+### Workflow syntax not covered yet
+
+| Syntax | Entries |
+| --- | --- |
+| step `background`, `parallel`, `wait`, `wait-all`, `cancel` | `algofoogle--ttgf0p2-raybox-zero--gds`, `dockur--macos--test`, `npgsql--efcore-pg--build`, `stablyai--orca--cloud-verify`, `wp-cli--wp-cli-bundle--code-quality` |
+| `$/` self-repository reference | none |
+| `cache-mode` | none |
+| concurrency `queue: max` | none |
+| workflow lockfile | `django-commons--django-pipeline--test`, `ente--ente--change-approval`, `lichess-org--lila--translation-dest-guard` |
+
+Entries that use any of them: 8.
+
 <!-- subsets:end -->
 
 ## What each target means in entries
@@ -215,7 +230,7 @@ Assuming no flaky or reference-error entries, so that every entry is judged:
 7. **Phases 4 to 8 state no run count.** 7 consecutive suite runs is assumed.
 8. **macOS targets wait for hardware.** Neither M1 Mac can host a GitHub-sized macOS VM, so phase 6 can't be assessed until a larger Mac is sourced.
 9. **A nightly Linux suite run may not fit in a night.** At 3 VMs in parallel, the Linux host gets through 508 job units, plus 188 probe jobs, plus up to 2 confirmation runs of each mismatched entry. To finish within 24 hours, the mean job must take no more than about 6 minutes (3 × 1,440 minutes / 696 jobs), before confirmations. Job durations aren't known yet. Linux and Windows also share the machine, so "consecutive nightly" runs of both need a schedule.
-10. **Reference run volume.** Nightly suite runs need fresh reference runs for volatile entries: about 108 workflow runs a night at the assumed mismatch rate ([Reference run volume](runs.md#reference-run-volume)). Whether that is within R03's low-volume limit is for P0-16 to settle with GitHub.
+10. **Reference run volume.** Nightly suite runs need fresh reference runs for volatile entries: about 108 workflow runs a night at the assumed mismatch rate, 160 if baselines need 5 runs, and about 3,760 or 5,670 in 30 days ([Reference run volume](runs.md#reference-run-volume)). The R05 pilot adds about 531 runs over 5 weeks. Whether that is within R03's low-volume limit is for P0-16 to settle with GitHub.
 11. **Nested virtualisation on the Windows host is unchecked.** The WSL 2 entry (`nix-community--nixos-wsl--on-push`) needs it inside a Windows guest. Whether the Windows reference host provides it is to be checked; if not, that entry's Windows slice is unsupported there.
 
 ## When a target is missed
@@ -234,7 +249,7 @@ These choices about the parity specification are approved when the pull request 
 
 1. **The headline measure:** entry parity in full-fidelity mode, over all active entries, with the entry-weighted job parity as the progress measure ([The headline measure](parity-rate.md#the-headline-measure)).
 2. **Unsupported units and local errors count as not matching** ([Result categories](results.md#result-categories)).
-3. **The flakiness rules:** 3 reference runs; on a difference, 2 more local runs and up to 3 more reference runs; local instability counted as a mismatch; quarantine proposed after 3 consecutive flaky suite runs ([The procedure](results.md#the-procedure)).
+3. **The flakiness rules, provisionally:** 3 reference runs; on a difference, 2 more local runs and up to 3 more reference runs; local instability counted as a mismatch; quarantine proposed after 3 consecutive flaky suite runs ([The procedure](results.md#the-procedure)). The number of reference runs is a starting rule: it will be recalibrated by the empirical pilot before the corpus runs at scale, and if any stratum of the pilot shows more than 20% disagreement between GitHub's runs, that stratum moves to 5 reference runs. The reason: for a signal that flips with probability *p* in each run, *k* runs show any disagreement with probability 1 − *p*^*k* − (1 − *p*)^*k*; for *p* = 0.10 that is 0.27 with 3 runs and 0.41 with 5, and for *p* = 0.30, 0.63 and 0.83 ([Why three runs](baselines.md#taking-a-baseline)).
 4. **Running a prepared commit**, rather than the workflow unchanged, applied in forks of the source repositories ([The prepared commit](runs.md#the-prepared-commit), [The reference organisation](runs.md#the-reference-organisation)).
 5. **Refreshing deterministic baselines every 30 days** ([Refreshing a baseline](baselines.md#refreshing-a-baseline)).
 6. **A separate public data repository for baselines** ([Where baselines are stored](baselines.md#where-baselines-are-stored)), subject to a licence check per source repository before baselines, including logs of third-party workflows, are published there ([Open questions](open-questions.md#for-the-reference-collector-p3-03-to-verify)).
