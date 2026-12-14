@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema/entry.schema.json
+schema-version: "1.1"
+id: kav-k--gptdiscord--build
+source:
+  owner: Kav-K
+  repo: GPTDiscord
+  commit: ba116b365a11df9516c4957d56198c7d13d359c6
+workflow: ".github/workflows/build.yml"
+jobs: all
+trigger:
+  event: push
+  ref: "refs/heads/main"
+platforms:
+  - labels: [macos-latest]
+    os: macos
+    arch: arm64
+    runner-type: standard
+  - labels: [ubuntu-latest]
+    os: linux
+    arch: x64
+    runner-type: standard
+  - labels: [windows-latest]
+    os: windows
+    arch: x64
+    runner-type: standard
+features:
+  - matrix
+  - matrix-include-exclude
+  - matrix-controls
+  - conditionals
+  - status-functions
+  - concurrency
+  - permissions
+  - shell-pwsh
+  - shell-python
+  - workflow-commands
+  - github-path
+  - javascript-action
+  - artifacts
+  - cache
+  - setup-toolchain
+requirements:
+  secrets: []
+  variables: []
+  network: internet
+  other:
+    - "The integrations job imports optional provider modules without contacting the providers."
+licence:
+  spdx: MIT
+  file: LICENSE
+  method: github-api
+  checked: 2026-12-13
+status:
+  state: active
+provenance:
+  added: 2026-12-13
+  selection: "Corpus v1 harvest (P0-11). Python bot tested offline on three Python versions on Linux, plus Windows and macOS from matrix include, with a shell: python step after failure() that turns JUnit failures into ::error commands; a packaging job builds, checks and installs the wheel and uploads the distributions, and an optional-integrations job installs the full extras."
