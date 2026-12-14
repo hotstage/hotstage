@@ -1,0 +1,37 @@
+#cloud-config
+# One-time build of the spike's base image: Ubuntu 26.04 cloud image, Docker
+# from the Ubuntu archive, the runner v2.339.0 unpacked but not configured,
+# and the spike's guest agent. The guest copies its kernel and initrd to the
+# payload disk, generalises itself (cloud-init clean, empty machine-id) and
+# powers off.
+hostname: hs-base
+users:
+  - default
+  - name: runner
+    uid: 1001
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+package_update: true
+package_upgrade: false
+packages: [docker.io, docker-buildx, git, jq]
+runcmd:
+  - [mount, LABEL=HSPAYLOAD, /mnt]
+  - [install, -m, "0755", /mnt/guest/hs-agent, /mnt/guest/hs-emit, /mnt/guest/hs-runner, /mnt/guest/hs-identity, /mnt/guest/hs-uniq, /mnt/guest/hs-state, /usr/local/sbin/]
+  - [install, -m, "0755", /mnt/guest/hs-workload, /usr/local/bin/]
+  - [install, -m, "0644", /mnt/guest/hs-agent.service, /etc/systemd/system/]
+  - [systemctl, mask, serial-getty@hvc0.service]
+  - [systemctl, enable, hs-agent.service]
+  - [usermod, -aG, "docker,adm,systemd-journal", runner]
+  - [install, -d, -o, runner, -g, runner, /home/runner/actions-runner]
+  - [runuser, -u, runner, --, tar, -xzf, /mnt/actions-runner-linux-x64-2.339.0.tar.gz, -C, /home/runner/actions-runner]
+  - [/home/runner/actions-runner/bin/installdependencies.sh]
+  - [sh, -c, 'mkdir -p /mnt/out && cp /boot/vmlinuz-$(uname -r) /mnt/out/vmlinuz && cp /boot/initrd.img-$(uname -r) /mnt/out/initrd.img && chmod 0644 /mnt/out/* && cat /proc/cmdline >/mnt/out/cmdline && uname -r >/mnt/out/kernel-release']
+  - [sh, -c, 'dpkg-query -W -f="\${Package} \${Version}\n" | sort >/mnt/out/dpkg.txt']
+  - [apt-get, clean]
+  - [umount, /mnt]
+  - [cloud-init, clean, --logs, --machine-id]
+power_state:
+  mode: poweroff
+  timeout: 300
+  condition: true

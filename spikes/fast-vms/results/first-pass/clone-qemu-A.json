@@ -1,0 +1,248 @@
+{
+  "runs": [
+    {
+      "run": 0,
+      "disk_s": 0.131,
+      "agent": 0.247,
+      "restored": 0.137,
+      "hook_steps": "start 10.40\nclock 10.42\nrng 10.45\nmachine-id 10.45\nhostname 10.54\nssh-keys 10.78\ndhcp 10.80\nneigh 10.80",
+      "hook_done": 0.694,
+      "jit_sent": 0.694,
+      "listening": 3.512,
+      "ready": 3.512,
+      "host": {
+        "loadavg": [
+          "28.25",
+          "13.15",
+          "23.63"
+        ],
+        "mem_available_mib": 42320,
+        "swap_used_mib": 6919
+      }
+    },
+    {
+      "run": 1,
+      "disk_s": 0.123,
+      "agent": 0.204,
+      "restored": 0.106,
+      "hook_steps": "start 10.43\nclock 10.46\nrng 10.49\nmachine-id 10.49\nhostname 10.60\nssh-keys 10.81\ndhcp 10.83\nneigh 10.84",
+      "hook_done": 0.696,
+      "jit_sent": 0.696,
+      "listening": 3.367,
+      "ready": 3.367,
+      "host": {
+        "loadavg": [
+          "32.16",
+          "14.21",
+          "23.92"
+        ],
+        "mem_available_mib": 42961,
+        "swap_used_mib": 6919
+      }
+    },
+    {
+      "run": 2,
+      "disk_s": 0.166,
+      "agent": 0.171,
+      "restored": 0.105,
+      "hook_steps": "start 10.36\nclock 10.38\nrng 10.41\nmachine-id 10.41\nhostname 10.50\nssh-keys 10.64\ndhcp 10.66\nneigh 10.67",
+      "hook_done": 0.524,
+      "jit_sent": 0.524,
+      "listening": 2.874,
+      "ready": 2.874,
+      "host": {
+        "loadavg": [
+          "35.67",
+          "15.23",
+          "24.20"
+        ],
+        "mem_available_mib": 43173,
+        "swap_used_mib": 6919
+      }
+    },
+    {
+      "run": 3,
+      "disk_s": 0.12,
+      "agent": 0.171,
+      "restored": 0.103,
+      "hook_steps": "start 10.36\nclock 10.37\nrng 10.40\nmachine-id 10.40\nhostname 10.48\nssh-keys 10.78\ndhcp 10.80\nneigh 10.80",
+      "hook_done": 0.658,
+      "jit_sent": 0.658,
+      "listening": 2.925,
+      "ready": 2.925,
+      "host": {
+        "loadavg": [
+          "38.50",
+          "16.16",
+          "24.45"
+        ],
+        "mem_available_mib": 42811,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 4,
+      "disk_s": 0.156,
+      "agent": 0.143,
+      "restored": 0.076,
+      "hook_steps": "start 10.35\nclock 10.36\nrng 10.39\nmachine-id 10.39\nhostname 10.47\nssh-keys 10.65\ndhcp 10.67\nneigh 10.67",
+      "hook_done": 0.499,
+      "jit_sent": 0.499,
+      "listening": 2.737,
+      "ready": 2.737,
+      "host": {
+        "loadavg": [
+          "40.62",
+          "16.97",
+          "24.67"
+        ],
+        "mem_available_mib": 43247,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 5,
+      "disk_s": 0.122,
+      "agent": 0.142,
+      "restored": 0.073,
+      "hook_steps": "start 10.35\nclock 10.36\nrng 10.38\nmachine-id 10.39\nhostname 10.46\nssh-keys 10.88\ndhcp 10.89\nneigh 10.90",
+      "hook_done": 0.719,
+      "jit_sent": 0.719,
+      "listening": 2.893,
+      "ready": 2.893,
+      "host": {
+        "loadavg": [
+          "40.62",
+          "16.97",
+          "24.67"
+        ],
+        "mem_available_mib": 43602,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 6,
+      "disk_s": 0.12,
+      "agent": 0.15,
+      "restored": 0.08,
+      "hook_steps": "start 10.37\nclock 10.38\nrng 10.41\nmachine-id 10.41\nhostname 10.49\nssh-keys 10.63\ndhcp 10.65\nneigh 10.65",
+      "hook_done": 0.477,
+      "jit_sent": 0.477,
+      "listening": 2.846,
+      "ready": 2.846,
+      "host": {
+        "loadavg": [
+          "40.73",
+          "17.39",
+          "24.76"
+        ],
+        "mem_available_mib": 44214,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 7,
+      "disk_s": 0.122,
+      "agent": 0.129,
+      "restored": 0.074,
+      "hook_steps": "start 10.34\nclock 10.36\nrng 10.38\nmachine-id 10.38\nhostname 10.48\nssh-keys 10.96\ndhcp 10.98\nneigh 10.98",
+      "hook_done": 0.805,
+      "jit_sent": 0.805,
+      "listening": 3.33,
+      "ready": 3.33,
+      "host": {
+        "loadavg": [
+          "40.03",
+          "17.63",
+          "24.80"
+        ],
+        "mem_available_mib": 44900,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 8,
+      "disk_s": 0.121,
+      "agent": 0.128,
+      "restored": 0.072,
+      "hook_steps": "start 10.34\nclock 10.36\nrng 10.38\nmachine-id 10.38\nhostname 10.47\nssh-keys 10.58\ndhcp 10.60\nneigh 10.60",
+      "hook_done": 0.422,
+      "jit_sent": 0.422,
+      "listening": 2.729,
+      "ready": 2.729,
+      "host": {
+        "loadavg": [
+          "38.03",
+          "17.58",
+          "24.75"
+        ],
+        "mem_available_mib": 45449,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 9,
+      "disk_s": 0.128,
+      "agent": 0.156,
+      "restored": 0.094,
+      "hook_steps": "start 10.35\nclock 10.37\nrng 10.39\nmachine-id 10.40\nhostname 10.51\nssh-keys 10.65\ndhcp 10.67\nneigh 10.68",
+      "hook_done": 0.521,
+      "jit_sent": 0.521,
+      "listening": 3.042,
+      "ready": 3.042,
+      "host": {
+        "loadavg": [
+          "36.02",
+          "17.51",
+          "24.68"
+        ],
+        "mem_available_mib": 45852,
+        "swap_used_mib": 6918
+      }
+    }
+  ],
+  "summary": {
+    "disk_s": {
+      "median": 0.122,
+      "p95": 0.166,
+      "min": 0.12,
+      "max": 0.166,
+      "n": 10
+    },
+    "restored": {
+      "median": 0.087,
+      "p95": 0.137,
+      "min": 0.072,
+      "max": 0.137,
+      "n": 10
+    },
+    "agent": {
+      "median": 0.153,
+      "p95": 0.247,
+      "min": 0.128,
+      "max": 0.247,
+      "n": 10
+    },
+    "hook_done": {
+      "median": 0.591,
+      "p95": 0.805,
+      "min": 0.422,
+      "max": 0.805,
+      "n": 10
+    },
+    "listening": {
+      "median": 2.909,
+      "p95": 3.512,
+      "min": 2.729,
+      "max": 3.512,
+      "n": 10
+    },
+    "ready": {
+      "median": 2.909,
+      "p95": 3.512,
+      "min": 2.729,
+      "max": 3.512,
+      "n": 10
+    }
+  }
+}

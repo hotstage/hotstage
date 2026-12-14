@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# hs-workload: a realistic job body for the density test, run as user runner:
+# a shallow clone, an image pull, a docker build and a containerised test run.
+# The image comes from ECR Public's copy of the Docker official image, to stay
+# clear of Docker Hub's anonymous pull limits.
+set -euo pipefail
+mono() { cut -d' ' -f1 /proc/uptime; }
+w=$(mktemp -d)
+cd "$w"
+echo "start $(mono)"
+git clone -q --depth 1 https://github.com/actions/runner src
+echo "clone $(mono)"
+mkdir -p ctx/tests
+for i in $(seq 1 200); do
+  printf 'def test_%d():\n    assert sum(range(%d)) == %d\n' "$i" "$i" $((i * (i - 1) / 2)) >"ctx/tests/test_$i.py"
+done
+cat >ctx/Dockerfile <<'DOCKERFILE'
+FROM public.ecr.aws/docker/library/python:3.13-slim
+RUN pip install --no-cache-dir --quiet pytest requests
+COPY tests /tests
+CMD ["python", "-m", "pytest", "-q", "/tests"]
+DOCKERFILE
+docker build -q -t hs-work ctx >/dev/null
+echo "build $(mono)"
+docker run --rm hs-work | tail -1
+echo "test $(mono)"
+tar -cf - src | gzip -1 | wc -c
+echo "done $(mono)"

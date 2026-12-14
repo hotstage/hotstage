@@ -18,3 +18,9 @@ rules:
   truthy:
     allowed-values: ["true", "false"]
     check-keys: false
+
+  # cloud-init only reads user-data that starts with "#cloud-config", with no
+  # space after the "#".
+  comments:
+    ignore: |
+      spikes/fast-vms/guest/user-data-build.yaml

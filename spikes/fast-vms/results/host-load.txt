@@ -1,0 +1,270 @@
+== act-trivial-cold 2026-12-14T01:02:58-05:00
+ 01:02:58 up 3 days,  6:57,  1 user,  load average: 1.24, 24.84, 34.79
+               total        used        free      shared  buff/cache   available
+Mem:           64186       19030       18957        1596       28512       45155
+Swap:           8023        8014           9
+== act-trivial-warm 2026-12-14T01:04:11-05:00
+ 01:04:11 up 3 days,  6:58,  1 user,  load average: 1.83, 19.76, 32.23
+               total        used        free      shared  buff/cache   available
+Mem:           64186       19137       18776        1596       28585       45048
+Swap:           8023        8013           9
+== act-trivial-nopull 2026-12-14T01:04:23-05:00
+ 01:04:23 up 3 days,  6:58,  1 user,  load average: 1.85, 19.17, 31.91
+               total        used        free      shared  buff/cache   available
+Mem:           64186       19155       18677        1595       28666       45030
+Swap:           8023        8003          19
+== act-realistic-cold 2026-12-14T01:04:32-05:00
+ 01:04:32 up 3 days,  6:58,  1 user,  load average: 1.87, 18.61, 31.59
+               total        used        free      shared  buff/cache   available
+Mem:           64186       20475       16907        1595       29116       43710
+Swap:           8023        7708         314
+== act-realistic-warm 2026-12-14T01:06:34-05:00
+ 01:06:34 up 3 days,  7:00,  1 user,  load average: 2.73, 13.36, 28.09
+               total        used        free      shared  buff/cache   available
+Mem:           64186       17782       18687        1596       30021       46403
+Swap:           8023        6971        1051
+== act-realistic-nopull 2026-12-14T01:07:05-05:00
+ 01:07:05 up 3 days,  7:01,  1 user,  load average: 2.29, 12.24, 27.25
+               total        used        free      shared  buff/cache   available
+Mem:           64186       17393       18927        1601       30176       46792
+Swap:           8023        6953        1069
+== cold-qemu 2026-12-14T01:07:33-05:00
+ 01:07:33 up 3 days,  7:01,  1 user,  load average: 1.97, 11.21, 26.43
+               total        used        free      shared  buff/cache   available
+Mem:           64186       17411       17959        1598       31122       46774
+Swap:           8023        6953        1070
+== cold-ch 2026-12-14T01:09:16-05:00
+ 01:09:16 up 3 days,  7:03,  1 user,  load average: 1.68, 8.56, 23.85
+               total        used        free      shared  buff/cache   available
+Mem:           64186       17291       17635        1598       31567       46894
+Swap:           8023        6919        1103
+== clone-qemu-A 2026-12-14T01:11:03-05:00
+ 01:11:03 up 3 days,  7:05,  1 user,  load average: 23.84, 12.03, 23.33
+               total        used        free      shared  buff/cache   available
+Mem:           64186       21034        6799        1598       38684       43151
+Swap:           8023        6919        1104
+== clone-qemu-B 2026-12-14T01:11:48-05:00
+ 01:11:48 up 3 days,  7:06,  1 user,  load average: 36.02, 17.51, 24.68
+               total        used        free      shared  buff/cache   available
+Mem:           64186       18328        8452        1599       39739       45857
+Swap:           8023        6917        1105
+== clone-ch-A 2026-12-14T01:12:36-05:00
+ 01:12:36 up 3 days,  7:06,  1 user,  load average: 18.22, 15.58, 23.65
+               total        used        free      shared  buff/cache   available
+Mem:           64186       17172        9542        1599       39804       47013
+Swap:           8023        6917        1105
+== clone-ch-B 2026-12-14T01:13:26-05:00
+ 01:13:26 up 3 days,  7:07,  1 user,  load average: 38.83, 20.35, 24.78
+               total        used        free      shared  buff/cache   available
+Mem:           64186       21794        3853        1595       40983       42391
+Swap:           8023        6917        1105
+== density-qemu 2026-12-14T01:14:18-05:00
+ 01:14:18 up 3 days,  7:08,  1 user,  load average: 63.24, 30.46, 28.02
+               total        used        free      shared  buff/cache   available
+Mem:           64186       21160        3190        1595       42177       43025
+Swap:           8023        6917        1106
+== density-ch 2026-12-14T01:16:28-05:00
+ 01:16:28 up 3 days,  7:10,  1 user,  load average: 73.96, 48.32, 35.07
+               total        used        free      shared  buff/cache   available
+Mem:           64186       17900       12243        1466       36283       46285
+Swap:           8023        7105         917
+== coldmem-qemu 2026-12-14T01:18:39-05:00
+ 01:18:39 up 3 days,  7:12,  1 user,  load average: 21.95, 35.45, 31.95
+               total        used        free      shared  buff/cache   available
+Mem:           64186       19116       14410        1261       32636       45069
+Swap:           8023        7642         380
+== coldmem-ch 2026-12-14T01:19:25-05:00
+ 01:19:25 up 3 days,  7:13,  1 user,  load average: 12.09, 30.95, 30.59
+               total        used        free      shared  buff/cache   available
+Mem:           64186       18142       15415        1260       32599       46043
+Swap:           8023        7640         383
+== uniq-qemu 2026-12-14T01:20:08-05:00
+ 01:20:08 up 3 days,  7:14,  1 user,  load average: 6.60, 26.88, 29.23
+               total        used        free      shared  buff/cache   available
+Mem:           64186       18285       15259        1294       32646       45900
+Swap:           8023        7606         417
+== uniq-ch 2026-12-14T01:21:30-05:00
+ 01:21:30 up 3 days,  7:15,  1 user,  load average: 2.50, 20.74, 26.87
+               total        used        free      shared  buff/cache   available
+Mem:           64186       18297       15021        1294       32870       45888
+Swap:           8023        7605         417
+== state-qemu 2026-12-14T01:22:52-05:00
+ 01:22:52 up 3 days,  7:17,  1 user,  load average: 3.13, 16.53, 24.85
+               total        used        free      shared  buff/cache   available
+Mem:           64186       18873       14340        1294       32971       45312
+Swap:           8023        7605         417
+== state-ch 2026-12-14T01:23:22-05:00
+ 01:23:22 up 3 days,  7:17,  1 user,  load average: 2.88, 15.19, 24.14
+               total        used        free      shared  buff/cache   available
+Mem:           64186       18968       14064        1294       33152       45217
+Swap:           8023        7605         418
+== job-qemu-A 2026-12-14T01:23:54-05:00
+ 01:23:54 up 3 days,  7:18,  1 user,  load average: 3.26, 14.10, 23.49
+               total        used        free      shared  buff/cache   available
+Mem:           64186       19893       13042        1294       33249       44292
+Swap:           8023        7604         418
+== job-ch-A 2026-12-14T01:23:58-05:00
+ 01:23:58 up 3 days,  7:18,  1 user,  load average: 3.08, 13.89, 23.37
+               total        used        free      shared  buff/cache   available
+Mem:           64186       19879       13055        1294       33250       44306
+Swap:           8023        7604         418
+== job-qemu-B 2026-12-14T01:24:02-05:00
+ 01:24:02 up 3 days,  7:18,  1 user,  load average: 3.07, 13.70, 23.26
+               total        used        free      shared  buff/cache   available
+Mem:           64186       19887       13031        1294       33266       44299
+Swap:           8023        7604         418
+== job-ch-B 2026-12-14T01:24:08-05:00
+ 01:24:08 up 3 days,  7:18,  1 user,  load average: 2.91, 13.49, 23.14
+               total        used        free      shared  buff/cache   available
+Mem:           64186       19767       13149        1294       33267       44418
+Swap:           8023        7604         418
+== job-qemu-cold 2026-12-14T01:24:12-05:00
+ 01:24:12 up 3 days,  7:18,  1 user,  load average: 2.92, 13.32, 23.03
+               total        used        free      shared  buff/cache   available
+Mem:           64186       18984       13920        1294       33280       45201
+Swap:           8023        7604         418
+== brecover-qemu 2026-12-14T01:24:23-05:00
+ 01:24:23 up 3 days,  7:18,  1 user,  load average: 3.10, 13.01, 22.83
+               total        used        free      shared  buff/cache   available
+Mem:           64186       18859       14044        1294       33280       45326
+Swap:           8023        7604         418
+== brecover-ch 2026-12-14T01:29:32-05:00
+ 01:29:32 up 3 days,  7:23,  1 user,  load average: 0.45, 4.89, 16.47
+               total        used        free      shared  buff/cache   available
+Mem:           64186       17541       14961        1294       33687       46644
+Swap:           8023        7604         419
+== disk-base 2026-12-14T01:34:42-05:00
+ 01:34:42 up 3 days,  7:28,  1 user,  load average: 1.17, 2.54, 12.15
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15810       15092        1297       35297       48375
+Swap:           8023        7597         425
+== end 2026-12-14T01:34:44-05:00
+ 01:34:44 up 3 days,  7:29,  1 user,  load average: 1.17, 2.54, 12.15
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15850       15045        1297       35303       48335
+Swap:           8023        7597         425
+== clone-qemu-A 2026-12-14T01:35:40-05:00
+ 01:35:40 up 3 days,  7:29,  1 user,  load average: 0.71, 2.19, 11.47
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15875       15010        1297       35310       48310
+Swap:           8023        7597         425
+== clone-qemu-B 2026-12-14T01:36:23-05:00
+ 01:36:23 up 3 days,  7:30,  1 user,  load average: 0.68, 1.97, 10.96
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15863       14981        1296       35350       48322
+Swap:           8023        7597         425
+== clone-ch-A 2026-12-14T01:37:08-05:00
+ 01:37:08 up 3 days,  7:31,  1 user,  load average: 0.84, 1.82, 10.48
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15829       14889        1296       35475       48356
+Swap:           8023        7597         425
+== clone-ch-B 2026-12-14T01:37:50-05:00
+ 01:37:50 up 3 days,  7:32,  1 user,  load average: 1.62, 1.91, 10.14
+               total        used        free      shared  buff/cache   available
+Mem:           64186       16101       14585        1296       35508       48084
+Swap:           8023        7597         426
+== density-qemu 2026-12-14T01:38:36-05:00
+ 01:38:36 up 3 days,  7:32,  1 user,  load average: 1.91, 1.96, 9.73
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15854       14804        1296       35535       48331
+Swap:           8023        7597         426
+== density-ch 2026-12-14T01:40:34-05:00
+ 01:40:34 up 3 days,  7:34,  1 user,  load average: 3.93, 2.48, 8.99
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15803       14617        1294       35772       48382
+Swap:           8023        7596         426
+== coldmem-qemu 2026-12-14T01:42:42-05:00
+ 01:42:42 up 3 days,  7:36,  1 user,  load average: 9.44, 4.42, 8.80
+               total        used        free      shared  buff/cache   available
+Mem:           64186       16053       14718        1295       35426       48132
+Swap:           8023        7596         426
+== coldmem-ch 2026-12-14T01:43:27-05:00
+ 01:43:27 up 3 days,  7:37,  1 user,  load average: 5.19, 4.03, 8.46
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15752       15018        1295       35426       48433
+Swap:           8023        7596         426
+== job-qemu-A 2026-12-14T01:44:10-05:00
+ 01:44:10 up 3 days,  7:38,  1 user,  load average: 3.32, 3.68, 8.16
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15719       15044        1295       35430       48466
+Swap:           8023        7596         426
+== job-ch-A 2026-12-14T01:44:30-05:00
+ 01:44:30 up 3 days,  7:38,  1 user,  load average: 2.52, 3.47, 7.99
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15772       14990        1295       35430       48413
+Swap:           8023        7596         426
+== job-qemu-B 2026-12-14T01:44:49-05:00
+ 01:44:49 up 3 days,  7:39,  1 user,  load average: 2.49, 3.41, 7.87
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15806       14953        1296       35435       48379
+Swap:           8023        7595         427
+== job-ch-B 2026-12-14T01:45:10-05:00
+ 01:45:10 up 3 days,  7:39,  1 user,  load average: 2.20, 3.28, 7.74
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15778       14896        1296       35520       48407
+Swap:           8023        7595         428
+== job-qemu-cold 2026-12-14T01:45:30-05:00
+ 01:45:30 up 3 days,  7:39,  1 user,  load average: 2.26, 3.23, 7.62
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15804       14772        1296       35618       48381
+Swap:           8023        7595         428
+== end 2026-12-14T01:45:56-05:00
+ 01:45:56 up 3 days,  7:40,  1 user,  load average: 1.76, 3.03, 7.44
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15855       14717        1303       35629       48330
+Swap:           8023        7594         428
+== secrets-qemu 2026-12-14T01:46:08-05:00
+ 01:46:08 up 3 days,  7:40,  1 user,  load average: 1.57, 2.93, 7.34
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15945       14623        1297       35628       48240
+Swap:           8023        7594         428
+== secrets-ch 2026-12-14T01:46:09-05:00
+ 01:46:09 up 3 days,  7:40,  1 user,  load average: 1.57, 2.93, 7.34
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15949       14619        1297       35627       48236
+Swap:           8023        7594         428
+== end 2026-12-14T01:46:10-05:00
+ 01:46:10 up 3 days,  7:40,  1 user,  load average: 1.57, 2.93, 7.34
+               total        used        free      shared  buff/cache   available
+Mem:           64186       16031       14537        1297       35627       48154
+Swap:           8023        7594         428
+== disk-base 2026-12-14T01:57:00-05:00
+ 01:57:00 up 3 days,  7:51,  1 user,  load average: 2.50, 2.86, 5.07
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15882       12162        1297       38151       48303
+Swap:           8023        7589         433
+== disk-padded 2026-12-14T01:57:03-05:00
+ 01:57:03 up 3 days,  7:51,  1 user,  load average: 2.38, 2.83, 5.04
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15859       12183        1297       38154       48327
+Swap:           8023        7589         433
+== pagecache 2026-12-14T01:57:07-05:00
+ 01:57:07 up 3 days,  7:51,  1 user,  load average: 2.67, 2.88, 5.05
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15851       12190        1297       38155       48334
+Swap:           8023        7589         433
+== end 2026-12-14T01:57:07-05:00
+ 01:57:07 up 3 days,  7:51,  1 user,  load average: 2.67, 2.88, 5.05
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15844       12194        1297       38158       48341
+Swap:           8023        7589         433
+== pagecache 2026-12-14T01:57:20-05:00
+ 01:57:20 up 3 days,  7:51,  1 user,  load average: 2.33, 2.80, 5.00
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15925       12031        1297       38238       48260
+Swap:           8023        7589         433
+== end 2026-12-14T02:02:22-05:00
+ 02:02:22 up 3 days,  7:56,  1 user,  load average: 0.06, 1.10, 3.64
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15812       18705        1296       31677       48373
+Swap:           8023        7571         451
+== pagecache 2026-12-14T02:02:54-05:00
+ 02:02:54 up 3 days,  7:57,  1 user,  load average: 0.33, 1.07, 3.55
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15886       18611        1296       31697       48299
+Swap:           8023        7571         451
+== end 2026-12-14T02:03:56-05:00
+ 02:03:56 up 3 days,  7:58,  1 user,  load average: 2.89, 1.64, 3.59
+               total        used        free      shared  buff/cache   available
+Mem:           64186       15870       14952        1295       35370       48315
+Swap:           8023        7571         451

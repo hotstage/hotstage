@@ -1,0 +1,17 @@
+# The spike's guest agent. It starts as soon as the virtio console exists,
+# before the network, so the host learns early that the guest is up.
+[Unit]
+Description=Hotstage spike guest agent (virtio console)
+DefaultDependencies=no
+Wants=dev-hvc0.device
+After=dev-hvc0.device
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+ExecStart=/usr/local/sbin/hs-agent
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

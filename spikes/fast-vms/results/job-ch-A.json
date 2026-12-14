@@ -1,0 +1,60 @@
+{
+  "run": "job",
+  "disk_s": 0.114,
+  "agent": 0.158,
+  "restored": null,
+  "hook_steps": "start 7523.07\nclock 7523.08\nrng 7523.11\nmachine-id 7523.11\nhostname 7523.19\nssh-keys 7523.36\ndhcp 7523.38\nneigh 7523.39",
+  "hook_done": 0.537,
+  "jit_sent": 0.537,
+  "listening": 2.862,
+  "ready": 2.862,
+  "runner_name": "hs-clone-ch-A-071256",
+  "runner_id": 200,
+  "run_id": 49229436592,
+  "job_done": 12.422,
+  "dispatch_to_done_s": 9.56,
+  "conclusion": "success",
+  "html_url": "https://github.com/hotstage/vm-fork-spike/actions/runs/49229436592",
+  "jobs": [
+    {
+      "name": "probe",
+      "runner_name": "hs-clone-ch-A-071256",
+      "conclusion": "success",
+      "started_at": "2026-12-14T06:44:37Z",
+      "completed_at": "2026-12-14T06:44:43Z",
+      "steps": [
+        [
+          "Set up job",
+          "success",
+          "2026-12-14T06:44:38Z",
+          "2026-12-14T06:44:38Z"
+        ],
+        [
+          "Identity seen by the job",
+          "success",
+          "2026-12-14T06:44:38Z",
+          "2026-12-14T06:44:38Z"
+        ],
+        [
+          "A container step",
+          "success",
+          "2026-12-14T06:44:38Z",
+          "2026-12-14T06:44:41Z"
+        ],
+        [
+          "Uniqueness probe",
+          "success",
+          "2026-12-14T06:44:41Z",
+          "2026-12-14T06:44:41Z"
+        ],
+        [
+          "Complete job",
+          "success",
+          "2026-12-14T06:44:41Z",
+          "2026-12-14T06:44:41Z"
+        ]
+      ]
+    }
+  ],
+  "runner_log": "\n√ Connected to GitHub\n\nCurrent runner version: '2.339.0'\n2026-12-14 06:44:33Z: Listening for Jobs\n2026-12-14 06:44:37Z: Running job: probe\n2026-12-14 06:44:43Z: Job probe completed with result: Succeeded\n√ Removed .credentials\n√ Removed .runner\nRunner listener exit with 0 return code, stop the service, no retry needed.\nExiting runner..."
+}

@@ -1,0 +1,518 @@
+{
+  "backend": "ch",
+  "template": "/home/tbernier/hotstage-spike/runs/templates/ch-A/snapshot",
+  "rounds": [
+    {
+      "n": 1,
+      "host_before": {
+        "loadavg": [
+          "3.93",
+          "2.48",
+          "8.99"
+        ],
+        "mem_available_mib": 48365,
+        "swap_used_mib": 7597
+      },
+      "wall_s": 4.167,
+      "listening": [
+        2.941
+      ],
+      "agent": [
+        0.164
+      ],
+      "mem_idle": {
+        "per_vm_mib": [
+          {
+            "Rss": 1155,
+            "Pss": 1155,
+            "Shared_Clean": 0,
+            "Shared_Dirty": 0,
+            "Private_Clean": 402,
+            "Private_Dirty": 752,
+            "Anonymous": 752,
+            "Swap": 0
+          }
+        ],
+        "total_mib": {
+          "Rss": 1155,
+          "Pss": 1155,
+          "Shared_Clean": 0,
+          "Shared_Dirty": 0,
+          "Private_Clean": 402,
+          "Private_Dirty": 752,
+          "Anonymous": 752,
+          "Swap": 0
+        },
+        "host": {
+          "loadavg": [
+            "3.41",
+            "2.44",
+            "8.87"
+          ],
+          "mem_available_mib": 47523,
+          "swap_used_mib": 7597
+        },
+        "meminfo_cached_mib": 30133
+      },
+      "workload_s": 17.164,
+      "workload_out": [
+        "start 7300.61\nclone 7303.20\nbuild 7315.46\n200 passed in 0.34s\ntest 7316.94\n32692816\ndone 7317.53"
+      ],
+      "workload_rc": [
+        0
+      ],
+      "mem_after_job": {
+        "per_vm_mib": [
+          {
+            "Rss": 2248,
+            "Pss": 2248,
+            "Shared_Clean": 0,
+            "Shared_Dirty": 0,
+            "Private_Clean": 519,
+            "Private_Dirty": 1728,
+            "Anonymous": 1728,
+            "Swap": 0
+          }
+        ],
+        "total_mib": {
+          "Rss": 2248,
+          "Pss": 2248,
+          "Shared_Clean": 0,
+          "Shared_Dirty": 0,
+          "Private_Clean": 519,
+          "Private_Dirty": 1728,
+          "Anonymous": 1728,
+          "Swap": 0
+        },
+        "host": {
+          "loadavg": [
+            "2.82",
+            "2.39",
+            "8.68"
+          ],
+          "mem_available_mib": 46592,
+          "swap_used_mib": 7597
+        },
+        "meminfo_cached_mib": 30941
+      },
+      "blockstats_after_job": []
+    },
+    {
+      "n": 2,
+      "host_before": {
+        "loadavg": [
+          "2.82",
+          "2.39",
+          "8.68"
+        ],
+        "mem_available_mib": 47617,
+        "swap_used_mib": 7597
+      },
+      "wall_s": 4.554,
+      "listening": [
+        2.966,
+        3.086
+      ],
+      "agent": [
+        0.204,
+        0.151
+      ],
+      "mem_idle": {
+        "per_vm_mib": [
+          {
+            "Rss": 1152,
+            "Pss": 960,
+            "Shared_Clean": 384,
+            "Shared_Dirty": 0,
+            "Private_Clean": 6,
+            "Private_Dirty": 761,
+            "Anonymous": 761,
+            "Swap": 0
+          },
+          {
+            "Rss": 1173,
+            "Pss": 981,
+            "Shared_Clean": 384,
+            "Shared_Dirty": 0,
+            "Private_Clean": 8,
+            "Private_Dirty": 780,
+            "Anonymous": 780,
+            "Swap": 0
+          }
+        ],
+        "total_mib": {
+          "Rss": 2325,
+          "Pss": 1941,
+          "Shared_Clean": 768,
+          "Shared_Dirty": 0,
+          "Private_Clean": 14,
+          "Private_Dirty": 1541,
+          "Anonymous": 1541,
+          "Swap": 0
+        },
+        "host": {
+          "loadavg": [
+            "2.58",
+            "2.35",
+            "8.57"
+          ],
+          "mem_available_mib": 46645,
+          "swap_used_mib": 7597
+        },
+        "meminfo_cached_mib": 30460
+      }
+    },
+    {
+      "n": 4,
+      "host_before": {
+        "loadavg": [
+          "2.58",
+          "2.35",
+          "8.57"
+        ],
+        "mem_available_mib": 48285,
+        "swap_used_mib": 7597
+      },
+      "wall_s": 5.372,
+      "listening": [
+        3.42,
+        3.509,
+        3.559,
+        3.386
+      ],
+      "agent": [
+        0.2,
+        0.215,
+        0.221,
+        0.18
+      ],
+      "mem_idle": {
+        "per_vm_mib": [
+          {
+            "Rss": 1176,
+            "Pss": 880,
+            "Shared_Clean": 401,
+            "Shared_Dirty": 0,
+            "Private_Clean": 1,
+            "Private_Dirty": 774,
+            "Anonymous": 774,
+            "Swap": 0
+          },
+          {
+            "Rss": 1187,
+            "Pss": 896,
+            "Shared_Clean": 390,
+            "Shared_Dirty": 0,
+            "Private_Clean": 2,
+            "Private_Dirty": 794,
+            "Anonymous": 794,
+            "Swap": 0
+          },
+          {
+            "Rss": 1184,
+            "Pss": 893,
+            "Shared_Clean": 391,
+            "Shared_Dirty": 0,
+            "Private_Clean": 1,
+            "Private_Dirty": 792,
+            "Anonymous": 792,
+            "Swap": 0
+          },
+          {
+            "Rss": 1178,
+            "Pss": 881,
+            "Shared_Clean": 401,
+            "Shared_Dirty": 0,
+            "Private_Clean": 1,
+            "Private_Dirty": 775,
+            "Anonymous": 775,
+            "Swap": 0
+          }
+        ],
+        "total_mib": {
+          "Rss": 4725,
+          "Pss": 3550,
+          "Shared_Clean": 1583,
+          "Shared_Dirty": 0,
+          "Private_Clean": 5,
+          "Private_Dirty": 3135,
+          "Anonymous": 3135,
+          "Swap": 0
+        },
+        "host": {
+          "loadavg": [
+            "2.98",
+            "2.45",
+            "8.50"
+          ],
+          "mem_available_mib": 44879,
+          "swap_used_mib": 7597
+        },
+        "meminfo_cached_mib": 31128
+      }
+    },
+    {
+      "n": 8,
+      "host_before": {
+        "loadavg": [
+          "2.98",
+          "2.45",
+          "8.50"
+        ],
+        "mem_available_mib": 48117,
+        "swap_used_mib": 7597
+      },
+      "wall_s": 7.802,
+      "listening": [
+        4.689,
+        5.435,
+        4.779,
+        5.46,
+        4.049,
+        3.912,
+        4.936,
+        5.548
+      ],
+      "agent": [
+        0.181,
+        0.388,
+        0.175,
+        0.47,
+        0.172,
+        0.175,
+        0.203,
+        0.436
+      ],
+      "mem_idle": {
+        "per_vm_mib": [
+          {
+            "Rss": 1138,
+            "Pss": 813,
+            "Shared_Clean": 379,
+            "Shared_Dirty": 0,
+            "Private_Clean": 0,
+            "Private_Dirty": 758,
+            "Anonymous": 758,
+            "Swap": 0
+          },
+          {
+            "Rss": 1156,
+            "Pss": 818,
+            "Shared_Clean": 391,
+            "Shared_Dirty": 0,
+            "Private_Clean": 0,
+            "Private_Dirty": 764,
+            "Anonymous": 764,
+            "Swap": 0
+          },
+          {
+            "Rss": 1165,
+            "Pss": 826,
+            "Shared_Clean": 392,
+            "Shared_Dirty": 0,
+            "Private_Clean": 0,
+            "Private_Dirty": 772,
+            "Anonymous": 772,
+            "Swap": 0
+          },
+          {
+            "Rss": 1230,
+            "Pss": 915,
+            "Shared_Clean": 366,
+            "Shared_Dirty": 0,
+            "Private_Clean": 0,
+            "Private_Dirty": 863,
+            "Anonymous": 863,
+            "Swap": 0
+          },
+          {
+            "Rss": 1138,
+            "Pss": 799,
+            "Shared_Clean": 392,
+            "Shared_Dirty": 0,
+            "Private_Clean": 1,
+            "Private_Dirty": 745,
+            "Anonymous": 745,
+            "Swap": 0
+          },
+          {
+            "Rss": 1158,
+            "Pss": 837,
+            "Shared_Clean": 370,
+            "Shared_Dirty": 0,
+            "Private_Clean": 10,
+            "Private_Dirty": 777,
+            "Anonymous": 777,
+            "Swap": 0
+          },
+          {
+            "Rss": 1303,
+            "Pss": 974,
+            "Shared_Clean": 379,
+            "Shared_Dirty": 0,
+            "Private_Clean": 4,
+            "Private_Dirty": 919,
+            "Anonymous": 919,
+            "Swap": 0
+          },
+          {
+            "Rss": 1229,
+            "Pss": 901,
+            "Shared_Clean": 378,
+            "Shared_Dirty": 0,
+            "Private_Clean": 0,
+            "Private_Dirty": 849,
+            "Anonymous": 849,
+            "Swap": 0
+          }
+        ],
+        "total_mib": {
+          "Rss": 9517,
+          "Pss": 6883,
+          "Shared_Clean": 3047,
+          "Shared_Dirty": 0,
+          "Private_Clean": 15,
+          "Private_Dirty": 6447,
+          "Anonymous": 6447,
+          "Swap": 0
+        },
+        "host": {
+          "loadavg": [
+            "5.14",
+            "2.97",
+            "8.55"
+          ],
+          "mem_available_mib": 41456,
+          "swap_used_mib": 7597
+        },
+        "meminfo_cached_mib": 32743
+      },
+      "workload_s": 26.981,
+      "workload_out": [
+        "start 7376.85\nclone 7378.07\nbuild 7397.22\n200 passed in 0.42s\ntest 7399.42\n32693440\ndone 7400.19",
+        "start 7376.91\nclone 7379.27\nbuild 7400.09\n200 passed in 0.43s\ntest 7402.20\n32693180\ndone 7402.86",
+        "start 7376.78\nclone 7378.86\nbuild 7398.83\n200 passed in 0.47s\ntest 7401.34\n32693343\ndone 7402.04",
+        "start 7376.92\nclone 7380.02\nbuild 7399.38\n200 passed in 0.48s\ntest 7401.71\n32693248\ndone 7402.48",
+        "start 7376.80\nclone 7380.46\nbuild 7400.36\n200 passed in 0.38s\ntest 7402.59\n32693015\ndone 7403.43",
+        "start 7376.84\nclone 7378.41\nbuild 7397.88\n200 passed in 0.42s\ntest 7400.27\n32693405\ndone 7401.10",
+        "start 7376.89\nclone 7378.56\nbuild 7397.02\n200 passed in 0.44s\ntest 7399.47\n32693382\ndone 7400.26",
+        "start 7376.87\nclone 7379.48\nbuild 7398.13\n200 passed in 0.48s\ntest 7400.54\n32693232\ndone 7401.42"
+      ],
+      "workload_rc": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mem_after_job": {
+        "per_vm_mib": [
+          {
+            "Rss": 1920,
+            "Pss": 1494,
+            "Shared_Clean": 490,
+            "Shared_Dirty": 0,
+            "Private_Clean": 1,
+            "Private_Dirty": 1429,
+            "Anonymous": 1429,
+            "Swap": 0
+          },
+          {
+            "Rss": 1726,
+            "Pss": 1287,
+            "Shared_Clean": 506,
+            "Shared_Dirty": 0,
+            "Private_Clean": 2,
+            "Private_Dirty": 1218,
+            "Anonymous": 1218,
+            "Swap": 0
+          },
+          {
+            "Rss": 2024,
+            "Pss": 1584,
+            "Shared_Clean": 506,
+            "Shared_Dirty": 0,
+            "Private_Clean": 0,
+            "Private_Dirty": 1517,
+            "Anonymous": 1516,
+            "Swap": 0
+          },
+          {
+            "Rss": 2164,
+            "Pss": 1741,
+            "Shared_Clean": 486,
+            "Shared_Dirty": 0,
+            "Private_Clean": 2,
+            "Private_Dirty": 1675,
+            "Anonymous": 1675,
+            "Swap": 0
+          },
+          {
+            "Rss": 2007,
+            "Pss": 1569,
+            "Shared_Clean": 504,
+            "Shared_Dirty": 0,
+            "Private_Clean": 1,
+            "Private_Dirty": 1501,
+            "Anonymous": 1501,
+            "Swap": 0
+          },
+          {
+            "Rss": 1933,
+            "Pss": 1508,
+            "Shared_Clean": 487,
+            "Shared_Dirty": 0,
+            "Private_Clean": 2,
+            "Private_Dirty": 1443,
+            "Anonymous": 1442,
+            "Swap": 0
+          },
+          {
+            "Rss": 2090,
+            "Pss": 1658,
+            "Shared_Clean": 497,
+            "Shared_Dirty": 0,
+            "Private_Clean": 7,
+            "Private_Dirty": 1585,
+            "Anonymous": 1585,
+            "Swap": 0
+          },
+          {
+            "Rss": 1813,
+            "Pss": 1375,
+            "Shared_Clean": 505,
+            "Shared_Dirty": 0,
+            "Private_Clean": 1,
+            "Private_Dirty": 1307,
+            "Anonymous": 1307,
+            "Swap": 0
+          }
+        ],
+        "total_mib": {
+          "Rss": 15677,
+          "Pss": 12216,
+          "Shared_Clean": 3981,
+          "Shared_Dirty": 0,
+          "Private_Clean": 16,
+          "Private_Dirty": 11675,
+          "Anonymous": 11673,
+          "Swap": 0
+        },
+        "host": {
+          "loadavg": [
+            "9.44",
+            "4.42",
+            "8.80"
+          ],
+          "mem_available_mib": 36462,
+          "swap_used_mib": 7597
+        },
+        "meminfo_cached_mib": 31818
+      },
+      "blockstats_after_job": []
+    }
+  ]
+}

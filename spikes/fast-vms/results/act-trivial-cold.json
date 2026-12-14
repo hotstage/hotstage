@@ -1,0 +1,145 @@
+{
+  "act": "act version 0.2.99",
+  "image": "sha256:3cfbc471cc378cb246740593a252f4dddb5b02723337275df0939de70c73cd1b 1657796712 catthehacker/ubuntu@sha256:db781e887cc8caf5b0bc42ae9b8101b2a882c8fd1c29070b64d73b3cd5a7fd39",
+  "cold": true,
+  "pull": true,
+  "runs": [
+    {
+      "rc": 0,
+      "first_step": 22.459,
+      "job_end": 22.764,
+      "wall": 22.765,
+      "log_tail": [
+        "  22.658 [trivial/trivial]   | three",
+        "  22.658 [trivial/trivial]   ✅  Success - Main echo three [49.851255ms]",
+        "  22.666 [trivial/trivial] ⭐ Run Complete job",
+        "  22.666 [trivial/trivial] Cleaning up container for job trivial",
+        "  22.764 [trivial/trivial]   ✅  Success - Complete job",
+        "  22.764 [trivial/trivial] 🏁  Job succeeded"
+      ],
+      "log_head": [
+        "   0.005 time=\"2026-12-14T01:03:00-05:00\" level=info msg=\"Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'\"",
+        "   0.033 [trivial/trivial] ⭐ Run Set up job",
+        "   0.033 [trivial/trivial] 🚀  Start image=catthehacker/ubuntu:act-latest",
+        "   0.037 [trivial/trivial]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true",
+        "  22.101 [trivial/trivial]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"host\"",
+        "  22.173 [trivial/trivial]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"host\"",
+        "  22.386 [trivial/trivial]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=",
+        "  22.441 [trivial/trivial]   ✅  Success - Set up job",
+        "  22.459 [trivial/trivial] ⭐ Run Main echo one",
+        "  22.475 [trivial/trivial]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/0] user= workdir=",
+        "  22.511 [trivial/trivial]   | one",
+        "  22.512 [trivial/trivial]   ✅  Success - Main echo one [50.742707ms]"
+      ],
+      "run": 0,
+      "host": {
+        "loadavg": [
+          "1.31",
+          "22.96",
+          "33.90"
+        ],
+        "mem_available_mib": 45003,
+        "swap_used_mib": 8014
+      }
+    },
+    {
+      "rc": 0,
+      "first_step": 23.208,
+      "job_end": 23.511,
+      "wall": 23.513,
+      "log_tail": [
+        "  23.412 [trivial/trivial]   | three",
+        "  23.412 [trivial/trivial]   ✅  Success - Main echo three [50.428642ms]",
+        "  23.419 [trivial/trivial] ⭐ Run Complete job",
+        "  23.419 [trivial/trivial] Cleaning up container for job trivial",
+        "  23.511 [trivial/trivial]   ✅  Success - Complete job",
+        "  23.511 [trivial/trivial] 🏁  Job succeeded"
+      ],
+      "log_head": [
+        "   0.005 time=\"2026-12-14T01:03:23-05:00\" level=info msg=\"Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'\"",
+        "   0.033 [trivial/trivial] ⭐ Run Set up job",
+        "   0.033 [trivial/trivial] 🚀  Start image=catthehacker/ubuntu:act-latest",
+        "   0.037 [trivial/trivial]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true",
+        "  22.849 [trivial/trivial]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"host\"",
+        "  22.922 [trivial/trivial]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"host\"",
+        "  23.133 [trivial/trivial]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=",
+        "  23.191 [trivial/trivial]   ✅  Success - Set up job",
+        "  23.208 [trivial/trivial] ⭐ Run Main echo one",
+        "  23.225 [trivial/trivial]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/0] user= workdir=",
+        "  23.261 [trivial/trivial]   | one",
+        "  23.262 [trivial/trivial]   ✅  Success - Main echo one [51.478146ms]"
+      ],
+      "run": 1,
+      "host": {
+        "loadavg": [
+          "1.71",
+          "21.31",
+          "33.06"
+        ],
+        "mem_available_mib": 44970,
+        "swap_used_mib": 8014
+      }
+    },
+    {
+      "rc": 0,
+      "first_step": 22.687,
+      "job_end": 22.993,
+      "wall": 22.994,
+      "log_tail": [
+        "  22.888 [trivial/trivial]   | three",
+        "  22.888 [trivial/trivial]   ✅  Success - Main echo three [51.579438ms]",
+        "  22.895 [trivial/trivial] ⭐ Run Complete job",
+        "  22.895 [trivial/trivial] Cleaning up container for job trivial",
+        "  22.993 [trivial/trivial]   ✅  Success - Complete job",
+        "  22.993 [trivial/trivial] 🏁  Job succeeded"
+      ],
+      "log_head": [
+        "   0.005 time=\"2026-12-14T01:03:48-05:00\" level=info msg=\"Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'\"",
+        "   0.032 [trivial/trivial] ⭐ Run Set up job",
+        "   0.032 [trivial/trivial] 🚀  Start image=catthehacker/ubuntu:act-latest",
+        "   0.036 [trivial/trivial]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true",
+        "  22.323 [trivial/trivial]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"host\"",
+        "  22.395 [trivial/trivial]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"host\"",
+        "  22.614 [trivial/trivial]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=",
+        "  22.670 [trivial/trivial]   ✅  Success - Set up job",
+        "  22.687 [trivial/trivial] ⭐ Run Main echo one",
+        "  22.704 [trivial/trivial]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/0] user= workdir=",
+        "  22.740 [trivial/trivial]   | one",
+        "  22.740 [trivial/trivial]   ✅  Success - Main echo one [50.922939ms]"
+      ],
+      "run": 2,
+      "host": {
+        "loadavg": [
+          "1.83",
+          "19.76",
+          "32.23"
+        ],
+        "mem_available_mib": 45059,
+        "swap_used_mib": 8014
+      }
+    }
+  ],
+  "summary": {
+    "first_step": {
+      "median": 22.687,
+      "p95": 23.208,
+      "min": 22.459,
+      "max": 23.208,
+      "n": 3
+    },
+    "job_end": {
+      "median": 22.993,
+      "p95": 23.511,
+      "min": 22.764,
+      "max": 23.511,
+      "n": 3
+    },
+    "wall": {
+      "median": 22.994,
+      "p95": 23.513,
+      "min": 22.765,
+      "max": 23.513,
+      "n": 3
+    }
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "runs": [
+    {
+      "run": 0,
+      "disk_s": 0.111,
+      "agent": 0.157,
+      "restored": null,
+      "hook_steps": "start 7081.69\nclock 7081.71\nrng 7081.72\nmachine-id 7081.73\nhostname 7081.81\nssh-keys 7081.92\ndhcp 7081.94\nneigh 7081.95",
+      "hook_done": 0.481,
+      "old_runner": "1",
+      "old_runner_stopped": 1.003,
+      "jit_sent": 1.003,
+      "listening": 3.242,
+      "ready": 3.242,
+      "runner_name": "hs-clone-ch-B-ae1245",
+      "runner_id": 157,
+      "host": {
+        "loadavg": [
+          "1.65",
+          "1.91",
+          "10.10"
+        ],
+        "mem_available_mib": 48245,
+        "swap_used_mib": 7597
+      }
+    },
+    {
+      "run": 1,
+      "disk_s": 0.113,
+      "agent": 0.192,
+      "restored": null,
+      "hook_steps": "start 7086.25\nclock 7086.27\nrng 7086.30\nmachine-id 7086.30\nhostname 7086.39\nssh-keys 7086.61\ndhcp 7086.62\nneigh 7086.63",
+      "hook_done": 0.603,
+      "old_runner": "1",
+      "old_runner_stopped": 1.07,
+      "jit_sent": 1.07,
+      "listening": 3.206,
+      "ready": 3.206,
+      "runner_name": "hs-clone-ch-B-1d35a2",
+      "runner_id": 158,
+      "host": {
+        "loadavg": [
+          "1.92",
+          "1.96",
+          "10.07"
+        ],
+        "mem_available_mib": 48108,
+        "swap_used_mib": 7597
+      }
+    },
+    {
+      "run": 2,
+      "disk_s": 0.112,
+      "agent": 0.198,
+      "restored": null,
+      "hook_steps": "start 7090.71\nclock 7090.73\nrng 7090.76\nmachine-id 7090.76\nhostname 7090.85\nssh-keys 7091.05\ndhcp 7091.06\nneigh 7091.07",
+      "hook_done": 0.58,
+      "old_runner": "1",
+      "old_runner_stopped": 1.062,
+      "jit_sent": 1.062,
+      "listening": 3.012,
+      "ready": 3.012,
+      "runner_name": "hs-clone-ch-B-e64774",
+      "runner_id": 159,
+      "host": {
+        "loadavg": [
+          "2.01",
+          "1.98",
+          "10.03"
+        ],
+        "mem_available_mib": 48163,
+        "swap_used_mib": 7597
+      }
+    },
+    {
+      "run": 3,
+      "disk_s": 0.115,
+      "agent": 0.173,
+      "restored": null,
+      "hook_steps": "start 7095.01\nclock 7095.03\nrng 7095.06\nmachine-id 7095.06\nhostname 7095.15\nssh-keys 7095.26\ndhcp 7095.28\nneigh 7095.28",
+      "hook_done": 0.491,
+      "old_runner": "1",
+      "old_runner_stopped": 0.931,
+      "jit_sent": 0.931,
+      "listening": 2.943,
+      "ready": 2.943,
+      "runner_name": "hs-clone-ch-B-94d273",
+      "runner_id": 160,
+      "host": {
+        "loadavg": [
+          "2.09",
+          "2.00",
+          "9.99"
+        ],
+        "mem_available_mib": 48044,
+        "swap_used_mib": 7597
+      }
+    },
+    {
+      "run": 4,
+      "disk_s": 0.111,
+      "agent": 0.192,
+      "restored": null,
+      "hook_steps": "start 7099.78\nclock 7099.80\nrng 7099.82\nmachine-id 7099.82\nhostname 7099.91\nssh-keys 7100.14\ndhcp 7100.15\nneigh 7100.16",
+      "hook_done": 0.604,
+      "old_runner": "1",
+      "old_runner_stopped": 1.082,
+      "jit_sent": 1.082,
+      "listening": 3.079,
+      "ready": 3.079,
+      "runner_name": "hs-clone-ch-B-7501b3",
+      "runner_id": 161,
+      "host": {
+        "loadavg": [
+          "2.16",
+          "2.01",
+          "9.96"
+        ],
+        "mem_available_mib": 48004,
+        "swap_used_mib": 7597
+      }
+    },
+    {
+      "run": 5,
+      "disk_s": 0.113,
+      "agent": 0.151,
+      "restored": null,
+      "hook_steps": "start 7104.09\nclock 7104.11\nrng 7104.14\nmachine-id 7104.14\nhostname 7104.24\nssh-keys 7104.44\ndhcp 7104.45\nneigh 7104.46",
+      "hook_done": 0.558,
+      "old_runner": "1",
+      "old_runner_stopped": 0.988,
+      "jit_sent": 0.988,
+      "listening": 2.909,
+      "ready": 2.909,
+      "runner_name": "hs-clone-ch-B-11959a",
+      "runner_id": 162,
+      "host": {
+        "loadavg": [
+          "2.07",
+          "2.00",
+          "9.91"
+        ],
+        "mem_available_mib": 48139,
+        "swap_used_mib": 7597
+      }
+    },
+    {
+      "run": 6,
+      "disk_s": 0.113,
+      "agent": 0.191,
+      "restored": null,
+      "hook_steps": "start 7108.56\nclock 7108.57\nrng 7108.60\nmachine-id 7108.61\nhostname 7108.71\nssh-keys 7108.96\ndhcp 7108.97\nneigh 7108.98",
+      "hook_done": 0.657,
+      "old_runner": "1",
+      "old_runner_stopped": 1.1,
+      "jit_sent": 1.1,
+      "listening": 3.255,
+      "ready": 3.255,
+      "runner_name": "hs-clone-ch-B-0f06a0",
+      "runner_id": 163,
+      "host": {
+        "loadavg": [
+          "2.06",
+          "2.00",
+          "9.86"
+        ],
+        "mem_available_mib": 48231,
+        "swap_used_mib": 7597
+      }
+    },
+    {
+      "run": 7,
+      "disk_s": 0.111,
+      "agent": 0.184,
+      "restored": null,
+      "hook_steps": "start 7113.49\nclock 7113.50\nrng 7113.52\nmachine-id 7113.52\nhostname 7113.65\nssh-keys 7113.88\ndhcp 7113.89\nneigh 7113.89",
+      "hook_done": 0.625,
+      "old_runner": "1",
+      "old_runner_stopped": 1.085,
+      "jit_sent": 1.085,
+      "listening": 3.388,
+      "ready": 3.388,
+      "runner_name": "hs-clone-ch-B-0844ea",
+      "runner_id": 164,
+      "host": {
+        "loadavg": [
+          "1.98",
+          "1.98",
+          "9.82"
+        ],
+        "mem_available_mib": 48215,
+        "swap_used_mib": 7597
+      }
+    },
+    {
+      "run": 8,
+      "disk_s": 0.114,
+      "agent": 0.188,
+      "restored": null,
+      "hook_steps": "start 7118.32\nclock 7118.33\nrng 7118.35\nmachine-id 7118.36\nhostname 7118.45\nssh-keys 7118.66\ndhcp 7118.67\nneigh 7118.68",
+      "hook_done": 0.574,
+      "old_runner": "1",
+      "old_runner_stopped": 1.047,
+      "jit_sent": 1.047,
+      "listening": 3.199,
+      "ready": 3.199,
+      "runner_name": "hs-clone-ch-B-bdc29b",
+      "runner_id": 165,
+      "host": {
+        "loadavg": [
+          "1.90",
+          "1.96",
+          "9.77"
+        ],
+        "mem_available_mib": 48083,
+        "swap_used_mib": 7597
+      }
+    },
+    {
+      "run": 9,
+      "disk_s": 0.113,
+      "agent": 0.183,
+      "restored": null,
+      "hook_steps": "start 7123.03\nclock 7123.04\nrng 7123.06\nmachine-id 7123.07\nhostname 7123.16\nssh-keys 7123.50\ndhcp 7123.51\nneigh 7123.52",
+      "hook_done": 0.696,
+      "old_runner": "1",
+      "old_runner_stopped": 1.178,
+      "jit_sent": 1.178,
+      "listening": 3.234,
+      "ready": 3.234,
+      "runner_name": "hs-clone-ch-B-6fa578",
+      "runner_id": 166,
+      "host": {
+        "loadavg": [
+          "1.91",
+          "1.96",
+          "9.73"
+        ],
+        "mem_available_mib": 48270,
+        "swap_used_mib": 7597
+      }
+    }
+  ],
+  "summary": {
+    "disk_s": {
+      "median": 0.113,
+      "p95": 0.115,
+      "min": 0.111,
+      "max": 0.115,
+      "n": 10
+    },
+    "agent": {
+      "median": 0.186,
+      "p95": 0.198,
+      "min": 0.151,
+      "max": 0.198,
+      "n": 10
+    },
+    "hook_done": {
+      "median": 0.591,
+      "p95": 0.696,
+      "min": 0.481,
+      "max": 0.696,
+      "n": 10
+    },
+    "listening": {
+      "median": 3.202,
+      "p95": 3.388,
+      "min": 2.909,
+      "max": 3.388,
+      "n": 10
+    },
+    "ready": {
+      "median": 3.202,
+      "p95": 3.388,
+      "min": 2.909,
+      "max": 3.388,
+      "n": 10
+    }
+  }
+}

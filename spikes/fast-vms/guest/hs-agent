@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# hs-agent: the spike's guest agent. Runs as root from hs-agent.service.
+#
+# It talks to the host over the virtio console /dev/hvc0, which survives
+# snapshot and restore (unlike a network connection). One request per line:
+#   host -> guest:  Q <id> <base64 of a bash command>
+#   guest -> host:  R <id> <exit code> <base64 of combined output>
+#                   E <name> <guest CLOCK_MONOTONIC seconds> [detail]
+# Commands run one at a time. Long-running work is started in the
+# background by the command itself and reports back with E lines.
+set -uo pipefail
+
+port=/dev/hvc0
+
+# Raw mode: no echo, no line editing, so the host reads only replies.
+stty -F "$port" raw -echo -icanon min 1 time 0
+exec 3<"$port"
+
+emit() { hs-emit "$@"; }
+
+mono() { cut -d' ' -f1 /proc/uptime; }
+
+emit "E hello $(mono) boot_id=$(cat /proc/sys/kernel/random/boot_id)"
+
+while IFS= read -r line <&3; do
+  line=${line%$'\r'}
+  [[ $line == Q\ * ]] || continue
+  read -r _ id payload <<<"$line"
+  cmd=$(printf '%s' "$payload" | base64 -d 2>/dev/null) || {
+    emit "R $id 254 $(printf 'bad base64' | base64 -w0)"
+    continue
+  }
+  out=$(bash -c "$cmd" 2>&1 </dev/null)
+  rc=$?
+  emit "R $id $rc $(printf '%s' "$out" | base64 -w0)"
+done

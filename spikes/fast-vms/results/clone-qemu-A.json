@@ -1,0 +1,268 @@
+{
+  "runs": [
+    {
+      "run": 0,
+      "disk_s": 0.112,
+      "agent": 0.097,
+      "restored": 0.048,
+      "hook_steps": "start 10.33\nclock 10.35\nrng 10.36\nmachine-id 10.37\nhostname 10.44\nssh-keys 10.70\ndhcp 10.71\nneigh 10.71",
+      "hook_done": 0.506,
+      "jit_sent": 0.506,
+      "listening": 2.648,
+      "ready": 2.648,
+      "runner_name": "hs-clone-qemu-A-3a4aba",
+      "runner_id": 127,
+      "host": {
+        "loadavg": [
+          "0.73",
+          "2.17",
+          "11.41"
+        ],
+        "mem_available_mib": 48326,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 1,
+      "disk_s": 0.113,
+      "agent": 0.106,
+      "restored": 0.056,
+      "hook_steps": "start 10.33\nclock 10.35\nrng 10.37\nmachine-id 10.37\nhostname 10.44\nssh-keys 10.80\ndhcp 10.81\nneigh 10.82",
+      "hook_done": 0.619,
+      "jit_sent": 0.619,
+      "listening": 2.911,
+      "ready": 2.911,
+      "runner_name": "hs-clone-qemu-A-bac8cd",
+      "runner_id": 128,
+      "host": {
+        "loadavg": [
+          "0.75",
+          "2.15",
+          "11.36"
+        ],
+        "mem_available_mib": 48317,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 2,
+      "disk_s": 0.114,
+      "agent": 0.103,
+      "restored": 0.055,
+      "hook_steps": "start 10.33\nclock 10.34\nrng 10.36\nmachine-id 10.37\nhostname 10.45\nssh-keys 10.64\ndhcp 10.65\nneigh 10.65",
+      "hook_done": 0.456,
+      "jit_sent": 0.456,
+      "listening": 2.799,
+      "ready": 2.799,
+      "runner_name": "hs-clone-qemu-A-2a2cd8",
+      "runner_id": 129,
+      "host": {
+        "loadavg": [
+          "0.77",
+          "2.13",
+          "11.30"
+        ],
+        "mem_available_mib": 48327,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 3,
+      "disk_s": 0.113,
+      "agent": 0.104,
+      "restored": 0.056,
+      "hook_steps": "start 10.33\nclock 10.34\nrng 10.36\nmachine-id 10.37\nhostname 10.44\nssh-keys 10.60\ndhcp 10.62\nneigh 10.62",
+      "hook_done": 0.424,
+      "jit_sent": 0.424,
+      "listening": 2.655,
+      "ready": 2.655,
+      "runner_name": "hs-clone-qemu-A-f4ee1b",
+      "runner_id": 130,
+      "host": {
+        "loadavg": [
+          "0.71",
+          "2.09",
+          "11.24"
+        ],
+        "mem_available_mib": 48347,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 4,
+      "disk_s": 0.114,
+      "agent": 0.104,
+      "restored": 0.057,
+      "hook_steps": "start 10.33\nclock 10.34\nrng 10.36\nmachine-id 10.36\nhostname 10.45\nssh-keys 10.83\ndhcp 10.84\nneigh 10.84",
+      "hook_done": 0.646,
+      "jit_sent": 0.646,
+      "listening": 2.959,
+      "ready": 2.959,
+      "runner_name": "hs-clone-qemu-A-2f7e7c",
+      "runner_id": 131,
+      "host": {
+        "loadavg": [
+          "0.65",
+          "2.06",
+          "11.18"
+        ],
+        "mem_available_mib": 48289,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 5,
+      "disk_s": 0.114,
+      "agent": 0.106,
+      "restored": 0.056,
+      "hook_steps": "start 10.33\nclock 10.34\nrng 10.36\nmachine-id 10.37\nhostname 10.44\nssh-keys 10.57\ndhcp 10.58\nneigh 10.59",
+      "hook_done": 0.391,
+      "jit_sent": 0.391,
+      "listening": 2.498,
+      "ready": 2.498,
+      "runner_name": "hs-clone-qemu-A-c5d3b9",
+      "runner_id": 132,
+      "host": {
+        "loadavg": [
+          "0.68",
+          "2.04",
+          "11.13"
+        ],
+        "mem_available_mib": 48322,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 6,
+      "disk_s": 0.115,
+      "agent": 0.104,
+      "restored": 0.057,
+      "hook_steps": "start 10.33\nclock 10.34\nrng 10.36\nmachine-id 10.36\nhostname 10.44\nssh-keys 10.64\ndhcp 10.66\nneigh 10.66",
+      "hook_done": 0.465,
+      "jit_sent": 0.465,
+      "listening": 2.578,
+      "ready": 2.578,
+      "runner_name": "hs-clone-qemu-A-8a2496",
+      "runner_id": 133,
+      "host": {
+        "loadavg": [
+          "0.68",
+          "2.04",
+          "11.13"
+        ],
+        "mem_available_mib": 48330,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 7,
+      "disk_s": 0.114,
+      "agent": 0.11,
+      "restored": 0.056,
+      "hook_steps": "start 10.33\nclock 10.35\nrng 10.37\nmachine-id 10.37\nhostname 10.44\nssh-keys 10.59\ndhcp 10.60\nneigh 10.61",
+      "hook_done": 0.408,
+      "jit_sent": 0.408,
+      "listening": 2.627,
+      "ready": 2.627,
+      "runner_name": "hs-clone-qemu-A-1542c1",
+      "runner_id": 134,
+      "host": {
+        "loadavg": [
+          "0.63",
+          "2.01",
+          "11.07"
+        ],
+        "mem_available_mib": 48330,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 8,
+      "disk_s": 0.112,
+      "agent": 0.093,
+      "restored": 0.047,
+      "hook_steps": "start 10.33\nclock 10.34\nrng 10.36\nmachine-id 10.36\nhostname 10.43\nssh-keys 10.87\ndhcp 10.88\nneigh 10.89",
+      "hook_done": 0.68,
+      "jit_sent": 0.68,
+      "listening": 2.774,
+      "ready": 2.774,
+      "runner_name": "hs-clone-qemu-A-2819da",
+      "runner_id": 135,
+      "host": {
+        "loadavg": [
+          "0.66",
+          "1.99",
+          "11.01"
+        ],
+        "mem_available_mib": 48346,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 9,
+      "disk_s": 0.113,
+      "agent": 0.098,
+      "restored": 0.054,
+      "hook_steps": "start 10.32\nclock 10.34\nrng 10.35\nmachine-id 10.36\nhostname 10.43\nssh-keys 10.54\ndhcp 10.55\nneigh 10.55",
+      "hook_done": 0.352,
+      "jit_sent": 0.352,
+      "listening": 2.527,
+      "ready": 2.527,
+      "runner_name": "hs-clone-qemu-A-ee8706",
+      "runner_id": 136,
+      "host": {
+        "loadavg": [
+          "0.68",
+          "1.97",
+          "10.96"
+        ],
+        "mem_available_mib": 48322,
+        "swap_used_mib": 7598
+      }
+    }
+  ],
+  "summary": {
+    "disk_s": {
+      "median": 0.114,
+      "p95": 0.115,
+      "min": 0.112,
+      "max": 0.115,
+      "n": 10
+    },
+    "restored": {
+      "median": 0.056,
+      "p95": 0.057,
+      "min": 0.047,
+      "max": 0.057,
+      "n": 10
+    },
+    "agent": {
+      "median": 0.104,
+      "p95": 0.11,
+      "min": 0.093,
+      "max": 0.11,
+      "n": 10
+    },
+    "hook_done": {
+      "median": 0.461,
+      "p95": 0.68,
+      "min": 0.352,
+      "max": 0.68,
+      "n": 10
+    },
+    "listening": {
+      "median": 2.651,
+      "p95": 2.959,
+      "min": 2.498,
+      "max": 2.959,
+      "n": 10
+    },
+    "ready": {
+      "median": 2.651,
+      "p95": 2.959,
+      "min": 2.498,
+      "max": 2.959,
+      "n": 10
+    }
+  }
+}

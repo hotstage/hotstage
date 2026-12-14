@@ -1,0 +1,241 @@
+{
+  "runs": [
+    {
+      "run": 0,
+      "disk_s": 0.133,
+      "agent": 0.167,
+      "restored": null,
+      "hook_steps": "start 5609.79\nclock 5609.80\nrng 5609.82\nmachine-id 5609.83\nhostname 5609.91\nssh-keys 5610.05\ndhcp 5610.07\nneigh 5610.07",
+      "hook_done": 0.508,
+      "jit_sent": 0.508,
+      "listening": 2.656,
+      "ready": 2.656,
+      "host": {
+        "loadavg": [
+          "18.22",
+          "15.58",
+          "23.65"
+        ],
+        "mem_available_mib": 46928,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 1,
+      "disk_s": 0.112,
+      "agent": 0.166,
+      "restored": null,
+      "hook_steps": "start 5613.76\nclock 5613.78\nrng 5613.80\nmachine-id 5613.81\nhostname 5613.89\nssh-keys 5614.08\ndhcp 5614.09\nneigh 5614.10",
+      "hook_done": 0.535,
+      "jit_sent": 0.535,
+      "listening": 2.778,
+      "ready": 2.778,
+      "host": {
+        "loadavg": [
+          "16.76",
+          "15.32",
+          "23.53"
+        ],
+        "mem_available_mib": 46931,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 2,
+      "disk_s": 0.11,
+      "agent": 0.153,
+      "restored": null,
+      "hook_steps": "start 5617.93\nclock 5617.95\nrng 5617.97\nmachine-id 5617.98\nhostname 5618.06\nssh-keys 5618.29\ndhcp 5618.30\nneigh 5618.31",
+      "hook_done": 0.577,
+      "jit_sent": 0.577,
+      "listening": 2.768,
+      "ready": 2.768,
+      "host": {
+        "loadavg": [
+          "15.66",
+          "15.11",
+          "23.42"
+        ],
+        "mem_available_mib": 47020,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 3,
+      "disk_s": 0.11,
+      "agent": 0.159,
+      "restored": null,
+      "hook_steps": "start 5621.93\nclock 5621.94\nrng 5621.96\nmachine-id 5621.97\nhostname 5622.04\nssh-keys 5622.26\ndhcp 5622.27\nneigh 5622.27",
+      "hook_done": 0.537,
+      "jit_sent": 0.537,
+      "listening": 2.722,
+      "ready": 2.722,
+      "host": {
+        "loadavg": [
+          "14.48",
+          "14.88",
+          "23.29"
+        ],
+        "mem_available_mib": 47064,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 4,
+      "disk_s": 0.114,
+      "agent": 0.193,
+      "restored": null,
+      "hook_steps": "start 5626.20\nclock 5626.22\nrng 5626.25\nmachine-id 5626.25\nhostname 5626.35\nssh-keys 5626.48\ndhcp 5626.49\nneigh 5626.50",
+      "hook_done": 0.527,
+      "jit_sent": 0.527,
+      "listening": 2.813,
+      "ready": 2.813,
+      "host": {
+        "loadavg": [
+          "13.40",
+          "14.65",
+          "23.17"
+        ],
+        "mem_available_mib": 47027,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 5,
+      "disk_s": 0.125,
+      "agent": 0.196,
+      "restored": null,
+      "hook_steps": "start 5630.36\nclock 5630.38\nrng 5630.40\nmachine-id 5630.41\nhostname 5630.49\nssh-keys 5630.81\ndhcp 5630.82\nneigh 5630.83",
+      "hook_done": 0.704,
+      "jit_sent": 0.704,
+      "listening": 2.949,
+      "ready": 2.949,
+      "host": {
+        "loadavg": [
+          "13.85",
+          "14.72",
+          "23.15"
+        ],
+        "mem_available_mib": 45606,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 6,
+      "disk_s": 0.124,
+      "agent": 0.186,
+      "restored": null,
+      "hook_steps": "start 5634.68\nclock 5634.69\nrng 5634.72\nmachine-id 5634.73\nhostname 5634.82\nssh-keys 5635.04\ndhcp 5635.05\nneigh 5635.07",
+      "hook_done": 0.633,
+      "jit_sent": 0.633,
+      "listening": 3.128,
+      "ready": 3.128,
+      "host": {
+        "loadavg": [
+          "13.85",
+          "14.72",
+          "23.15"
+        ],
+        "mem_available_mib": 45940,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 7,
+      "disk_s": 0.127,
+      "agent": 0.207,
+      "restored": null,
+      "hook_steps": "start 5639.17\nclock 5639.18\nrng 5639.21\nmachine-id 5639.22\nhostname 5639.32\nssh-keys 5639.63\ndhcp 5639.65\nneigh 5639.65",
+      "hook_done": 0.735,
+      "jit_sent": 0.735,
+      "listening": 3.236,
+      "ready": 3.236,
+      "host": {
+        "loadavg": [
+          "13.06",
+          "14.54",
+          "23.05"
+        ],
+        "mem_available_mib": 43632,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 8,
+      "disk_s": 0.162,
+      "agent": 0.641,
+      "restored": null,
+      "hook_steps": "start 5644.62\nclock 5644.64\nrng 5644.67\nmachine-id 5644.68\nhostname 5644.79\nssh-keys 5645.12\ndhcp 5645.15\nneigh 5645.16",
+      "hook_done": 1.222,
+      "jit_sent": 1.222,
+      "listening": 8.699,
+      "ready": 8.699,
+      "host": {
+        "loadavg": [
+          "33.94",
+          "19.09",
+          "24.40"
+        ],
+        "mem_available_mib": 41429,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 9,
+      "disk_s": 0.161,
+      "agent": 0.274,
+      "restored": null,
+      "hook_steps": "start 5654.73\nclock 5654.75\nrng 5654.78\nmachine-id 5654.78\nhostname 5654.90\nssh-keys 5655.04\ndhcp 5655.06\nneigh 5655.06",
+      "hook_done": 0.664,
+      "jit_sent": 0.664,
+      "listening": 3.203,
+      "ready": 3.203,
+      "host": {
+        "loadavg": [
+          "38.83",
+          "20.35",
+          "24.78"
+        ],
+        "mem_available_mib": 42189,
+        "swap_used_mib": 6918
+      }
+    }
+  ],
+  "summary": {
+    "disk_s": {
+      "median": 0.124,
+      "p95": 0.162,
+      "min": 0.11,
+      "max": 0.162,
+      "n": 10
+    },
+    "agent": {
+      "median": 0.19,
+      "p95": 0.641,
+      "min": 0.153,
+      "max": 0.641,
+      "n": 10
+    },
+    "hook_done": {
+      "median": 0.605,
+      "p95": 1.222,
+      "min": 0.508,
+      "max": 1.222,
+      "n": 10
+    },
+    "listening": {
+      "median": 2.881,
+      "p95": 8.699,
+      "min": 2.656,
+      "max": 8.699,
+      "n": 10
+    },
+    "ready": {
+      "median": 2.881,
+      "p95": 8.699,
+      "min": 2.656,
+      "max": 8.699,
+      "n": 10
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "template_runner": "hs-tpl-qemu-B-5a0e0c",
+  "clones": [
+    {
+      "clone": 0,
+      "runner_alive": "1909 /home/runner/actions-runner/bin/Runner.Listener run --jitconfig RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "stdout": "\n√ Connected to GitHub\n\nCurrent runner version: '2.339.0'\n2026-12-14 04:39:01Z: Listening for Jobs\n\n√ Connected to GitHub",
+      "diag_tail": "[2026-12-14 06:26:03Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:26:03Z INFO GitHubActionsService] AAD Correlation ID for this token request: Unknown\n[2026-12-14 06:26:03Z ERR  GitHubActionsService] GET request to https://broker.actions.githubusercontent.com/message?sessionId=525218df-8303-4583-b586-89d8d8e67a35&status=Online&runnerVersion=2.339.0&os=Linux&architecture=X64&disableUpdate=true failed. HTTP Status: BadRequest\n[2026-12-14 06:26:03Z ERR  BrokerMessageListener] Catch exception during get next message.\n[2026-12-14 06:26:03Z ERR  BrokerMessageListener] GitHub.DistributedTask.WebApi.TaskAgentSessionExpiredException: Runner session is invalid\n   at GitHub.Actions.RunService.WebApi.BrokerHttpClient.GetRunnerMessageAsync(Nullable`1 sessionId, String runnerVersion, Nullable`1 status, String os, String architecture, Nullable`1 disableUpdate, CancellationToken cancellationToken)\n   at GitHub.Runner.Common.BrokerServer.<>c__DisplayClass9_0.<<GetRunnerMessageAsync>b__0>d.MoveNext()\n--- End of stack trace from previous location ---\n   at GitHub.Runner.Common.RunnerService.RetryRequest[T](Func`1 func, CancellationToken cancellationToken, Int32 maxAttempts, Func`2 shouldRetry)\n   at GitHub.Runner.Listener.BrokerMessageListener.GetNextMessageAsync(CancellationToken token)\n[2026-12-14 06:26:03Z INFO BrokerMessageListener] Using provided settings\n[2026-12-14 06:26:03Z INFO BrokerMessageListener] {\n  \"AgentId\": 9,\n  \"AgentName\": \"hs-tpl-qemu-B-5a0e0c\",\n  \"PoolId\": 1,\n  \"DisableUpdate\": true,\n  \"Ephemeral\": true,\n  \"ServerUrl\": \"https://pipelinesghubeus2.actions.githubusercontent.com/RNhT3GRtGmYQkotOq32rhscpLpMBPzV9IkrHsVu1T95qZyemPJ/\",\n  \"GitHubUrl\": \"https://github.com/hotstage/vm-fork-spike\",\n  \"WorkFolder\": \"_work\",\n  \"UseV2Flow\": true,\n  \"ServerUrlV2\": \"https://broker.actions.githubusercontent.com/\"\n}\n[2026-12-14 06:26:03Z INFO BrokerMessageListener] Loading Credentials\n[2026-12-14 06:26:03Z INFO ConfigurationStore] HasCredentials()\n[2026-12-14 06:26:03Z INFO ConfigurationStore] stored True\n[2026-12-14 06:26:03Z INFO CredentialManager] GetCredentialProvider\n[2026-12-14 06:26:03Z INFO CredentialManager] Creating type OAuth\n[2026-12-14 06:26:03Z INFO CredentialManager] Creating credential type: OAuth\n[2026-12-14 06:26:03Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:26:03Z INFO BrokerMessageListener] Attempt to create session.\n[2026-12-14 06:26:03Z INFO BrokerMessageListener] Connecting to the Broker Server...\n[2026-12-14 06:26:03Z INFO ConfigurationStore] HasCredentials()\n[2026-12-14 06:26:03Z INFO ConfigurationStore] stored True\n[2026-12-14 06:26:03Z INFO CredentialManager] GetCredentialProvider\n[2026-12-14 06:26:03Z INFO CredentialManager] Creating type OAuth\n[2026-12-14 06:26:03Z INFO CredentialManager] Creating credential type: OAuth\n[2026-12-14 06:26:03Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:26:03Z INFO BrokerMessageListener] VssConnection created\n[2026-12-14 06:26:03Z INFO BrokerMessageListener] Connecting to the Runner server...\n[2026-12-14 06:26:03Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:26:03Z INFO RunnerServer] Establish connection with 100 seconds timeout.\n[2026-12-14 06:26:03Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:26:03Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:26:03Z INFO RunnerServer] Establish connection with 60 seconds timeout.\n[2026-12-14 06:26:03Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:26:03Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:26:03Z INFO RunnerServer] Establish connection with 60 seconds timeout.\n[2026-12-14 06:26:03Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:26:03Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:26:03Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:26:03Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:26:05Z INFO BrokerMessageListener] VssConnection created\n[2026-12-14 06:26:05Z INFO Terminal] WRITE LINE: \n[2026-12-14 06:26:05Z INFO Terminal] WRITE LINE: \n[2026-12-14 06:26:05Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:26:05Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:26:05Z INFO GitHubActionsService] AAD Correlation ID for this token request: Unknown\n[2026-12-14 06:26:05Z INFO BrokerMessageListener] Session created.\n[2026-12-14 06:26:05Z INFO BrokerMessageListener] TaskAgentSessionExpiredException received, recovered by recreate session.",
+      "events": []
+    },
+    {
+      "clone": 1,
+      "runner_alive": "1909 /home/runner/actions-runner/bin/Runner.Listener run --jitconfig RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "stdout": "\n√ Connected to GitHub\n\nCurrent runner version: '2.339.0'\n2026-12-14 04:39:01Z: Listening for Jobs\n\n√ Connected to GitHub\n\nA session for this runner already exists.\n2026-12-14 06:26:12Z: Runner connect error: Error: Conflict. Retrying until reconnected.\n\n√ Connected to GitHub\n\nA session for this runner already exists.\n\n√ Connected to GitHub\n\nA session for this runner already exists.\n\n√ Connected to GitHub\n\nA session for this runner already exists.\n\n√ Connected to GitHub\n\nA session for this runner already exists.\n\n√ Connected to GitHub\n\nA session for this runner already exists.\n\n√ Connected to GitHub\n\nA session for this runner already exists.",
+      "diag_tail": "[2026-12-14 06:28:48Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:28:48Z INFO RunnerServer] Establish connection with 60 seconds timeout.\n[2026-12-14 06:28:48Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:28:48Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:28:48Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:28:48Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:28:49Z INFO BrokerMessageListener] VssConnection created\n[2026-12-14 06:28:49Z INFO Terminal] WRITE LINE: \n[2026-12-14 06:28:49Z INFO Terminal] WRITE LINE: \n[2026-12-14 06:28:49Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:28:49Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:28:49Z INFO GitHubActionsService] AAD Correlation ID for this token request: Unknown\n[2026-12-14 06:28:49Z ERR  GitHubActionsService] POST request to https://broker.actions.githubusercontent.com/session failed. HTTP Status: Conflict\n[2026-12-14 06:28:49Z ERR  BrokerMessageListener] Catch exception during create session.\n[2026-12-14 06:28:49Z ERR  BrokerMessageListener] GitHub.DistributedTask.WebApi.TaskAgentSessionConflictException: Error: Conflict\n   at GitHub.Actions.RunService.WebApi.BrokerHttpClient.CreateSessionAsync(TaskAgentSession session, CancellationToken cancellationToken)\n   at GitHub.Runner.Common.BrokerServer.CreateSessionAsync(TaskAgentSession session, CancellationToken cancellationToken)\n   at GitHub.Runner.Listener.BrokerMessageListener.CreateSessionAsync(CancellationToken token)\n[2026-12-14 06:28:49Z INFO BrokerMessageListener] The session for this runner already exists.\n[2026-12-14 06:28:49Z ERR  Terminal] WRITE ERROR: A session for this runner already exists.\n[2026-12-14 06:28:49Z INFO BrokerMessageListener] The session conflict exception haven't reached retry limit.\n[2026-12-14 06:28:49Z INFO BrokerMessageListener] Sleeping for 30 seconds before retrying.\n[2026-12-14 06:29:19Z INFO BrokerMessageListener] Attempt to create session.\n[2026-12-14 06:29:19Z INFO BrokerMessageListener] Connecting to the Broker Server...\n[2026-12-14 06:29:19Z INFO ConfigurationStore] HasCredentials()\n[2026-12-14 06:29:19Z INFO ConfigurationStore] stored True\n[2026-12-14 06:29:19Z INFO CredentialManager] GetCredentialProvider\n[2026-12-14 06:29:19Z INFO CredentialManager] Creating type OAuth\n[2026-12-14 06:29:19Z INFO CredentialManager] Creating credential type: OAuth\n[2026-12-14 06:29:19Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:29:19Z INFO BrokerMessageListener] VssConnection created\n[2026-12-14 06:29:19Z INFO BrokerMessageListener] Connecting to the Runner server...\n[2026-12-14 06:29:19Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:29:19Z INFO RunnerServer] Establish connection with 100 seconds timeout.\n[2026-12-14 06:29:19Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:29:19Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:29:19Z INFO RunnerServer] Establish connection with 60 seconds timeout.\n[2026-12-14 06:29:19Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:29:19Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:29:19Z INFO RunnerServer] Establish connection with 60 seconds timeout.\n[2026-12-14 06:29:19Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:29:19Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:29:19Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:29:19Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:29:20Z INFO BrokerMessageListener] VssConnection created\n[2026-12-14 06:29:20Z INFO Terminal] WRITE LINE: \n[2026-12-14 06:29:20Z INFO Terminal] WRITE LINE: \n[2026-12-14 06:29:20Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:29:20Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:29:20Z INFO GitHubActionsService] AAD Correlation ID for this token request: Unknown\n[2026-12-14 06:29:20Z ERR  GitHubActionsService] POST request to https://broker.actions.githubusercontent.com/session failed. HTTP Status: Conflict\n[2026-12-14 06:29:20Z ERR  BrokerMessageListener] Catch exception during create session.\n[2026-12-14 06:29:20Z ERR  BrokerMessageListener] GitHub.DistributedTask.WebApi.TaskAgentSessionConflictException: Error: Conflict\n   at GitHub.Actions.RunService.WebApi.BrokerHttpClient.CreateSessionAsync(TaskAgentSession session, CancellationToken cancellationToken)\n   at GitHub.Runner.Common.BrokerServer.CreateSessionAsync(TaskAgentSession session, CancellationToken cancellationToken)\n   at GitHub.Runner.Listener.BrokerMessageListener.CreateSessionAsync(CancellationToken token)\n[2026-12-14 06:29:20Z INFO BrokerMessageListener] The session for this runner already exists.\n[2026-12-14 06:29:20Z ERR  Terminal] WRITE ERROR: A session for this runner already exists.\n[2026-12-14 06:29:20Z INFO BrokerMessageListener] The session conflict exception haven't reached retry limit.\n[2026-12-14 06:29:20Z INFO BrokerMessageListener] Sleeping for 30 seconds before retrying.",
+      "events": []
+    }
+  ],
+  "github": [
+    {
+      "t": 0.4,
+      "runner": [
+        [
+          "offline",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 15.9,
+      "runner": [
+        [
+          "offline",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 31.2,
+      "runner": [
+        [
+          "offline",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 46.6,
+      "runner": [
+        [
+          "offline",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 62.0,
+      "runner": [
+        [
+          "offline",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 77.5,
+      "runner": [
+        [
+          "offline",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 92.9,
+      "runner": [
+        [
+          "offline",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 108.4,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 123.8,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 139.2,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 154.6,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 170.0,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 185.3,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 200.7,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 216.1,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 231.5,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 246.9,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 262.2,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 277.6,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 293.0,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    }
+  ]
+}
