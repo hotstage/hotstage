@@ -21,8 +21,7 @@ import re
 import sys
 
 from common import (DATA, REPO, GhError, cache_dir, gh_api, graphql,
-                    load_config, load_json, names, pool_map, read_csv, sha1,
-                    unhash)
+                    load_config, load_json, names, pool_map, read_csv, sha1)
 
 ENTRIES = REPO / "corpus" / "entries"
 MARKER = "Corpus v1 harvest (P0-11)"
@@ -155,10 +154,10 @@ def main():
     harvested = config["harvested"]
     details = load_json(cache_dir() / "screen.json", {})
     reviews = {(f"{r['repo_id']}:{r['workflow']}", r["variant"]): r
-                for r in unhash(read_csv(DATA / "review.csv"), details)}
+                for r in read_csv(DATA / "review.csv")}
     from choose import apply_review
     items = []
-    for sel in unhash(read_csv(DATA / "selection.csv"), details):
+    for sel in read_csv(DATA / "selection.csv"):
         if sel["reviewed"] != "yes":
             continue
         key = f"{sel['repo_id']}:{sel['workflow']}"

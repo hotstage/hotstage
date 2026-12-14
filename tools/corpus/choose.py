@@ -24,7 +24,7 @@ import sys
 from collections import Counter
 
 from common import (DATA, cache_dir, load_config, load_json, names, read_csv,
-                    unhash, write_csv)
+                    write_csv)
 
 SELECTION_FIELDS = ["rank", "repo_id", "workflow", "variant", "entry_id",
                     "reviewed", "os", "arm64", "star_band", "language",
@@ -231,7 +231,7 @@ def main():
     args = parser.parse_args()
     config = load_config()
     details = load_json(cache_dir() / "screen.json", {})
-    reviews = unhash(read_csv(DATA / "review.csv"), details)
+    reviews = read_csv(DATA / "review.csv")
     pool = candidates(details, reviews)
     chosen, counts = select(pool, config, config["entries"])
     rows = [{"rank": i + 1, "repo_id": c["detail"]["repo_id"],

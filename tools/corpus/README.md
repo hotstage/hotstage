@@ -93,10 +93,6 @@ Two rules keep unread workflows that would almost certainly be excluded out of t
 
 A workflow that a reader includes stays in the pool, but the greedy selection can still pass it over when the other entries already cover what it brings.
 
-## Withheld names
-
-Some workflow paths, and some action names in the flags, name products that this project keeps out of its files. Every CSV file the scripts write replaces such a path, or such an action name, with `sha1:` and the first 12 hexadecimal digits of its SHA-1 hash. The patterns are in a local list, one regular expression a line, read from `HOTSTAGE_CORPUS_WITHHOLD` or `~/.config/hotstage-corpus/withhold.txt`, and kept outside the repository. Without the list, nothing is withheld. The scripts that read `review.csv` and `selection.csv` match a hash back to the path from the screening cache.
-
 ## Licences
 
 `entries.py` reads the licence GitHub detects at the pinned commit, with `?ref=`. For a ref, GitHub often doesn't run its detection, and answers `NOASSERTION`. In that case, if the licence file at the commit is the same blob as on the default branch, the licence detected on the default branch applies, since the text is the same. Otherwise the workflow is left out.
