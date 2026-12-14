@@ -46,7 +46,7 @@ Some things can't be done locally. Hotstage states them openly, along with what 
 | Limit | What Hotstage will do instead |
 | --- | --- |
 | Tokens signed by GitHub's OIDC issuer can't be minted offline. | A local OIDC issuer for development cloud accounts, and hybrid mode for real tokens. |
-| macOS jobs need Apple hardware, and Apple's licence allows at most two macOS guests per Mac. | Run macOS guests on Macs, with a scheduler that queues jobs beyond two, and a remote executor so other machines can use a Mac on the network. |
+| macOS jobs need Apple hardware, and Apple's licence allows at most two macOS guests per Mac. | Run macOS guests on Mac computers, with a scheduler that queues jobs beyond two, and a remote executor so other machines can use a Mac on the network. |
 | Windows images can't be redistributed. | A local image builder that works from installation media the user supplies. |
 | Identical behaviour to GitHub can't be proven. GitHub's orchestration is closed and changes without notice. | Measured parity, nightly drift detection, and a fidelity report on every run. |
 
