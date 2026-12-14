@@ -142,6 +142,8 @@ The runner name is therefore only available from the job object, as R05 found, a
 
 `GET /organizations/hotstage-reference/settings/billing/usage?year=2026&month=12` ([Billing usage](https://docs.github.com/en/rest/billing/usage)) returned 200 with `{"usageItems":[]}` a minute after the runs: no usage of any kind recorded. A minute may be too soon for the runs to appear, so the organisation's billing page should be checked again.
 
+About an hour after the smoke runs, the organisation's billing page listed the runs: 2 minutes each of Linux, Windows and macOS, $0.156 gross, fully discounted, so $0.00 net. As expected for standard runners in public repositories, the minutes are listed but cost nothing.
+
 ## Still to do by hand
 
 These need the owner, in the browser:
