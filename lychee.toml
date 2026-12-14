@@ -35,9 +35,6 @@ exclude = [
   # Placeholders in the parity gap issue form
   # (.github/ISSUE_TEMPLATE/parity_gap.yml), showing the shape of a link.
   '^https://github\.com/owner/repo/',
-  # README.md links to TRADEMARKS.md, which a separate pull request adds
-  # (unit P0-18). Remove this exclusion in that pull request.
-  '^file://.*/TRADEMARKS\.md$',
 ]
 
 # Links to files on this repository's main branch are not excluded: CI

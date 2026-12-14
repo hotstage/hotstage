@@ -152,6 +152,7 @@ These changes need an RFC (request for comments):
 - changes to the licence;
 - changes to governance, including this document and the [code of conduct](CODE_OF_CONDUCT.md);
 - changes to the [security policy](SECURITY.md);
+- changes to the [trademark policy](TRADEMARKS.md);
 - adding or changing telemetry (the charter requires an RFC for it); and
 - adding a major dependency: one that the project could not easily replace, or that changes how Hotstage is built, licensed or distributed.
 
