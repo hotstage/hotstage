@@ -25,11 +25,12 @@ Each item names the assumption, where the specification relies on it, and what t
 | 15 | How to give an entry a pull request base branch other than the default, a title, a body and labels: the payload fixture format | [pull_request](runs.md#pull_request) | Add fields to the entry format |
 | 16 | The dispatch endpoint returns the new run's id (`workflow_run_id`) with status 200, without any extra request parameter, as its documentation says on 2026-12-13 | [workflow_dispatch](runs.md#workflow_dispatch) | Find the run by listing the workflow's runs, as for push |
 | 17 | Whether GitHub lists a matrix job that is skipped (by its condition, or because a job it needs failed) as one unexpanded job, and with what name | [Job](units-and-signals.md#job) | The fallback key covers either case; Hotstage must list the job the way GitHub does |
-| 18 | Whether the upstream histories can be pushed to the reference organisation as they are (size, large files, Git LFS objects), and how to name repositories when two upstream repositories share a name | [The reference organisation](runs.md#the-reference-organisation) | Decide per case, and record it in the baseline |
+| 18 | How to set up the forks in the reference organisation: whether a fork holds the pinned commit when it is no longer on an upstream branch, what to do when two corpus repositories are in one fork network or share a name, and whether large files and Git LFS objects come with the fork | [The reference organisation](runs.md#the-reference-organisation) | Decide per case, and record it in the baseline |
+| 19 | Publishing baselines, logs of third-party workflows included, in a public data repository is allowed by each source repository's licence. It needs a licence check per source repository: a question for P3-03 and for counsel (P1-11) | [Where baselines are stored](baselines.md#where-baselines-are-stored) | Publish, for that repository, only what its licence allows, such as manifests and normalised observations without logs |
 
 ## For research run R05
 
-The project plan isn't in this repository, so this assumes R05 is an empirical research run on GitHub's behaviour. These are the questions this specification would most like data on:
+R05 is desk research on GitHub's API and run semantics. It will answer what documentation and source code can settle, and design a scaled-down empirical pilot, which a later unit runs on GitHub within the low-volume limit of research R03. These are the questions this specification would most like answered, by the desk research or by the pilot:
 
 1. **How often does GitHub disagree with itself?** Run every entry about 10 times on GitHub, and measure, per entry and per signal, how often outcomes and details differ between runs. That tests whether 3 reference runs, with confirmation runs on a difference, classify flakiness well enough ([Why three runs](baselines.md#taking-a-baseline)).
 2. **How much does masking hide?** Count the detail values that are unstable on GitHub, by signal. If it is much, look for normalisation rules that would let those values be compared.
@@ -37,13 +38,6 @@ The project plan isn't in this repository, so this assumes R05 is an empirical r
 4. **Are the determinism tags right?** Compare the entries tagged `time-dependent` and `external-content` with those whose results actually change between days, and use the egress records to find untagged entries that fetch changing content.
 5. **What does a baseline cost?** The wall time and runner minutes of one baseline of the whole corpus, by operating system.
 
-## For decision
+## Decisions
 
-These choices are the most consequential, and are for the project's maintainer to confirm before parity targets are set (P0-13):
-
-- The headline measure: entry parity in full-fidelity mode, with entry-weighted job parity as the progress measure ([The headline measure](parity-rate.md#the-headline-measure)).
-- Counting unsupported units and local errors as not matching ([Result categories](results.md#result-categories)).
-- The flakiness rules: 3 reference runs, 2 more local runs and up to 3 more reference runs on a difference; local instability counted as a mismatch; quarantine proposed after 3 consecutive flaky suite runs ([Results](results.md#the-procedure)).
-- Running a prepared commit rather than the workflow unchanged: deleting uncovered jobs and other workflows, and adding the probe ([The prepared commit](runs.md#the-prepared-commit)).
-- Refreshing deterministic baselines every 30 days ([Refreshing a baseline](baselines.md#refreshing-a-baseline)).
-- Keeping baselines in a separate public data repository ([Where baselines are stored](baselines.md#where-baselines-are-stored)).
+The choices that were listed here for decision are approved with the parity targets: see [Decisions](targets.md#decisions).

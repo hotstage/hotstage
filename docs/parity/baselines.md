@@ -25,7 +25,7 @@ Raw observations are kept so that a comparison can be repeated under a later spe
 
 ## Where baselines are stored
 
-Baselines are open conformance data ([charter, principle 6](../../CHARTER.md#design-principles)). The proposal, for the tooling units to confirm:
+Baselines are open conformance data ([charter, principle 6](../../CHARTER.md#design-principles)). A separate public data repository is approved ([Decisions](targets.md#decisions)), subject to a licence check per source repository before anything is published in it, logs of third-party workflows included ([Open questions](open-questions.md#for-the-reference-collector-p3-03-to-verify)). The layout, for the tooling units to confirm:
 
 - **Manifests and normalised observations** as JSON, in a public data repository separate from this one, one folder per entry and one file per baseline. Baselines change often and are large in total, so they would swamp this repository's history.
 - **Logs and artifact archives** in storage suited to large files, linked from the manifests.
@@ -42,7 +42,7 @@ The file formats are for P3-03. This specification defines what they must contai
 
 Each run is a new workflow run, with an empty cache. Within a baseline, every run uses the same *P′* and *B*; each pull request run opens its own pull request, so their numbers and merge commits differ. The merge commit, and the number where it appears in a ref or a pull request URL, are normalised ([N5](normalisation.md#n5-run-identity)); other values that contain them differ between reference runs, and are left to stability masking. If [comparing](results.md#the-procedure) needs more reference runs, up to 6 valid runs in all, they are added to the same baseline.
 
-**Why three runs.** One run can't show that GitHub is inconsistent; two can show it but can't tell which outcome is usual; three can, at three times the cost of one. Ten repeats, as web-platform-tests uses to check a new test's stability, would cost too much for 200 entries with up to 30 jobs each. Three runs miss rare flakiness: an outcome that occurs in 10% of runs shows up in three runs only 27% of the time. The procedure makes up for that where it matters: when a local result differs, the entry is run locally twice more and, if either side varies, three more reference runs are taken ([The procedure](results.md#the-procedure)). Research run R05 should measure how often GitHub disagrees with itself across the corpus, to check this choice ([Open questions](open-questions.md)).
+**Why three runs.** One run can't show that GitHub is inconsistent; two can show it but can't tell which outcome is usual; three can, at three times the cost of one. Ten repeats, as web-platform-tests uses to check a new test's stability, would cost too much for 200 entries with up to 30 jobs each. Three runs miss rare flakiness: an outcome that occurs in 10% of runs shows up in three runs only 27% of the time. The procedure makes up for that where it matters: when a local result differs, the entry is run locally twice more and, if either side varies, three more reference runs are taken ([The procedure](results.md#the-procedure)). The empirical pilot that research run R05 designs should measure how often GitHub disagrees with itself across the corpus, to check this choice ([Open questions](open-questions.md#for-research-run-r05)).
 
 ## Refreshing a baseline
 
@@ -56,7 +56,7 @@ A baseline is **current** until one of these happens; the entry then needs a new
 | A label an entry uses moves or is retired (such as `ubuntu-latest` moving to a new release) | The jobs now run on a different image |
 | A new spec version changes what is collected (a new signal, a new probe) | The old baseline lacks the new observations. A version that only changes comparison rules needs no refresh: the stored observations are compared again |
 
-The 30-day interval is a starting point. Unit P0-13 or research run R05 may change it once there is data on how quickly baselines go stale.
+The 30-day interval is approved as a starting point ([Decisions](targets.md#decisions)). It may change, by pull request, once the empirical pilot that R05 designs gives data on how quickly baselines go stale.
 
 ## Telling changes apart
 

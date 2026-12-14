@@ -1,12 +1,12 @@
 # Running the comparison
 
-This document defines how an entry is prepared and run on both sides so that the runs can be compared: the prepared commit, the identity both sides present, how each trigger is simulated, how state is reset, how moving references and runner images are handled, the determinism classes, and the safety requirements for reference runs. The reference collector (unit P3-03) and the local corpus runner implement it.
+This document defines how an entry is prepared and run on both sides so that the runs can be compared: the prepared commit, the identity both sides present, how each trigger is simulated, how state is reset, how moving references and runner images are handled, the determinism classes, the safety requirements for reference runs, and how many reference runs the rules need. The reference collector (unit P3-03) and the local corpus runner implement it.
 
 The examples call the reference organisation `hotstage-corpus`. Its real name is for P3-03 to choose.
 
 ## The reference organisation
 
-Reference runs happen in a GitHub organisation that holds nothing but corpus repositories ([Safety](#safety-requirements-for-reference-runs)). Each entry is run in a public repository there that holds the upstream repository's history up to the pinned commit, with the same commit SHAs, and the tags that point into that history. Its name should be the upstream repository's name, because the workspace path (`/home/runner/work/<repo>/<repo>`) and some build tools use it; P3-03 decides what to do when two upstream repositories share a name.
+Reference runs happen in a GitHub organisation that holds nothing but corpus repositories ([Safety](#safety-requirements-for-reference-runs)). Each entry is run in a fork of its upstream repository there, as legal research R03 recommends ([Decisions](targets.md#decisions)). The fork holds the upstream history, so the pinned commit has the same SHA, and the tags that point into that history. Its name should be the upstream repository's name, as a fork's is by default, because the workspace path (`/home/runner/work/<repo>/<repo>`) and some build tools use it; P3-03 decides what to do when two upstream repositories share a name or a fork network ([Open questions](open-questions.md), item 18).
 
 The repository's owner necessarily differs from upstream's, so conditions such as `github.repository == 'upstream/name'` are false in conformance runs. That is the same on both sides, so it doesn't affect parity, but it does mean conformance runs are not identical to upstream's own runs.
 
@@ -140,3 +140,46 @@ The reference collector (P3-03) must meet these requirements. Reference runs use
 6. **Time limits.** The collector cancels a run that exceeds the entry's [run time limit](results.md#the-run-time-limit): the longer of 7 hours and twice the entry's longest valid run.
 7. **A kill switch.** One action stops all reference activity, by turning Actions off for the whole organisation.
 8. **Publishing.** Logs are scanned for secrets before they are published. Artifact manifests (names, files, sizes and hashes) are published; artifact contents aren't by default.
+
+## Reference run volume
+
+How many runs on GitHub the rules above need, as input for unit P0-16 (the questions to GitHub) and research run R06. Prices and minute allowances are deliberately left out. The counts are from [the subset tables](targets.md#subsets), for the 200 active entries of corpus v1.
+
+**What a workflow run holds.** Each reference run runs the entry's job units plus the probe job, which runs on `ubuntu-latest` and so counts as Linux x64. The 200 entries have 722 job units whose platform is known, so one reference run of every entry is 922 jobs. 11 entries have matrices built at run time, whose job units can't be counted in advance, so every job count below is a lower bound.
+
+**Assumptions.**
+
+- Every reference run is valid. Each invalid run adds one more, up to 5 attempts per baseline ([Taking a baseline](baselines.md#taking-a-baseline)), and a baseline whose runs resolved references differently is taken again.
+- 26 entries are volatile (`time-dependent` or `external-content`) and need a fresh baseline in every suite run; the other 174 are refreshed every 30 days. Other refresh triggers (a run key change, a label moving, a new spec version) are left out.
+- **Mismatch rate:** 20% of entries mismatch after their first local run, the level of the phase 3 target. Confirmation runs are local, so they cost GitHub nothing. Extension runs (3 more reference runs) are needed only where the local or reference values vary ([The procedure](results.md#the-procedure), step 6): assumed to be 1 mismatch in 4, so 5% of entries, 10 a night. The upper bound, every mismatch extended, is 40 entries.
+- Extension runs have the corpus's average jobs per run: 4.61 (722 job units and 200 probe jobs over 200 entries).
+- One suite run a night; reference runs aren't shared between modes.
+
+**Job units by operating system,** for all entries and for the volatile ones:
+
+| | Linux x64 | Linux arm64 | macOS arm64 | macOS x64 | Windows x64 | Windows arm64 | All |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Entries with jobs there | 188 | 17 | 46 | 10 | 47 | 8 | 200 |
+| Job units, all entries | 508 | 20 | 84 | 10 | 92 | 8 | 722 |
+| Job units, volatile entries | 107 | 7 | 21 | 1 | 29 | 0 | 165 |
+
+**(i) One full baseline:** 3 runs of each of the 200 entries: **600 workflow runs, 2,766 jobs.**
+
+**(ii) One nightly suite run:** fresh baselines for the 26 volatile entries, 78 runs and 573 jobs, plus extension runs for 10 entries, 30 runs and about 138 jobs: **about 108 workflow runs and 711 jobs.** At the upper bound, 40 entries extended: 198 runs and about 1,126 jobs.
+
+**(iii) 30 days:** 30 nightly suite runs, and one refresh of the 174 deterministic baselines, 522 runs and 2,193 jobs: **about 3,762 workflow runs and 23,500 jobs.** At the upper bound: 6,462 runs and about 36,000 jobs. The first 30 days also take the first baseline of every entry, which the refresh replaces.
+
+**Jobs by operating system:**
+
+| | Linux x64 | Linux arm64 | macOS arm64 | macOS x64 | Windows x64 | Windows arm64 | All |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| (i) One full baseline | 2,124 | 60 | 252 | 30 | 276 | 24 | 2,766 |
+| (ii) Nightly: volatile baselines | 399 | 21 | 63 | 3 | 87 | 0 | 573 |
+| (ii) Nightly: extension runs | 106 | 3 | 13 | 2 | 14 | 1 | 138 |
+| (ii) Nightly, total | 505 | 24 | 76 | 5 | 101 | 1 | 711 |
+| (iii) 30 days: deterministic refresh | 1,725 | 39 | 189 | 27 | 189 | 24 | 2,193 |
+| (iii) 30 days, total | 16,881 | 759 | 2,457 | 162 | 3,213 | 60 | 23,532 |
+
+Linux x64 includes the probe jobs: 600 in a full baseline, 78 for the volatile baselines of a night, 30 for its extension runs. Extension jobs are split by the corpus's average per run and rounded, so the nightly rows add up to one more than their totals. A workflow run usually has jobs on one operating system, but 49 entries have jobs on more than one, so runs aren't split by operating system.
+
+Volatile baselines are most of the volume: 2,340 of the 3,762 runs in 30 days. Judging volatile entries weekly rather than nightly would cut that share to about 330 runs, but targets would then be held over weekly runs for them. The empirical pilot that R05 designs may also show whether fewer reference runs per baseline classify flakiness well enough.

@@ -16,7 +16,7 @@ A field that isn't one of the [signals](units-and-signals.md#signals) is never c
 | Timing and durations | `created_at`, `run_started_at`, `started_at`, `completed_at` of runs, jobs and steps; queue time; durations | They depend on the machine, its load and GitHub's queue. Hotstage aims to be faster than GitHub, so timing would differ by design | Not read. Timeouts are compared through conclusions, not times |
 | The order in which parallel jobs start and finish | Job timestamps | It depends on scheduling and machine speed. Dependencies between jobs are compared through conclusions and outputs | The job set is compared as a set |
 | Ids the service assigns | Run id, job and check run ids, check suite id, workflow id, artifact ids, cache ids, runner and runner group ids, repository and owner ids in payloads, node ids | They are unique to each run, and can't be made identical | Not read in metadata. In values, the ids in rule N5's table are replaced with placeholders; the others (cache, runner and runner group ids) are left to stability masking |
-| URLs | `url`, `html_url`, `logs_url`, `check_run_url`, `blob_href`, artifact download URLs; the server, API and Actions service URLs a workflow can read | They name the service and the run. Hotstage serves its own API locally | Not read in metadata. In values, Hotstage's server, API and GraphQL URLs are rewritten to GitHub's, and the Actions service URLs are replaced with placeholders (rule N5) |
+| URLs | `url`, `html_url`, `logs_url`, `check_run_url`, `blob_href`, artifact download URLs; the server, API and Actions service URLs a workflow can read | They name the service and the run. Hotstage serves its own API locally | Not read in metadata. In values, the server, API and GraphQL URLs are replaced with placeholders on both sides (rule N8), and so are the Actions service URLs (rule N5) |
 | Hostnames and runner names | `runner_name`, `runner_group_name`, the machine name, in metadata and in values | Each run gets a different machine | Not read in metadata. In values, runner and machine names are replaced with placeholders (rule N5) |
 | Generated temporary names | The runner's script files (`_temp/<guid>.sh`), file command files, `mktemp` names, macOS per-user temporary folders | They are random on every run, on both sides | Replaced with placeholders (rule N6). The rest of each path is compared |
 | Timestamps and formatting in logs | The timestamp before each log line on GitHub; ANSI colour codes; `##[group]` and other markers; line endings; byte order marks | Logs are a source of signals, not a signal: only the values extracted from them are compared | Removed before signals are extracted (rules N1 to N4) |
@@ -44,7 +44,7 @@ These can look like noise, but a workflow can depend on them, so they are compar
 
 The rules apply to every text value of a signal: step names, job display names, output values, annotation titles, messages and paths, summary lines, and artifact names and file paths. Rules N1 to N4 also apply to logs before values are extracted from them. Integers (exit codes, line numbers) and enumerated values (conclusions, levels) are compared as they are.
 
-The rules run in order, N1 to N7, on each side separately. Each side uses its own run identity (rule N5); nothing is copied from one side to the other.
+The rules run in order, N1 to N8, on each side separately. Each side uses its own run identity (rule N5). The only values one side takes from the other are GitHub's service URLs, which the local side replaces too (rule N8).
 
 ### N1: decode
 
@@ -69,8 +69,6 @@ Remove the timestamp at the start of each log line, and the one space after it: 
 ### N5: run identity
 
 Each side builds a **run identity table** from its own records: every value that identifies the run, mapped to a placeholder. Replace each occurrence of each value in the text with its placeholder, longest value first.
-
-First, on the local side only, rewrite Hotstage's server, API and GraphQL URLs (`GITHUB_SERVER_URL`, `GITHUB_API_URL`, `GITHUB_GRAPHQL_URL`, as the probe job records them) to GitHub's values in the primary reference run, normally `https://github.com`, `https://api.github.com` and `https://api.github.com/graphql`. Rewriting only the local side's own URLs, rather than both sides' URLs to placeholders, means a GitHub URL written into a workflow is left alone on both sides, so the rule can't create a difference.
 
 | Value | Placeholder | Source on GitHub | Source locally |
 | --- | --- | --- | --- |
@@ -111,7 +109,31 @@ These are the only pattern rules. A new pattern needs a new [spec version](READM
 
 ### N7: annotations
 
-Apply N1 to N6 to the title, message and path. Treat an absent field and `null` as the same. Remove annotations whose message matches the [platform notice list](results.md#maintained-lists).
+Apply N1 to N6 to the title, message and path. Treat an absent field and `null` as the same. Remove annotations whose message matches the [platform notice list](results.md#maintained-lists). N8 then applies to the title, message and path, as to every other value.
+
+### N8: service URLs
+
+A run presents three service URLs to the workflow: the **server URL**, the **API URL** and the **GraphQL URL** (`github.server_url`, `github.api_url` and `github.graphql_url`, also `GITHUB_SERVER_URL`, `GITHUB_API_URL` and `GITHUB_GRAPHQL_URL`), as the probe job records them. On GitHub they are normally `https://github.com`, `https://api.github.com` and `https://api.github.com/graphql`. Which URLs Hotstage presents is for unit P2-18 to decide; this rule gives the same verdicts whatever it decides.
+
+Each side replaces, with these placeholders, both its own three URLs and GitHub's three URLs, as the primary reference run recorded them:
+
+| Value | Placeholder |
+| --- | --- |
+| GraphQL URL | `<graphql-url>` |
+| API URL | `<api-url>` |
+| Server URL | `<server-url>` |
+
+On the reference side the two sets are the same. Matching rules:
+
+- Longest value first, so that a GraphQL URL is replaced before the API URL it starts with.
+- A URL is replaced where it occurs as literal text followed by `/`, `?`, `#`, a quote, whitespace or the end of the value. This covers the values derived from it: a link built from the server URL (`${{ github.server_url }}/${{ github.repository }}`), a git remote, an API request URL. The rest of such a value, such as the path after the URL, is compared.
+- Other hosts are left alone, even GitHub's: `raw.githubusercontent.com`, `uploads.github.com`.
+
+*Why both sides, and GitHub's URLs on the local side too:* if each side replaced only its own URLs, a GitHub URL written into the workflow, such as `https://github.com/actions/checkout`, would become a placeholder on GitHub's side and stay as it is locally, and the rule would create a difference ([principle 4](README.md#principles)).
+
+*What it hides:* whether a value used the URL the run presented or a GitHub URL written into the workflow. That is the choice P2-18 makes, so it isn't held against Hotstage. Instead, **Hotstage's fidelity report must name the server, API and GraphQL URLs the run presented**, so that a user knows which URLs the workflow saw.
+
+*A limit for P2-18:* if a URL Hotstage presents also occurs in a value for another reason, such as a loopback address and port that a step's own test server uses, the rule would replace it on the local side only. P2-18 must choose URLs for which that can't happen.
 
 ## Worked examples
 
@@ -128,14 +150,26 @@ Equal. Had Hotstage used `/tmp/runner/_temp/...`, the messages would still diffe
 
 ### A link to the run in an output
 
-A step writes a link to its own run to an output. On GitHub the server URL is `https://github.com` and the run id `20123456789`. Hotstage serves its API locally and reports `http://127.0.0.1:8080` as its server URL; it gave the run the id `90000012345`, with as many digits as GitHub's.
+A step writes a link to its own run to an output. On GitHub the server URL is `https://github.com` and the run id `20123456789`. For the example, Hotstage presents `https://hotstage.example` as its server URL (P2-18 decides the real one), and it gave the run the id `90000012345`, with as many digits as GitHub's.
 
 | | GitHub | Hotstage |
 | --- | --- | --- |
-| Raw | `https://github.com/hotstage-corpus/nlpcda/actions/runs/20123456789` | `http://127.0.0.1:8080/hotstage-corpus/nlpcda/actions/runs/90000012345` |
-| After N5 | `https://github.com/hotstage-corpus/nlpcda/actions/runs/<run-id>` | `https://github.com/hotstage-corpus/nlpcda/actions/runs/<run-id>` |
+| Raw | `https://github.com/hotstage-corpus/nlpcda/actions/runs/20123456789` | `https://hotstage.example/hotstage-corpus/nlpcda/actions/runs/90000012345` |
+| After N5 | `https://github.com/hotstage-corpus/nlpcda/actions/runs/<run-id>` | `https://hotstage.example/hotstage-corpus/nlpcda/actions/runs/<run-id>` |
+| After N8 | `<server-url>/hotstage-corpus/nlpcda/actions/runs/<run-id>` | `<server-url>/hotstage-corpus/nlpcda/actions/runs/<run-id>` |
 
-Equal: the local side's server URL is rewritten to GitHub's, and each side's run id becomes `<run-id>`. A link to `https://github.com/actions/checkout`, written into the workflow, is left alone on both sides. Had Hotstage used a different repository name, the values would differ: the name is identical by construction, so it is never normalised.
+Equal: each side's run id becomes `<run-id>`, and each side's server URL becomes `<server-url>`. The fidelity report of the local run names `https://hotstage.example` as the server URL. Had Hotstage used a different repository name, the values would differ: the name is identical by construction, so it is never normalised.
+
+### A GitHub URL written into the workflow
+
+Another step of the same entry writes `https://github.com/actions/checkout`, written literally in the workflow, to an output.
+
+| | GitHub | Hotstage |
+| --- | --- | --- |
+| Raw | `https://github.com/actions/checkout` | `https://github.com/actions/checkout` |
+| After N8 | `<server-url>/actions/checkout` | `<server-url>/actions/checkout` |
+
+Equal: the local side replaces GitHub's server URL as well as its own. Had it replaced only its own, the values would be `<server-url>/actions/checkout` and `https://github.com/actions/checkout`, a difference the rule created. A link to `https://raw.githubusercontent.com/...` is left alone on both sides.
 
 ### A summary with durations and run details
 
@@ -148,10 +182,10 @@ Equal: the local side's server URL is rewritten to GitHub's, and each side's run
 
 In reference runs 2 and 3, the run ids are `20123459999` and `20123470001`, and the durations `2.07 s` and `1.91 s`. Locally, the run id is `90000012345` and the duration `0.96 s`.
 
-After N5, the first line reads the same on every side, and is compared:
+After N5 and N8, the first line reads the same on every side, and is compared:
 
 ```text
-| Run | [`<run-id>`](https://github.com/hotstage-corpus/cmder/actions/runs/<run-id>) |
+| Run | [`<run-id>`](<server-url>/hotstage-corpus/cmder/actions/runs/<run-id>) |
 ```
 
 The second line still differs between the reference runs, so it is an [unstable value](results.md#unstable-values) and isn't compared. The summary matches if every other line does. (Step summaries are compared only once P3-03 has a route to observe them on GitHub; see [Step summaries](units-and-signals.md#step-summaries).)
