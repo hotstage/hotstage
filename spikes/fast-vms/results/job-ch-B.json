@@ -1,0 +1,62 @@
+{
+  "run": "job",
+  "disk_s": 0.114,
+  "agent": 0.196,
+  "restored": null,
+  "hook_steps": "start 7520.01\nclock 7520.03\nrng 7520.05\nmachine-id 7520.05\nhostname 7520.15\nssh-keys 7520.41\ndhcp 7520.43\nneigh 7520.43",
+  "hook_done": 0.642,
+  "old_runner": "1",
+  "old_runner_stopped": 1.112,
+  "jit_sent": 1.112,
+  "listening": 3.178,
+  "ready": 3.178,
+  "runner_name": "hs-clone-ch-B-d2d139",
+  "runner_id": 202,
+  "run_id": 49229528478,
+  "job_done": 13.119,
+  "dispatch_to_done_s": 9.941,
+  "conclusion": "success",
+  "html_url": "https://github.com/hotstage/vm-fork-spike/actions/runs/49229528478",
+  "jobs": [
+    {
+      "name": "probe",
+      "runner_name": "hs-clone-ch-B-d2d139",
+      "conclusion": "success",
+      "started_at": "2026-12-14T06:45:18Z",
+      "completed_at": "2026-12-14T06:45:24Z",
+      "steps": [
+        [
+          "Set up job",
+          "success",
+          "2026-12-14T06:45:19Z",
+          "2026-12-14T06:45:19Z"
+        ],
+        [
+          "Identity seen by the job",
+          "success",
+          "2026-12-14T06:45:19Z",
+          "2026-12-14T06:45:19Z"
+        ],
+        [
+          "A container step",
+          "success",
+          "2026-12-14T06:45:19Z",
+          "2026-12-14T06:45:22Z"
+        ],
+        [
+          "Uniqueness probe",
+          "success",
+          "2026-12-14T06:45:22Z",
+          "2026-12-14T06:45:22Z"
+        ],
+        [
+          "Complete job",
+          "success",
+          "2026-12-14T06:45:22Z",
+          "2026-12-14T06:45:22Z"
+        ]
+      ]
+    }
+  ],
+  "runner_log": "\n√ Connected to GitHub\n\nCurrent runner version: '2.339.0'\n2026-12-14 04:39:40Z: Listening for Jobs\n\n√ Connected to GitHub\n\nCurrent runner version: '2.339.0'\n2026-12-14 06:45:14Z: Listening for Jobs\n2026-12-14 06:45:18Z: Running job: probe\n2026-12-14 06:45:24Z: Job probe completed with result: Succeeded\n√ Removed .credentials\n√ Removed .runner\nRunner listener exit with 0 return code, stop the service, no retry needed.\nExiting runner..."
+}

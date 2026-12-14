@@ -1,0 +1,29 @@
+image=/home/tbernier/hotstage-spike/images/padded.raw
+apparent_bytes=103079215104
+allocated_bytes=59530600448
+extents=28068
+loadavg=2.38 2.83 5.04
+reflink_ms=198
+reflink_ms=201
+reflink_ms=197
+reflink_ms=206
+reflink_ms=193
+reflink_ms=196
+reflink_ms=197
+reflink_ms=192
+reflink_ms=193
+reflink_ms=192
+reflink_sync_ms=343
+qcow2_ms=45
+qcow2_ms=45
+qcow2_ms=44
+qcow2_ms=46
+qcow2_ms=47
+qcow2_ms=45
+qcow2_ms=45
+qcow2_ms=46
+qcow2_ms=45
+qcow2_ms=46
+reflink_btrfs_du total=59530600448 exclusive=0 shared=59530600448
+reflink_btrfs_du total=59530600448 exclusive=0 shared=59530600448
+qcow2_file_bytes=198144 qcow2_allocated=200704

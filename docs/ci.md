@@ -69,4 +69,4 @@ To exclude a link, add a regular expression that matches only that link, with a 
 
 - `.markdownlint-cli2.jsonc` turns off or tunes the rules that don't fit the documents, each with a reason. Settings in `.github/.markdownlint-cli2.jsonc` apply on top of them to files under `.github/`.
 - `.yamllint.yml` does the same for yamllint.
-- `.editorconfig-checker.json` excludes `LICENSE`, a verbatim third-party text. Add other files to `Exclude` only if they are verbatim third-party texts or generated.
+- `.editorconfig-checker.json` excludes `LICENSE`, a verbatim third-party text, and `spikes/fast-vms/results/`, raw output written by the spike's scripts. Add other files to `Exclude` only if they are verbatim third-party texts or generated.

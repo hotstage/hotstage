@@ -1,0 +1,288 @@
+{
+  "runs": [
+    {
+      "run": 0,
+      "disk_s": 0.116,
+      "agent": 0.107,
+      "restored": 0.057,
+      "hook_steps": "start 19.79\nclock 19.81\nrng 19.83\nmachine-id 19.84\nhostname 19.91\nssh-keys 20.06\ndhcp 20.07\nneigh 20.08",
+      "hook_done": 0.42,
+      "old_runner": "1",
+      "old_runner_stopped": 0.861,
+      "jit_sent": 0.861,
+      "listening": 2.906,
+      "ready": 2.906,
+      "runner_name": "hs-clone-qemu-B-4cecff",
+      "runner_id": 137,
+      "host": {
+        "loadavg": [
+          "0.71",
+          "1.96",
+          "10.90"
+        ],
+        "mem_available_mib": 48307,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 1,
+      "disk_s": 0.111,
+      "agent": 0.103,
+      "restored": 0.056,
+      "hook_steps": "start 19.79\nclock 19.80\nrng 19.82\nmachine-id 19.83\nhostname 19.90\nssh-keys 20.11\ndhcp 20.12\nneigh 20.13",
+      "hook_done": 0.467,
+      "old_runner": "1",
+      "old_runner_stopped": 0.931,
+      "jit_sent": 0.931,
+      "listening": 3.022,
+      "ready": 3.022,
+      "runner_name": "hs-clone-qemu-B-593cf5",
+      "runner_id": 138,
+      "host": {
+        "loadavg": [
+          "0.65",
+          "1.92",
+          "10.85"
+        ],
+        "mem_available_mib": 48309,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 2,
+      "disk_s": 0.112,
+      "agent": 0.099,
+      "restored": 0.056,
+      "hook_steps": "start 19.78\nclock 19.80\nrng 19.82\nmachine-id 19.82\nhostname 19.89\nssh-keys 20.13\ndhcp 20.14\nneigh 20.14",
+      "hook_done": 0.484,
+      "old_runner": "1",
+      "old_runner_stopped": 0.94,
+      "jit_sent": 0.94,
+      "listening": 2.954,
+      "ready": 2.954,
+      "runner_name": "hs-clone-qemu-B-dffdc0",
+      "runner_id": 139,
+      "host": {
+        "loadavg": [
+          "0.60",
+          "1.89",
+          "10.79"
+        ],
+        "mem_available_mib": 48368,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 3,
+      "disk_s": 0.112,
+      "agent": 0.104,
+      "restored": 0.055,
+      "hook_steps": "start 19.79\nclock 19.81\nrng 19.83\nmachine-id 19.83\nhostname 19.90\nssh-keys 20.05\ndhcp 20.06\nneigh 20.07",
+      "hook_done": 0.41,
+      "old_runner": "1",
+      "old_runner_stopped": 0.872,
+      "jit_sent": 0.872,
+      "listening": 3.075,
+      "ready": 3.075,
+      "runner_name": "hs-clone-qemu-B-39206e",
+      "runner_id": 140,
+      "host": {
+        "loadavg": [
+          "0.55",
+          "1.86",
+          "10.73"
+        ],
+        "mem_available_mib": 48356,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 4,
+      "disk_s": 0.115,
+      "agent": 0.102,
+      "restored": 0.058,
+      "hook_steps": "start 19.78\nclock 19.80\nrng 19.82\nmachine-id 19.82\nhostname 19.90\nssh-keys 19.99\ndhcp 20.00\nneigh 20.00",
+      "hook_done": 0.346,
+      "old_runner": "1",
+      "old_runner_stopped": 0.807,
+      "jit_sent": 0.807,
+      "listening": 3.09,
+      "ready": 3.09,
+      "runner_name": "hs-clone-qemu-B-65544a",
+      "runner_id": 141,
+      "host": {
+        "loadavg": [
+          "0.67",
+          "1.86",
+          "10.68"
+        ],
+        "mem_available_mib": 48356,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 5,
+      "disk_s": 0.111,
+      "agent": 0.095,
+      "restored": 0.047,
+      "hook_steps": "start 19.79\nclock 19.80\nrng 19.82\nmachine-id 19.83\nhostname 19.90\nssh-keys 20.12\ndhcp 20.13\nneigh 20.14",
+      "hook_done": 0.471,
+      "old_runner": "1",
+      "old_runner_stopped": 0.932,
+      "jit_sent": 0.932,
+      "listening": 3.03,
+      "ready": 3.03,
+      "runner_name": "hs-clone-qemu-B-ca28ea",
+      "runner_id": 142,
+      "host": {
+        "loadavg": [
+          "0.67",
+          "1.86",
+          "10.68"
+        ],
+        "mem_available_mib": 48384,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 6,
+      "disk_s": 0.113,
+      "agent": 0.098,
+      "restored": 0.048,
+      "hook_steps": "start 19.79\nclock 19.81\nrng 19.83\nmachine-id 19.83\nhostname 19.90\nssh-keys 20.06\ndhcp 20.08\nneigh 20.08",
+      "hook_done": 0.416,
+      "old_runner": "1",
+      "old_runner_stopped": 0.874,
+      "jit_sent": 0.874,
+      "listening": 3.009,
+      "ready": 3.009,
+      "runner_name": "hs-clone-qemu-B-10e0cd",
+      "runner_id": 143,
+      "host": {
+        "loadavg": [
+          "0.61",
+          "1.83",
+          "10.62"
+        ],
+        "mem_available_mib": 48374,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 7,
+      "disk_s": 0.111,
+      "agent": 0.11,
+      "restored": 0.059,
+      "hook_steps": "start 19.79\nclock 19.81\nrng 19.83\nmachine-id 19.83\nhostname 19.91\nssh-keys 20.19\ndhcp 20.20\nneigh 20.20",
+      "hook_done": 0.548,
+      "old_runner": "1",
+      "old_runner_stopped": 1.027,
+      "jit_sent": 1.027,
+      "listening": 3.077,
+      "ready": 3.077,
+      "runner_name": "hs-clone-qemu-B-3de497",
+      "runner_id": 144,
+      "host": {
+        "loadavg": [
+          "0.73",
+          "1.83",
+          "10.58"
+        ],
+        "mem_available_mib": 48357,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 8,
+      "disk_s": 0.112,
+      "agent": 0.098,
+      "restored": 0.054,
+      "hook_steps": "start 19.78\nclock 19.80\nrng 19.82\nmachine-id 19.82\nhostname 19.89\nssh-keys 20.05\ndhcp 20.07\nneigh 20.07",
+      "hook_done": 0.41,
+      "old_runner": "1",
+      "old_runner_stopped": 0.87,
+      "jit_sent": 0.87,
+      "listening": 2.919,
+      "ready": 2.919,
+      "runner_name": "hs-clone-qemu-B-f0a69a",
+      "runner_id": 145,
+      "host": {
+        "loadavg": [
+          "0.83",
+          "1.84",
+          "10.53"
+        ],
+        "mem_available_mib": 48368,
+        "swap_used_mib": 7598
+      }
+    },
+    {
+      "run": 9,
+      "disk_s": 0.111,
+      "agent": 0.101,
+      "restored": 0.056,
+      "hook_steps": "start 19.78\nclock 19.80\nrng 19.82\nmachine-id 19.82\nhostname 19.88\nssh-keys 20.05\ndhcp 20.06\nneigh 20.06",
+      "hook_done": 0.405,
+      "old_runner": "1",
+      "old_runner_stopped": 0.865,
+      "jit_sent": 0.865,
+      "listening": 2.762,
+      "ready": 2.762,
+      "runner_name": "hs-clone-qemu-B-e6e1a9",
+      "runner_id": 146,
+      "host": {
+        "loadavg": [
+          "0.84",
+          "1.82",
+          "10.48"
+        ],
+        "mem_available_mib": 48357,
+        "swap_used_mib": 7598
+      }
+    }
+  ],
+  "summary": {
+    "disk_s": {
+      "median": 0.112,
+      "p95": 0.116,
+      "min": 0.111,
+      "max": 0.116,
+      "n": 10
+    },
+    "restored": {
+      "median": 0.056,
+      "p95": 0.059,
+      "min": 0.047,
+      "max": 0.059,
+      "n": 10
+    },
+    "agent": {
+      "median": 0.102,
+      "p95": 0.11,
+      "min": 0.095,
+      "max": 0.11,
+      "n": 10
+    },
+    "hook_done": {
+      "median": 0.418,
+      "p95": 0.548,
+      "min": 0.346,
+      "max": 0.548,
+      "n": 10
+    },
+    "listening": {
+      "median": 3.015,
+      "p95": 3.09,
+      "min": 2.762,
+      "max": 3.09,
+      "n": 10
+    },
+    "ready": {
+      "median": 3.015,
+      "p95": 3.09,
+      "min": 2.762,
+      "max": 3.09,
+      "n": 10
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "run": "job",
+  "prep_s": 0.113,
+  "agent": 5.376,
+  "jit_sent": 5.376,
+  "net_online": 6.399,
+  "docker_active": 7.766,
+  "listening": 8.52,
+  "ready": 8.52,
+  "blockstats": {
+    "virtio0": {
+      "rd_mib": 492.7,
+      "wr_mib": 13.1
+    },
+    "virtio1": {
+      "rd_mib": 0.2,
+      "wr_mib": 0.0
+    },
+    "ide2-cd0": {
+      "rd_mib": 0.0,
+      "wr_mib": 0.0
+    }
+  },
+  "runner_name": "hs-cold-qemu-2f6b4d",
+  "runner_id": 203,
+  "run_id": 49229592966,
+  "job_done": 17.767,
+  "dispatch_to_done_s": 9.247,
+  "conclusion": "success",
+  "html_url": "https://github.com/hotstage/vm-fork-spike/actions/runs/49229592966",
+  "jobs": [
+    {
+      "name": "probe",
+      "runner_name": "hs-cold-qemu-2f6b4d",
+      "conclusion": "success",
+      "started_at": "2026-12-14T06:45:44Z",
+      "completed_at": "2026-12-14T06:45:49Z",
+      "steps": [
+        [
+          "Set up job",
+          "success",
+          "2026-12-14T06:45:43Z",
+          "2026-12-14T06:45:43Z"
+        ],
+        [
+          "Identity seen by the job",
+          "success",
+          "2026-12-14T06:45:43Z",
+          "2026-12-14T06:45:43Z"
+        ],
+        [
+          "A container step",
+          "success",
+          "2026-12-14T06:45:43Z",
+          "2026-12-14T06:45:47Z"
+        ],
+        [
+          "Uniqueness probe",
+          "success",
+          "2026-12-14T06:45:47Z",
+          "2026-12-14T06:45:47Z"
+        ],
+        [
+          "Complete job",
+          "success",
+          "2026-12-14T06:45:47Z",
+          "2026-12-14T06:45:47Z"
+        ]
+      ]
+    }
+  ],
+  "runner_log": "\n√ Connected to GitHub\n\nCurrent runner version: '2.339.0'\n2026-12-14 06:45:39Z: Listening for Jobs\n2026-12-14 06:45:43Z: Running job: probe\n2026-12-14 06:45:49Z: Job probe completed with result: Succeeded\n√ Removed .credentials\n√ Removed .runner\nRunner listener exit with 0 return code, stop the service, no retry needed.\nExiting runner..."
+}

@@ -1,0 +1,145 @@
+{
+  "act": "act version 0.2.99",
+  "image": "sha256:3cfbc471cc378cb246740593a252f4dddb5b02723337275df0939de70c73cd1b 1657796712 catthehacker/ubuntu@sha256:db781e887cc8caf5b0bc42ae9b8101b2a882c8fd1c29070b64d73b3cd5a7fd39",
+  "cold": true,
+  "pull": true,
+  "runs": [
+    {
+      "rc": 0,
+      "first_step": 41.3,
+      "job_end": 42.972,
+      "wall": 42.977,
+      "log_tail": [
+        "  42.803 [realistic/test]   | (Use `node --trace-deprecation ...` to show where the warning was created)",
+        "  42.809 [realistic/test]   ✅  Success - Post actions/setup-python@v5 [134.219562ms]",
+        "  42.817 [realistic/test] ⭐ Run Complete job",
+        "  42.817 [realistic/test] Cleaning up container for job test",
+        "  42.972 [realistic/test]   ✅  Success - Complete job",
+        "  42.972 [realistic/test] 🏁  Job succeeded"
+      ],
+      "log_head": [
+        "   0.005 time=\"2026-12-14T01:04:33-05:00\" level=info msg=\"Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'\"",
+        "   0.032 [realistic/test] ⭐ Run Set up job",
+        "   0.032 [realistic/test] 🚀  Start image=catthehacker/ubuntu:act-latest",
+        "   0.037 [realistic/test]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true",
+        "  27.326 [realistic/test]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"host\"",
+        "  27.398 [realistic/test]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"host\"",
+        "  27.618 [realistic/test]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=",
+        "  27.674 [realistic/test]   ✅  Success - Set up job",
+        "  27.679 [realistic/test]   ☁  git clone 'https://github.com/actions/setup-python' # ref=v5",
+        "  41.300 [realistic/test] ⭐ Run Main actions/checkout@v4",
+        "  41.307 [realistic/test]   🐳  docker cp src=/home/tbernier/hotstage-spike/tmpnghrb7o0/repo/. dst=/home/tbernier/hotstage-spike/tmpnghrb7o0/repo",
+        "  41.320 [realistic/test]   ✅  Success - Main actions/checkout@v4 [18.2396ms]"
+      ],
+      "run": 0,
+      "host": {
+        "loadavg": [
+          "2.22",
+          "16.37",
+          "30.22"
+        ],
+        "mem_available_mib": 44100,
+        "swap_used_mib": 7686
+      }
+    },
+    {
+      "rc": 0,
+      "first_step": 38.243,
+      "job_end": 39.83,
+      "wall": 39.835,
+      "log_tail": [
+        "  39.668 [realistic/test]   | (Use `node --trace-deprecation ...` to show where the warning was created)",
+        "  39.674 [realistic/test]   ✅  Success - Post actions/setup-python@v5 [130.966027ms]",
+        "  39.682 [realistic/test] ⭐ Run Complete job",
+        "  39.682 [realistic/test] Cleaning up container for job test",
+        "  39.830 [realistic/test]   ✅  Success - Complete job",
+        "  39.830 [realistic/test] 🏁  Job succeeded"
+      ],
+      "log_head": [
+        "   0.005 time=\"2026-12-14T01:05:17-05:00\" level=info msg=\"Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'\"",
+        "   0.033 [realistic/test] ⭐ Run Set up job",
+        "   0.033 [realistic/test] 🚀  Start image=catthehacker/ubuntu:act-latest",
+        "   0.037 [realistic/test]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true",
+        "  23.843 [realistic/test]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"host\"",
+        "  23.916 [realistic/test]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"host\"",
+        "  24.129 [realistic/test]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=",
+        "  24.184 [realistic/test]   ✅  Success - Set up job",
+        "  24.189 [realistic/test]   ☁  git clone 'https://github.com/actions/setup-python' # ref=v5",
+        "  38.243 [realistic/test] ⭐ Run Main actions/checkout@v4",
+        "  38.250 [realistic/test]   🐳  docker cp src=/home/tbernier/hotstage-spike/tmpqa5oqazu/repo/. dst=/home/tbernier/hotstage-spike/tmpqa5oqazu/repo",
+        "  38.264 [realistic/test]   ✅  Success - Main actions/checkout@v4 [18.93129ms]"
+      ],
+      "run": 1,
+      "host": {
+        "loadavg": [
+          "2.33",
+          "14.63",
+          "29.05"
+        ],
+        "mem_available_mib": 44231,
+        "swap_used_mib": 7683
+      }
+    },
+    {
+      "rc": 0,
+      "first_step": 34.849,
+      "job_end": 36.449,
+      "wall": 36.454,
+      "log_tail": [
+        "  36.271 [realistic/test]   | (Use `node --trace-deprecation ...` to show where the warning was created)",
+        "  36.277 [realistic/test]   ✅  Success - Post actions/setup-python@v5 [132.899054ms]",
+        "  36.285 [realistic/test] ⭐ Run Complete job",
+        "  36.285 [realistic/test] Cleaning up container for job test",
+        "  36.449 [realistic/test]   ✅  Success - Complete job",
+        "  36.449 [realistic/test] 🏁  Job succeeded"
+      ],
+      "log_head": [
+        "   0.006 time=\"2026-12-14T01:05:58-05:00\" level=info msg=\"Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'\"",
+        "   0.033 [realistic/test] ⭐ Run Set up job",
+        "   0.033 [realistic/test] 🚀  Start image=catthehacker/ubuntu:act-latest",
+        "   0.037 [realistic/test]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true",
+        "  22.931 [realistic/test]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"host\"",
+        "  22.999 [realistic/test]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"host\"",
+        "  23.215 [realistic/test]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=",
+        "  23.270 [realistic/test]   ✅  Success - Set up job",
+        "  23.276 [realistic/test]   ☁  git clone 'https://github.com/actions/setup-python' # ref=v5",
+        "  34.849 [realistic/test] ⭐ Run Main actions/checkout@v4",
+        "  34.855 [realistic/test]   🐳  docker cp src=/home/tbernier/hotstage-spike/tmpe1l6hp22/repo/. dst=/home/tbernier/hotstage-spike/tmpe1l6hp22/repo",
+        "  34.869 [realistic/test]   ✅  Success - Main actions/checkout@v4 [17.970546ms]"
+      ],
+      "run": 2,
+      "host": {
+        "loadavg": [
+          "2.73",
+          "13.36",
+          "28.09"
+        ],
+        "mem_available_mib": 46398,
+        "swap_used_mib": 6972
+      }
+    }
+  ],
+  "summary": {
+    "first_step": {
+      "median": 38.243,
+      "p95": 41.3,
+      "min": 34.849,
+      "max": 41.3,
+      "n": 3
+    },
+    "job_end": {
+      "median": 39.83,
+      "p95": 42.972,
+      "min": 36.449,
+      "max": 42.972,
+      "n": 3
+    },
+    "wall": {
+      "median": 39.835,
+      "p95": 42.977,
+      "min": 36.454,
+      "max": 42.977,
+      "n": 3
+    }
+  }
+}

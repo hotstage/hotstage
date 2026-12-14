@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# hs-runner <file with base64 JIT config>: start the unmodified runner in the
+# background as user runner and report milestones to the host as E lines:
+#   net-online, runner-exec, listening, job-start, job-done, runner-exit.
+set -euo pipefail
+jitfile=$1
+mono() { cut -d' ' -f1 /proc/uptime; }
+
+# On a cold boot the agent is up before the network; the runner needs it.
+/usr/lib/systemd/systemd-networkd-wait-online -q --timeout=60 || true
+hs-emit "E net-online $(mono)"
+
+install -o runner -g runner -m 0600 "$jitfile" /run/hs-jitconfig
+rm -f "$jitfile"
+hs-emit "E runner-exec $(mono)"
+# shellcheck disable=SC2016 # expanded by the inner shells
+setsid bash -c '
+  runuser -u runner -- bash -c "cd /home/runner/actions-runner && exec ./run.sh --jitconfig \"\$(cat /run/hs-jitconfig)\"" 2>&1 |
+  while IFS= read -r l; do
+    printf "%s\n" "$l" >>/run/hs-runner.log
+    m=$(cut -d" " -f1 /proc/uptime)
+    case $l in
+      *"Listening for Jobs"*) hs-emit "E listening $m" ;;
+      *"Running job:"*) hs-emit "E job-start $m" ;;
+      *"completed with result"*) hs-emit "E job-done $m ${l##*result: }" ;;
+    esac
+  done
+  hs-emit "E runner-exit $(cut -d" " -f1 /proc/uptime)"
+' </dev/null >/dev/null 2>&1 &

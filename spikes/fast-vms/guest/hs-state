@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# hs-state <dir>: collect what the clone-versus-cold-boot comparison diffs.
+set -uo pipefail
+d=$1
+mkdir -p "$d"
+dpkg-query -W -f='${Package} ${Version} ${db:Status-Abbrev}\n' | sort >"$d/dpkg.txt"
+runuser -l runner -c env | sort >"$d/env-runner-login.txt"
+if p=$(pgrep -f Runner.Listener | head -1); [[ -n $p ]]; then
+  tr '\0' '\n' <"/proc/$p/environ" | sort >"$d/env-runner-listener.txt"
+fi
+systemctl list-units --all --no-legend --plain | awk '{print $1, $2, $3, $4}' | sort >"$d/units.txt"
+systemctl list-units --state=failed --no-legend --plain | sort >"$d/units-failed.txt"
+findmnt -rn -o TARGET,SOURCE,FSTYPE,OPTIONS | sort >"$d/mounts.txt"
+cat /proc/cmdline >"$d/cmdline.txt"
+awk '{print $1}' /proc/modules | sort >"$d/modules.txt"
+{ ip -br link; ip -br addr; ip route; cat /etc/resolv.conf; } >"$d/net.txt" 2>&1
+find /etc -xdev -type f -readable -print0 | sort -z | xargs -0 sha256sum >"$d/etc.txt" 2>/dev/null
+sysctl -a 2>/dev/null | sort >"$d/sysctl.txt"
+{ nproc; grep -E '^(MemTotal|SwapTotal)' /proc/meminfo; uname -a; } >"$d/system.txt"
+ps -eo user,comm --no-headers | sort | uniq -c >"$d/processes.txt"
+tar -C "$d" -czf - . | base64 -w0

@@ -1,0 +1,15 @@
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus
+DEBUGINFOD_URLS=https://debuginfod.ubuntu.com 
+HOME=/home/runner
+LOGNAME=runner
+PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/snap/bin
+PWD=/home/runner
+SHELL=/bin/bash
+SHLVL=0
+USER=runner
+XDG_DATA_DIRS=/usr/local/share:/usr/share:/var/lib/snapd/desktop
+XDG_RUNTIME_DIR=/run/user/1001
+XDG_SESSION_CLASS=background
+XDG_SESSION_ID=c1
+XDG_SESSION_TYPE=unspecified
+_=/usr/bin/env

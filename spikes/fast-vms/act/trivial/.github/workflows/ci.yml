@@ -1,0 +1,11 @@
+# act baseline: one job, three run steps.
+name: trivial
+on: push
+permissions: {}
+jobs:
+  trivial:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo one
+      - run: uname -a
+      - run: echo three

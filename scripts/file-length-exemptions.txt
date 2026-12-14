@@ -34,3 +34,7 @@ data/census/*.csv
 data/corpus-harvest/candidates.csv
 data/corpus-harvest/repositories.csv
 data/corpus-harvest/workflows.csv
+
+# Raw measurement output from the fast-VMs spike (unit P1-14): written by the
+# spike's scripts, not by hand. Some files, such as package lists, pass 500 lines.
+spikes/fast-vms/results/*

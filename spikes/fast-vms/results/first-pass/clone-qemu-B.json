@@ -1,0 +1,268 @@
+{
+  "runs": [
+    {
+      "run": 0,
+      "disk_s": 0.135,
+      "agent": 0.118,
+      "restored": 0.063,
+      "hook_steps": "start 19.80\nclock 19.82\nrng 19.85\nmachine-id 19.85\nhostname 19.93\nssh-keys 20.07\ndhcp 20.09\nneigh 20.10",
+      "hook_done": 0.447,
+      "old_runner": "1",
+      "old_runner_stopped": 0.966,
+      "jit_sent": 0.966,
+      "listening": 3.168,
+      "ready": 3.168,
+      "host": {
+        "loadavg": [
+          "33.54",
+          "17.30",
+          "24.58"
+        ],
+        "mem_available_mib": 46484,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 1,
+      "disk_s": 0.119,
+      "agent": 0.121,
+      "restored": 0.063,
+      "hook_steps": "start 19.80\nclock 19.82\nrng 19.85\nmachine-id 19.85\nhostname 19.94\nssh-keys 20.07\ndhcp 20.08\nneigh 20.09",
+      "hook_done": 0.436,
+      "old_runner": "1",
+      "old_runner_stopped": 0.979,
+      "jit_sent": 0.979,
+      "listening": 3.276,
+      "ready": 3.276,
+      "host": {
+        "loadavg": [
+          "31.17",
+          "17.08",
+          "24.47"
+        ],
+        "mem_available_mib": 46845,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 2,
+      "disk_s": 0.121,
+      "agent": 0.13,
+      "restored": 0.063,
+      "hook_steps": "start 19.81\nclock 19.83\nrng 19.85\nmachine-id 19.86\nhostname 19.94\nssh-keys 20.14\ndhcp 20.16\nneigh 20.16",
+      "hook_done": 0.516,
+      "old_runner": "1",
+      "old_runner_stopped": 1.062,
+      "jit_sent": 1.062,
+      "listening": 3.373,
+      "ready": 3.373,
+      "host": {
+        "loadavg": [
+          "30.04",
+          "17.08",
+          "24.43"
+        ],
+        "mem_available_mib": 45961,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 3,
+      "disk_s": 0.129,
+      "agent": 0.139,
+      "restored": 0.067,
+      "hook_steps": "start 19.82\nclock 19.84\nrng 19.86\nmachine-id 19.86\nhostname 19.95\nssh-keys 20.07\ndhcp 20.09\nneigh 20.09",
+      "hook_done": 0.447,
+      "old_runner": "1",
+      "old_runner_stopped": 1.0,
+      "jit_sent": 1.0,
+      "listening": 3.184,
+      "ready": 3.184,
+      "host": {
+        "loadavg": [
+          "27.87",
+          "16.84",
+          "24.31"
+        ],
+        "mem_available_mib": 46361,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 4,
+      "disk_s": 0.119,
+      "agent": 0.123,
+      "restored": 0.07,
+      "hook_steps": "start 19.80\nclock 19.81\nrng 19.84\nmachine-id 19.84\nhostname 19.92\nssh-keys 20.05\ndhcp 20.06\nneigh 20.07",
+      "hook_done": 0.431,
+      "old_runner": "1",
+      "old_runner_stopped": 1.014,
+      "jit_sent": 1.014,
+      "listening": 3.183,
+      "ready": 3.183,
+      "host": {
+        "loadavg": [
+          "25.96",
+          "16.63",
+          "24.20"
+        ],
+        "mem_available_mib": 46479,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 5,
+      "disk_s": 0.129,
+      "agent": 0.125,
+      "restored": 0.064,
+      "hook_steps": "start 19.80\nclock 19.82\nrng 19.84\nmachine-id 19.85\nhostname 19.95\nssh-keys 20.06\ndhcp 20.07\nneigh 20.08",
+      "hook_done": 0.432,
+      "old_runner": "1",
+      "old_runner_stopped": 0.984,
+      "jit_sent": 0.984,
+      "listening": 3.387,
+      "ready": 3.387,
+      "host": {
+        "loadavg": [
+          "24.28",
+          "16.44",
+          "24.10"
+        ],
+        "mem_available_mib": 46308,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 6,
+      "disk_s": 0.138,
+      "agent": 0.12,
+      "restored": 0.061,
+      "hook_steps": "start 19.80\nclock 19.82\nrng 19.84\nmachine-id 19.84\nhostname 19.93\nssh-keys 20.05\ndhcp 20.06\nneigh 20.07",
+      "hook_done": 0.416,
+      "old_runner": "1",
+      "old_runner_stopped": 0.953,
+      "jit_sent": 0.953,
+      "listening": 3.227,
+      "ready": 3.227,
+      "host": {
+        "loadavg": [
+          "23.30",
+          "16.36",
+          "24.03"
+        ],
+        "mem_available_mib": 46133,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 7,
+      "disk_s": 0.113,
+      "agent": 0.113,
+      "restored": 0.057,
+      "hook_steps": "start 19.80\nclock 19.81\nrng 19.83\nmachine-id 19.83\nhostname 19.92\nssh-keys 20.07\ndhcp 20.08\nneigh 20.09",
+      "hook_done": 0.432,
+      "old_runner": "1",
+      "old_runner_stopped": 0.933,
+      "jit_sent": 0.933,
+      "listening": 3.108,
+      "ready": 3.108,
+      "host": {
+        "loadavg": [
+          "21.43",
+          "16.09",
+          "23.90"
+        ],
+        "mem_available_mib": 46735,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 8,
+      "disk_s": 0.116,
+      "agent": 0.106,
+      "restored": 0.057,
+      "hook_steps": "start 19.79\nclock 19.81\nrng 19.83\nmachine-id 19.83\nhostname 19.91\nssh-keys 20.19\ndhcp 20.21\nneigh 20.21",
+      "hook_done": 0.554,
+      "old_runner": "1",
+      "old_runner_stopped": 1.061,
+      "jit_sent": 1.061,
+      "listening": 2.98,
+      "ready": 2.98,
+      "host": {
+        "loadavg": [
+          "19.72",
+          "15.82",
+          "23.78"
+        ],
+        "mem_available_mib": 46900,
+        "swap_used_mib": 6918
+      }
+    },
+    {
+      "run": 9,
+      "disk_s": 0.113,
+      "agent": 0.098,
+      "restored": 0.047,
+      "hook_steps": "start 19.79\nclock 19.81\nrng 19.83\nmachine-id 19.83\nhostname 19.91\nssh-keys 20.00\ndhcp 20.01\nneigh 20.02",
+      "hook_done": 0.349,
+      "old_runner": "1",
+      "old_runner_stopped": 0.855,
+      "jit_sent": 0.855,
+      "listening": 3.075,
+      "ready": 3.075,
+      "host": {
+        "loadavg": [
+          "18.22",
+          "15.58",
+          "23.65"
+        ],
+        "mem_available_mib": 46997,
+        "swap_used_mib": 6918
+      }
+    }
+  ],
+  "summary": {
+    "disk_s": {
+      "median": 0.12,
+      "p95": 0.138,
+      "min": 0.113,
+      "max": 0.138,
+      "n": 10
+    },
+    "restored": {
+      "median": 0.063,
+      "p95": 0.07,
+      "min": 0.047,
+      "max": 0.07,
+      "n": 10
+    },
+    "agent": {
+      "median": 0.12,
+      "p95": 0.139,
+      "min": 0.098,
+      "max": 0.139,
+      "n": 10
+    },
+    "hook_done": {
+      "median": 0.434,
+      "p95": 0.554,
+      "min": 0.349,
+      "max": 0.554,
+      "n": 10
+    },
+    "listening": {
+      "median": 3.183,
+      "p95": 3.387,
+      "min": 2.98,
+      "max": 3.387,
+      "n": 10
+    },
+    "ready": {
+      "median": 3.183,
+      "p95": 3.387,
+      "min": 2.98,
+      "max": 3.387,
+      "n": 10
+    }
+  }
+}

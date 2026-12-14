@@ -1,0 +1,14 @@
+HOME=/home/runner
+INVOCATION_ID=12290fca01fd4a4a9d465e2d884346cd
+JOURNAL_STREAM=10:9320
+LANG=C.UTF-8
+LOGNAME=runner
+MEMORY_PRESSURE_WATCH=/sys/fs/cgroup/system.slice/hs-agent.service/memory.pressure
+MEMORY_PRESSURE_WRITE=c29tZSAyMDAwMDAgMjAwMDAwMAA=
+OLDPWD=/
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin
+PWD=/home/runner/actions-runner
+SHLVL=4
+SYSTEMD_EXEC_PID=729
+USER=runner
+_=/home/runner/actions-runner/bin/Runner.Listener

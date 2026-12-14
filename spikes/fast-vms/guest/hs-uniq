@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# hs-uniq: print identity and clock values as key=value lines. The random
+# samples are read first, before anything else in the clone draws on the RNG.
+set -uo pipefail
+echo "rand_urandom=$(head -c16 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+echo "rand_uuid=$(cat /proc/sys/kernel/random/uuid)"
+echo "epoch=$(date +%s.%N)"
+echo "uptime=$(cut -d' ' -f1 /proc/uptime)"
+echo "btime=$(awk '/^btime/ {print $2}' /proc/stat)"
+echo "machine_id=$(cat /etc/machine-id)"
+echo "boot_id=$(cat /proc/sys/kernel/random/boot_id)"
+echo "hostname=$(hostname)"
+for i in /sys/class/net/*; do
+  n=${i##*/}; [[ $n == lo ]] && continue
+  echo "mac_$n=$(cat "$i/address")"
+  echo "ip_$n=$(ip -4 -br addr show "$n" | awk '{print $3}')"
+done
+for k in /etc/ssh/ssh_host_*_key.pub; do
+  echo "ssh_${k##*/ssh_host_}=$(ssh-keygen -lf "$k" | awk '{print $2}')"
+done
+echo "instance_id=$(cat /var/lib/cloud/data/instance-id 2>/dev/null)"
+echo "docker_engine_id=$(docker info -f '{{.ID}}' 2>/dev/null)"
+echo "chrony_offset=$(chronyc -c tracking 2>/dev/null | cut -d, -f5-7)"

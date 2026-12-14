@@ -1,0 +1,72 @@
+{
+  "idle": {
+    "per_vm_mib": [
+      {
+        "Rss": 1526,
+        "Pss": 1515,
+        "Shared_Clean": 12,
+        "Shared_Dirty": 0,
+        "Private_Clean": 79,
+        "Private_Dirty": 1435,
+        "Anonymous": 1435,
+        "Swap": 0
+      }
+    ],
+    "total_mib": {
+      "Rss": 1526,
+      "Pss": 1515,
+      "Shared_Clean": 12,
+      "Shared_Dirty": 0,
+      "Private_Clean": 79,
+      "Private_Dirty": 1435,
+      "Anonymous": 1435,
+      "Swap": 0
+    },
+    "host": {
+      "loadavg": [
+        "7.50",
+        "4.31",
+        "8.67"
+      ],
+      "mem_available_mib": 46912,
+      "swap_used_mib": 7597
+    },
+    "meminfo_cached_mib": 30145
+  },
+  "after_job": {
+    "per_vm_mib": [
+      {
+        "Rss": 2016,
+        "Pss": 2005,
+        "Shared_Clean": 12,
+        "Shared_Dirty": 0,
+        "Private_Clean": 79,
+        "Private_Dirty": 1924,
+        "Anonymous": 1924,
+        "Swap": 0
+      }
+    ],
+    "total_mib": {
+      "Rss": 2016,
+      "Pss": 2005,
+      "Shared_Clean": 12,
+      "Shared_Dirty": 0,
+      "Private_Clean": 79,
+      "Private_Dirty": 1924,
+      "Anonymous": 1924,
+      "Swap": 0
+    },
+    "host": {
+      "loadavg": [
+        "5.19",
+        "4.03",
+        "8.46"
+      ],
+      "mem_available_mib": 46493,
+      "swap_used_mib": 7597
+    },
+    "meminfo_cached_mib": 30528
+  },
+  "workload_rc": 0,
+  "workload_out": "start 18.83\nclone 20.77\nbuild 30.92\n200 passed in 0.30s\ntest 32.21\n32692559\ndone 32.78"
+}

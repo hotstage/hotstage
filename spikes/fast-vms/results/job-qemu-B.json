@@ -1,0 +1,62 @@
+{
+  "run": "job",
+  "disk_s": 0.113,
+  "agent": 0.098,
+  "restored": 0.051,
+  "hook_steps": "start 19.79\nclock 19.80\nrng 19.82\nmachine-id 19.83\nhostname 19.90\nssh-keys 20.27\ndhcp 20.28\nneigh 20.28",
+  "hook_done": 0.621,
+  "old_runner": "1",
+  "old_runner_stopped": 1.09,
+  "jit_sent": 1.09,
+  "listening": 3.125,
+  "ready": 3.125,
+  "runner_name": "hs-clone-qemu-B-aa6c51",
+  "runner_id": 201,
+  "run_id": 49229480704,
+  "job_done": 12.597,
+  "dispatch_to_done_s": 9.472,
+  "conclusion": "success",
+  "html_url": "https://github.com/hotstage/vm-fork-spike/actions/runs/49229480704",
+  "jobs": [
+    {
+      "name": "probe",
+      "runner_name": "hs-clone-qemu-B-aa6c51",
+      "conclusion": "success",
+      "started_at": "2026-12-14T06:44:57Z",
+      "completed_at": "2026-12-14T06:45:03Z",
+      "steps": [
+        [
+          "Set up job",
+          "success",
+          "2026-12-14T06:44:58Z",
+          "2026-12-14T06:44:58Z"
+        ],
+        [
+          "Identity seen by the job",
+          "success",
+          "2026-12-14T06:44:58Z",
+          "2026-12-14T06:44:58Z"
+        ],
+        [
+          "A container step",
+          "success",
+          "2026-12-14T06:44:58Z",
+          "2026-12-14T06:45:01Z"
+        ],
+        [
+          "Uniqueness probe",
+          "success",
+          "2026-12-14T06:45:01Z",
+          "2026-12-14T06:45:01Z"
+        ],
+        [
+          "Complete job",
+          "success",
+          "2026-12-14T06:45:01Z",
+          "2026-12-14T06:45:01Z"
+        ]
+      ]
+    }
+  ],
+  "runner_log": "\n√ Connected to GitHub\n\nCurrent runner version: '2.339.0'\n2026-12-14 04:39:01Z: Listening for Jobs\n\n√ Connected to GitHub\n\nCurrent runner version: '2.339.0'\n2026-12-14 06:44:54Z: Listening for Jobs\n2026-12-14 06:44:57Z: Running job: probe\n2026-12-14 06:45:03Z: Job probe completed with result: Succeeded\n√ Removed .credentials\n√ Removed .runner\nRunner listener exit with 0 return code, stop the service, no retry needed.\nExiting runner..."
+}

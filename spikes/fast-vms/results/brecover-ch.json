@@ -1,0 +1,214 @@
+{
+  "template_runner": "hs-tpl-ch-B-9f7b1b",
+  "clones": [
+    {
+      "clone": 0,
+      "runner_alive": "1931 /home/runner/actions-runner/bin/Runner.Listener run --jitconfig RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "stdout": "\n√ Connected to GitHub\n\nCurrent runner version: '2.339.0'\n2026-12-14 04:39:40Z: Listening for Jobs\n\n√ Connected to GitHub\n\nA session for this runner already exists.\n2026-12-14 06:29:47Z: Runner connect error: Error: Conflict. Retrying until reconnected.\n\n√ Connected to GitHub\n\nA session for this runner already exists.\n\n√ Connected to GitHub\n\nA session for this runner already exists.\n\n√ Connected to GitHub\n\n2026-12-14 06:31:21Z: Runner reconnected.",
+      "diag_tail": "[2026-12-14 06:30:49Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:30:49Z INFO RunnerServer] Establish connection with 100 seconds timeout.\n[2026-12-14 06:30:49Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:30:49Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:30:49Z INFO RunnerServer] Establish connection with 60 seconds timeout.\n[2026-12-14 06:30:49Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:30:49Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:30:49Z INFO RunnerServer] Establish connection with 60 seconds timeout.\n[2026-12-14 06:30:49Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:30:49Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:30:49Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:30:49Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:30:50Z INFO BrokerMessageListener] VssConnection created\n[2026-12-14 06:30:50Z INFO Terminal] WRITE LINE: \n[2026-12-14 06:30:50Z INFO Terminal] WRITE LINE: \n[2026-12-14 06:30:50Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:30:50Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:30:50Z INFO GitHubActionsService] AAD Correlation ID for this token request: Unknown\n[2026-12-14 06:30:50Z ERR  GitHubActionsService] POST request to https://broker.actions.githubusercontent.com/session failed. HTTP Status: Conflict\n[2026-12-14 06:30:50Z ERR  BrokerMessageListener] Catch exception during create session.\n[2026-12-14 06:30:50Z ERR  BrokerMessageListener] GitHub.DistributedTask.WebApi.TaskAgentSessionConflictException: Error: Conflict\n   at GitHub.Actions.RunService.WebApi.BrokerHttpClient.CreateSessionAsync(TaskAgentSession session, CancellationToken cancellationToken)\n   at GitHub.Runner.Common.BrokerServer.CreateSessionAsync(TaskAgentSession session, CancellationToken cancellationToken)\n   at GitHub.Runner.Listener.BrokerMessageListener.CreateSessionAsync(CancellationToken token)\n[2026-12-14 06:30:50Z INFO BrokerMessageListener] The session for this runner already exists.\n[2026-12-14 06:30:50Z ERR  Terminal] WRITE ERROR: A session for this runner already exists.\n[2026-12-14 06:30:50Z INFO BrokerMessageListener] The session conflict exception haven't reached retry limit.\n[2026-12-14 06:30:50Z INFO BrokerMessageListener] Sleeping for 30 seconds before retrying.\n[2026-12-14 06:31:20Z INFO BrokerMessageListener] Attempt to create session.\n[2026-12-14 06:31:20Z INFO BrokerMessageListener] Connecting to the Broker Server...\n[2026-12-14 06:31:20Z INFO ConfigurationStore] HasCredentials()\n[2026-12-14 06:31:20Z INFO ConfigurationStore] stored True\n[2026-12-14 06:31:20Z INFO CredentialManager] GetCredentialProvider\n[2026-12-14 06:31:20Z INFO CredentialManager] Creating type OAuth\n[2026-12-14 06:31:20Z INFO CredentialManager] Creating credential type: OAuth\n[2026-12-14 06:31:20Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:31:20Z INFO BrokerMessageListener] VssConnection created\n[2026-12-14 06:31:20Z INFO BrokerMessageListener] Connecting to the Runner server...\n[2026-12-14 06:31:20Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:31:20Z INFO RunnerServer] Establish connection with 100 seconds timeout.\n[2026-12-14 06:31:20Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:31:20Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:31:20Z INFO RunnerServer] Establish connection with 60 seconds timeout.\n[2026-12-14 06:31:20Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:31:20Z INFO RunnerServer] EstablishVssConnection\n[2026-12-14 06:31:20Z INFO RunnerServer] Establish connection with 60 seconds timeout.\n[2026-12-14 06:31:20Z INFO GitHubActionsService] Starting operation Location.GetConnectionData\n[2026-12-14 06:31:20Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:31:20Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:31:20Z INFO GitHubActionsService] Finished operation Location.GetConnectionData\n[2026-12-14 06:31:21Z INFO BrokerMessageListener] VssConnection created\n[2026-12-14 06:31:21Z INFO Terminal] WRITE LINE: \n[2026-12-14 06:31:21Z INFO Terminal] WRITE LINE: \n[2026-12-14 06:31:21Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:31:21Z INFO RSAFileKeyManager] Loading RSA key parameters from file /home/runner/actions-runner/.credentials_rsaparams\n[2026-12-14 06:31:21Z INFO GitHubActionsService] AAD Correlation ID for this token request: Unknown\n[2026-12-14 06:31:21Z INFO BrokerMessageListener] Session created.\n[2026-12-14 06:31:21Z INFO Terminal] WRITE LINE: 2026-12-14 06:31:21Z: Runner reconnected.\n[2026-12-14 06:31:21Z INFO BrokerMessageListener] TaskAgentSessionExpiredException received, recovered by recreate session.\n[2026-12-14 06:31:21Z INFO BrokerMessageListener] No message retrieved within last 30 minutes.",
+      "events": []
+    },
+    {
+      "clone": 1,
+      "runner_alive": "none",
+      "stdout": "\n√ Connected to GitHub\n\nCurrent runner version: '2.339.0'\n2026-12-14 04:39:40Z: Listening for Jobs\n\n√ Connected to GitHub",
+      "diag_tail": "   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)\n   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\n   --- End of inner exception stack trace ---\n   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\n   at System.Net.Http.AuthenticationHelper.SendWithNtAuthAsync(HttpRequestMessage request, Uri authUri, Boolean async, ICredentials credentials, Boolean isProxyAuth, HttpConnection connection, HttpConnectionPool connectionPool, CancellationToken cancellationToken)\n   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)\n   at System.Net.Http.AuthenticationHelper.SendWithAuthAsync(HttpRequestMessage request, Uri authUri, Boolean async, ICredentials credentials, Boolean preAuthenticate, Boolean isProxyAuth, Boolean doRequestAuth, HttpConnectionPool pool, CancellationToken cancellationToken)\n   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\n   at GitHub.Services.Common.RawHttpMessageHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)\n   at GitHub.Services.Common.VssHttpRetryMessageHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)\n   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)\n   --- End of inner exception stack trace ---\n   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)\n   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)\n   at Sdk.WebApi.WebApi.RawHttpClientBase.SendAsync(HttpRequestMessage message, HttpCompletionOption completionOption, Object userState, CancellationToken cancellationToken)\n   at Sdk.WebApi.WebApi.RawHttpClientBase.SendAsync[T](HttpRequestMessage message, Boolean readErrorBody, Object userState, CancellationToken cancellationToken)\n   at Sdk.WebApi.WebApi.RawHttpClientBase.SendAsync[T](HttpMethod method, IEnumerable`1 additionalHeaders, Uri requestUri, HttpContent content, IEnumerable`1 queryParameters, Boolean readErrorBody, Object userState, CancellationToken cancellationToken)\n   at GitHub.Actions.RunService.WebApi.BrokerHttpClient.GetRunnerMessageAsync(Nullable`1 sessionId, String runnerVersion, Nullable`1 status, String os, String architecture, Nullable`1 disableUpdate, CancellationToken cancellationToken)\n   at GitHub.Runner.Common.BrokerServer.<>c__DisplayClass9_0.<<GetRunnerMessageAsync>b__0>d.MoveNext()\n--- End of stack trace from previous location ---\n   at GitHub.Runner.Common.RunnerService.RetryRequest[T](Func`1 func, CancellationToken cancellationToken, Int32 maxAttempts, Func`2 shouldRetry)\n[2026-12-14 06:30:58Z ERR  BrokerServer] #####################################################\n[2026-12-14 06:30:58Z ERR  BrokerServer] System.Threading.Tasks.TaskCanceledException: The operation was canceled.\n ---> System.IO.IOException: Unable to read data from the transport connection: Operation canceled.\n ---> System.Net.Sockets.SocketException (125): Operation canceled\n   --- End of inner exception stack trace ---\n   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)\n   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)\n   at System.Net.Security.SslStream.EnsureFullTlsFrameAsync[TIOAdapter](CancellationToken cancellationToken, Int32 estimatedSize)\n   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)\n   at System.Net.Security.SslStream.ReadAsyncInternal[TIOAdapter](Memory`1 buffer, CancellationToken cancellationToken)\n   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)\n   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\n   --- End of inner exception stack trace ---\n   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\n   at System.Net.Http.AuthenticationHelper.SendWithNtAuthAsync(HttpRequestMessage request, Uri authUri, Boolean async, ICredentials credentials, Boolean isProxyAuth, HttpConnection connection, HttpConnectionPool connectionPool, CancellationToken cancellationToken)\n   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)\n   at System.Net.Http.AuthenticationHelper.SendWithAuthAsync(HttpRequestMessage request, Uri authUri, Boolean async, ICredentials credentials, Boolean preAuthenticate, Boolean isProxyAuth, Boolean doRequestAuth, HttpConnectionPool pool, CancellationToken cancellationToken)\n   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\n   at GitHub.Services.Common.RawHttpMessageHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)\n   at GitHub.Services.Common.VssHttpRetryMessageHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)\n   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)\n[2026-12-14 06:30:58Z ERR  BrokerServer] #####################################################\n[2026-12-14 06:30:58Z ERR  BrokerServer] System.IO.IOException: Unable to read data from the transport connection: Operation canceled.\n ---> System.Net.Sockets.SocketException (125): Operation canceled\n   --- End of inner exception stack trace ---\n   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)\n   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)\n   at System.Net.Security.SslStream.EnsureFullTlsFrameAsync[TIOAdapter](CancellationToken cancellationToken, Int32 estimatedSize)\n   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)\n   at System.Net.Security.SslStream.ReadAsyncInternal[TIOAdapter](Memory`1 buffer, CancellationToken cancellationToken)\n   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)\n   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\n[2026-12-14 06:30:58Z ERR  BrokerServer] #####################################################\n[2026-12-14 06:30:58Z ERR  BrokerServer] System.Net.Sockets.SocketException (125): Operation canceled\n[2026-12-14 06:30:58Z WARN BrokerServer] Back off 11.288 seconds before next retry. 4 attempt left.\n[2026-12-14 06:30:58Z INFO BrokerMessageListener] Get next message has been cancelled.\n[2026-12-14 06:30:58Z INFO JobDispatcher] Shutting down JobDispatcher. Make sure all WorkerDispatcher has finished.\n[2026-12-14 06:30:58Z INFO Runner] Deleting Runner Session...\n[2026-12-14 06:30:58Z INFO Listener] Runner execution been cancelled.",
+      "events": [
+        {
+          "t": 285916.1434034,
+          "name": "hello",
+          "guest": 6671.66,
+          "detail": "boot_id=34268631-a92e-4b90-a53b-68c33229a51e"
+        },
+        {
+          "t": 285995.744195685,
+          "name": "hello",
+          "guest": 6751.27,
+          "detail": "boot_id=34268631-a92e-4b90-a53b-68c33229a51e"
+        }
+      ]
+    }
+  ],
+  "github": [
+    {
+      "t": 0.4,
+      "runner": [
+        [
+          "offline",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 15.7,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 31.1,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 46.5,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 61.9,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 77.3,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 92.7,
+      "runner": [
+        [
+          "offline",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 108.1,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 123.4,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 138.8,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 154.3,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 169.7,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 185.1,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 200.5,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 215.9,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 231.3,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 246.7,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 262.1,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 277.4,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    },
+    {
+      "t": 292.8,
+      "runner": [
+        [
+          "online",
+          false
+        ]
+      ]
+    }
+  ]
+}

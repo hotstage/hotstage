@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# hs-emit: write one line to the host over /dev/hvc0, under a lock so that
+# lines from the agent and from background jobs never interleave.
+set -euo pipefail
+{
+  flock 9
+  printf '%s\n' "$*" >/dev/hvc0
+} 9>/run/hs-agent.lock

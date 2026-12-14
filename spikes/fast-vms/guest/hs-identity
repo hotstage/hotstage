@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# hs-identity <hostname> <machine-id> <host epoch seconds> <base64 seed>:
+# the uniqueness hook run in a clone just after restore. Each step is timed.
+set -euo pipefail
+host=$1 mid=$2 epoch=$3 seed=$4
+t() { printf '%s %s\n' "$1" "$(cut -d' ' -f1 /proc/uptime)"; }
+
+t start
+# Clock: step to the host's time, then let chrony take over again.
+date -s "@$epoch" >/dev/null
+chronyc -m 'makestep' 'burst 4/4' >/dev/null 2>&1 || true
+t clock
+# RNG: mix host-provided randomness in, then force a CRNG reseed
+# (RNDRESEEDCRNG = _IO('R', 0x07)). QEMU's vmgenid device already reseeds
+# on restore; this covers backends without it.
+printf '%s' "$seed" | base64 -d >/dev/urandom
+perl -e 'open(my $f, "<", "/dev/urandom") or die; ioctl($f, 0x5207, 0) or die "RNDRESEEDCRNG: $!"'
+t rng
+printf '%s\n' "$mid" >/etc/machine-id
+t machine-id
+hostnamectl hostname "$host"
+t hostname
+rm -f /etc/ssh/ssh_host_*
+ssh-keygen -A >/dev/null
+systemctl try-restart ssh.service >/dev/null 2>&1 || true
+t ssh-keys
+mapfile -t links < <(networkctl list --no-legend | awk '$3 == "ether" {print $2}')
+networkctl renew "${links[@]}" >/dev/null 2>&1 || true
+t dhcp
+ip neigh flush all
+t neigh
