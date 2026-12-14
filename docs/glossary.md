@@ -37,7 +37,7 @@ GitHub's own terms (workflow, job, step, action, runner, matrix, artifact, annot
 | **Local run** | A run of an entry by Hotstage, for comparison |
 | **Masked value** | A detail value that differs between reference runs, and so isn't compared. See [Unstable values](parity/results.md#unstable-values) |
 | **Match** | Category of a unit whose every compared signal agrees with the reference |
-| **Met** | A target is met when it holds in the stated number of consecutive nightly suite runs. See [How targets are measured](parity/targets.md#how-targets-are-measured) |
+| **Met** | A target is met when it holds in the stated number of consecutive suite runs. See [How targets are measured](parity/targets.md#how-targets-are-measured) |
 | **Mismatch** | Category of a unit with a confirmed difference in at least one compared signal |
 | **Mode** | One of Hotstage's three ways of running: fast, full fidelity or hybrid ([charter](../CHARTER.md#design-principles)). Rates are per mode |
 | **Nested virtualisation** | Running a virtual machine inside a job's virtual machine, as `/dev/kvm` on Linux or WSL 2 on Windows need. Jobs that need it are unsupported on hosts without it |

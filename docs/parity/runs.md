@@ -159,7 +159,7 @@ How many runs on GitHub the rules above need, as input for unit P0-16 (the quest
 - 26 entries are volatile (`time-dependent` or `external-content`) and need a fresh baseline in every suite run; the other 174 are refreshed every 30 days. Other refresh triggers (a run key change, a label moving, a new spec version) are left out.
 - **Mismatch rate:** 20% of entries mismatch after their first local run, the level of the phase 3 target. Confirmation runs are local, so they cost GitHub nothing. Extension runs (3 more reference runs) are needed only where the local or reference values vary ([The procedure](results.md#the-procedure), step 6): assumed to be 1 mismatch in 4, so 5% of entries, 10 a night. The upper bound, every mismatch extended, is 40 entries. With 5 reference runs, extension is still counted as 3 more runs, so the limit of 6 valid runs would have to rise to 8; if it stays at 6, extensions add 1 run, not 3.
 - Extension runs have the corpus's average jobs per run: 4.61 (722 job units and 200 probe jobs over 200 entries).
-- One suite run a night; reference runs aren't shared between modes.
+- One suite run a night. The suite's cadence is set in unit P2-14, not yet; a different cadence scales the nightly and 30-day figures. Reference runs aren't shared between modes.
 - These figures depend on how often GitHub disagrees with itself, and will be restated with intervals from the pilot.
 
 **Job units by operating system,** for all entries and for the volatile ones:
