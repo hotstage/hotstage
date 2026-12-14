@@ -322,7 +322,7 @@ def render(data):
     targets = [
         ("Phase 3", "Linux x64, features in Phase 3", lx, lambda d: scope(d["features"]) <= 3),
         ("Phase 4", "Linux x64, features in Phases 3-4", lx, lambda d: scope(d["features"]) <= 4),
-        ("Phase 5", "Linux x64, all", lx, lambda d: True),
+        ("Phase 5", "Linux x64, no Phase 8 features", lx, lambda d: scope(d["features"]) <= 5),
         ("Phase 6", "macOS arm64, all", ma, lambda d: True),
         ("Phase 7", "Windows x64, all", wx, lambda d: True),
         ("1.0", "Linux x64, all", lx, lambda d: True),

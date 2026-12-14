@@ -10,12 +10,13 @@ This document sets the parity rates Hotstage must reach at each phase of the pro
 
 1. **Mode.** Every target is measured in full-fidelity mode, unless it says otherwise. Fast-mode and hybrid-mode rates are reported separately and never pooled with full-fidelity rates ([Modes](parity-rate.md#modes)).
 2. **The bar is the point estimate.** A target is a rate over a named subset of the corpus. It holds in a suite run when the rate's point estimate, *M* / *J*, is at or above the target. The 95% Wilson interval is reported beside it ([The formula](parity-rate.md#the-formula)), but isn't used as the bar: neither its lower nor its upper bound decides whether a target holds.
-3. **Met means held.** A target is **met** when it holds in the stated number of consecutive nightly suite runs. A suite run that doesn't finish, or that fails the [measurement conditions](#measurement-conditions), breaks the sequence; the count starts again.
-4. **Entry parity per platform.** A target on the entries of one operating system and architecture is a target on their [slices](parity-rate.md#by-operating-system-and-architecture): the job units of each entry that run there, combined by the entry-level order. An entry with Linux and Windows jobs counts once in the Linux subset and once in the Windows subset. Entry signals (the trigger decision, artifacts) belong to no slice, so a per-platform rate doesn't judge them; the full-corpus entry parity does.
-5. **Job parity.** Each target's job parity is the **entry-weighted job parity** over the same slices: the mean, over the subset's slices, of each slice's share of matching job units. It is the progress measure the specification recommends ([Entry-weighted job parity](parity-rate.md#entry-weighted-job-parity)). The raw job parity, with its Wilson interval, is reported beside it.
-6. **What is compared.** The signals of [Units and signals](units-and-signals.md), except **step summaries**, which are left out of every target until a spike finds a way to read them on GitHub ([Step summaries](units-and-signals.md#step-summaries)).
-7. **Egress.** Any target that depends on recording network egress applies to Linux jobs only at first, because the recording mechanism is expected on Linux first ([Safety](runs.md#safety-requirements-for-reference-runs)).
-8. **Subsets by phase.** A phase's subset holds the entries whose every [feature](../../corpus/features.yaml) belongs to that phase or an earlier one, by the [feature-to-phase mapping](#feature-to-phase-mapping). An entry with no features belongs to phase 3.
+3. **Met means held.** A target is **met** when it holds in the stated number of consecutive suite runs. A suite run that doesn't finish, or that fails the [measurement conditions](#measurement-conditions), breaks the sequence; the count starts again.
+4. **Cadence.** How often suite runs happen is set in unit P2-14, not here. A daily cadence isn't assumed: at 3 VMs in parallel, the Linux reference host finishes a suite run within 24 hours only if the mean job takes about 6 minutes or less ([Concerns](#concerns), 9).
+5. **Entry parity per platform.** A target on the entries of one operating system and architecture is a target on their [slices](parity-rate.md#by-operating-system-and-architecture): the job units of each entry that run there, combined by the entry-level order. An entry with Linux and Windows jobs counts once in the Linux subset and once in the Windows subset. Entry signals (the trigger decision, artifacts) belong to no slice, so a per-platform rate doesn't judge them; the full-corpus entry parity does.
+6. **Job parity.** Each target's job parity is the **entry-weighted job parity** over the same slices: the mean, over the subset's slices, of each slice's share of matching job units. It is the progress measure the specification recommends ([Entry-weighted job parity](parity-rate.md#entry-weighted-job-parity)). The raw job parity, with its Wilson interval, is reported beside it.
+7. **What is compared.** The signals of [Units and signals](units-and-signals.md), except **step summaries**, which are left out of every target until a spike finds a way to read them on GitHub ([Step summaries](units-and-signals.md#step-summaries)).
+8. **Egress.** Any target that depends on recording network egress applies to Linux jobs only at first, because the recording mechanism is expected on Linux first ([Safety](runs.md#safety-requirements-for-reference-runs)).
+9. **Subsets by phase.** A phase's subset holds the entries whose every [feature](../../corpus/features.yaml) belongs to that phase or an earlier one, by the [feature-to-phase mapping](#feature-to-phase-mapping). An entry with no features belongs to phase 3.
 
 ## The targets
 
@@ -23,26 +24,29 @@ This document sets the parity rates Hotstage must reach at each phase of the pro
 | --- | --- | ---: | ---: | --- | --- |
 | Phase 3 (alpha) | Linux x64 entries whose features are all in phase 3 scope | 80% | 90% | 7 consecutive suite runs | |
 | Phase 4 | Linux x64 entries whose features are all in phase 3 or 4 scope | 85% | 92% | 7 consecutive suite runs | |
-| Phase 5 | All Linux x64 entries | 85% | 93% | 7 consecutive suite runs | No ignored workflow keys |
+| Phase 5 | Linux x64 entries that use no phase 8 feature | 85% | 93% | 7 consecutive suite runs | No ignored workflow keys |
 | Phase 6 | macOS entries | 80% | 90% | 7 consecutive suite runs | |
 | Phase 7 | Windows entries | 75% | 88% | 7 consecutive suite runs | |
-| Phase 8 | Entries with the `oidc` feature, in hybrid mode | 95% | none | 7 consecutive suite runs | Local-issuer mode reported only |
-| 1.0 | The full current corpus: Linux, macOS, Windows | 92%, 88%, 85% | 97%, 95%, 93% | 30 consecutive nightly suite runs | No single-run drop of more than 2 points |
+| Phase 8 (indicative) | Entries with the `oidc` feature, in hybrid mode | All OIDC entries match; 95% once there are 30 | none | 7 consecutive suite runs | Local-issuer mode reported only |
+| 1.0 | The full current corpus: Linux, macOS, Windows | 92%, 88%, 85% | 97%, 95%, 93% | 30 consecutive suite runs | No single suite run in which more than 2 entries of an OS subset change from match to another category |
 
 Notes on the table:
 
 - **Held for.** The proposal states 7 runs for phase 3 and 30 for 1.0. For phases 4 to 8 it states none; 7 is assumed here, as for phase 3 ([Concerns](#concerns)).
-- **Platforms.** "Linux x64" means jobs on GitHub's Linux x64 labels; "macOS" means macOS arm64 (Apple silicon) jobs; "Windows" means Windows x64 jobs. The 1.0 targets use the same three. Jobs on Linux arm64 and Windows arm64, and macOS x64 (Intel) jobs, have no target (below).
+- **Platforms.** "Linux x64" means jobs on GitHub's Linux x64 labels; "macOS" means macOS arm64 (Apple silicon) jobs; "Windows" means Windows x64 jobs. The 1.0 targets use the same three.
+- **Phase 5 subset.** It leaves out the 36 Linux x64 entries that use a phase 8 feature (`github-token-api` or `oidc`), whose features come later: 152 entries. Their results are reported. The 1.0 Linux target uses all 188 Linux x64 entries.
+- **1.0 scope.** The 1.0 targets cover the Linux x64, macOS arm64 and Windows x64 slices. The Linux arm64 (17), Windows arm64 (8) and macOS x64 (10) slices are reported with no target. macOS x64 (Intel) jobs may prove to be a hard limit, pending research R09.
 - **No ignored workflow keys** (phase 5). Every key of GitHub's workflow syntax that appears in a Linux x64 entry is either acted on as GitHub does, or named in the fidelity report as skipped or different. A key that Hotstage reads past without doing anything, and without saying so, fails the condition, whatever the rates.
-- **Phase 8.** OIDC tokens in hybrid mode come from GitHub, so their claims can match. In local-issuer mode, Hotstage issues its own tokens, whose issuer and claims differ from GitHub's by design: that mode's rate is reported, with no target.
+- **Phase 8.** The target is **indicative** until the corpus has at least 30 entries with the `oidc` feature; until then, it is that **all OIDC entries match in hybrid mode** (5 of 5 today). From 30 entries, it is 95% entry parity. OIDC tokens in hybrid mode come from GitHub, so their claims can match. In local-issuer mode, Hotstage issues its own tokens, whose issuer and claims differ from GitHub's by design: that mode's rate is reported, with no target.
 - **Figures that depend on flakiness** (how many units are flaky and left out, the rates of mismatch and extension runs, the run volume) are estimates today. They will be restated with intervals from the empirical pilot that research run R05 designs.
-- **No single-run drop of more than 2 points** (1.0). In none of the 30 runs may an operating system's entry parity be more than 2 percentage points below its value in the run before.
+- **The 1.0 change rule.** No single suite run in which more than 2 entries of an OS subset change from match to another category. Each of the 30 runs is compared with the suite run before it, one OS subset at a time (Linux x64, macOS arm64, Windows x64), and any category other than match counts, flaky and reference error included. Counting entries rather than points treats the three subsets alike, whatever their size.
 
 **Reported, with no target until a later decision:**
 
 - **Fast mode**, on every subset.
 - **arm64 jobs**: Linux arm64 and Windows arm64 slices.
 - **x64 jobs on arm64 hosts** ([Measurement conditions](#x64-jobs-on-arm64-hosts)), which includes macOS x64 jobs on Apple silicon Macs.
+- **Linux x64 entries with phase 8 features**, until 1.0.
 
 ## Measurement conditions
 
@@ -152,7 +156,7 @@ Each cell: entries / jobs / job units.
 | --- | --- | ---: | ---: | ---: | --- |
 | Phase 3 | Linux x64, features in Phase 3 | 59 | 62 | 64 | no |
 | Phase 4 | Linux x64, features in Phases 3-4 | 80 | 85 | 90 | no |
-| Phase 5 | Linux x64, all | 188 | 309 | 508 | no |
+| Phase 5 | Linux x64, no Phase 8 features | 152 | 239 | 405 | no |
 | Phase 6 | macOS arm64, all | 46 | 58 | 84 | no |
 | Phase 7 | Windows x64, all | 47 | 59 | 92 | no |
 | 1.0 | Linux x64, all | 188 | 309 | 508 | no |
@@ -211,27 +215,29 @@ Assuming no flaky or reference-error entries, so that every entry is judged:
 | --- | ---: | ---: | ---: | --- | ---: |
 | Phase 3, 80% | 59 | 48 | 11 | 69.6% to 89.3% | 1.7 points |
 | Phase 4, 85% | 80 | 68 | 12 | 75.6% to 91.2% | 1.3 points |
-| Phase 5, 85% | 188 | 160 | 28 | 79.3% to 89.5% | 0.5 points |
+| Phase 5, 85% | 152 | 130 | 22 | 79.1% to 90.2% | 0.7 points |
 | Phase 6, 80% | 46 | 37 | 9 | 66.8% to 89.3% | 2.2 points |
 | Phase 7, 75% | 47 | 36 | 11 | 62.8% to 86.4% | 2.1 points |
-| Phase 8, 95% | 5 | 5 | 0 | 56.6% to 100% | 20 points |
+| Phase 8, all (indicative) | 5 | 5 | 0 | 56.6% to 100% | 20 points |
 | 1.0 Linux, 92% | 188 | 173 | 15 | 87.3% to 95.1% | 0.5 points |
 | 1.0 macOS, 88% | 46 | 41 | 5 | 77.0% to 95.3% | 2.2 points |
 | 1.0 Windows, 85% | 47 | 40 | 7 | 72.3% to 92.6% | 2.1 points |
 
 ## Concerns
 
-1. **Phase 8 is indicative only.** Five entries have the `oidc` feature. At 95%, all five must match, so the target is "every OIDC entry matches"; one miss gives 80%, and the interval at 5 of 5 runs from 56.6% to 100%. Reaching 30 would need 25 more OIDC entries, which needs a corpus change.
-2. **Phase 5 may be out of reach before phase 8.** By the mapping, 36 of the 188 Linux x64 entries use a phase 8 feature: 33 call the API with `GITHUB_TOKEN` (`github-token-api`), and 3 others use only `oidc`. If none of them matches, Linux x64 entry parity is at most 152 of 188, 80.9%, below the 85% target. Phase 5 is then met only if at least 8 of them match before phase 8, which means calls to the API with `GITHUB_TOKEN` must largely work by phase 5. Either the plan puts that API work before phase 5 (then `github-token-api` belongs to phase 3, 4 or 5 in the mapping: with it in phase 3, the phase 3 subset grows from 59 to 64 entries), or the phase 5 subset should leave out entries with phase 8 features.
-3. **The phase 3 subset depends on the mapping, and is small workflows.** It has 59 entries but only 64 job units: almost all are single-job workflows. With static matrices in phase 5 it would have 53 entries; with `permissions` in phase 8, 42. All stay above 30, but the alpha target says little about workflows with several jobs.
-4. **The 2-point drop rule is strict on macOS and Windows.** With 46 and 47 slices, one entry is worth 2.2 and 2.1 points, so the rule at 1.0 allows no entry at all to stop matching from one run to the next on those systems, while Linux allows three. Volatile entries get fresh baselines every night, which makes a one-entry change likely within 30 runs. A rule in entries rather than points (such as no drop of more than 1 entry on macOS and Windows, 3 on Linux), or a drop measured against a 7-run mean, would treat the three systems alike.
-5. **"Job parity" is read as the entry-weighted job parity.** The proposal says "job parity", and the specification makes the entry-weighted job parity the progress measure, so this document uses it. It has no Wilson interval, which the measurement rules ask for; the raw job parity's interval is reported instead. If raw job parity is meant, the large matrices weigh more: 315 of the 508 Linux x64 job units belong to phase 5 scope entries.
-6. **1.0 isn't the full corpus.** "The full current corpus" leaves out 17 Linux arm64 slices, 8 Windows arm64 slices and 10 macOS x64 slices, which have no target. The 1.0 per-system subsets are the same as the phase 5, 6 and 7 subsets.
-7. **Phases 4 to 8 state no run count.** 7 consecutive suite runs is assumed.
-8. **macOS targets wait for hardware.** Neither M1 Mac can host a GitHub-sized macOS VM, so phase 6 can't be assessed until a larger Mac is sourced.
-9. **A nightly Linux suite run may not fit in a night.** At 3 VMs in parallel, the Linux host gets through 508 job units, plus 188 probe jobs, plus up to 2 confirmation runs of each mismatched entry. To finish within 24 hours, the mean job must take no more than about 6 minutes (3 × 1,440 minutes / 696 jobs), before confirmations. Job durations aren't known yet. Linux and Windows also share the machine, so "consecutive nightly" runs of both need a schedule.
-10. **Reference run volume.** Nightly suite runs need fresh reference runs for volatile entries: about 108 workflow runs a night at the assumed mismatch rate, 160 if baselines need 5 runs, and about 3,760 or 5,670 in 30 days ([Reference run volume](runs.md#reference-run-volume)). The R05 pilot adds about 531 runs over 5 weeks. Whether that is within R03's low-volume limit is for P0-16 to settle with GitHub.
-11. **Nested virtualisation on the Windows host is unchecked.** The WSL 2 entry (`nix-community--nixos-wsl--on-push`) needs it inside a Windows guest. Whether the Windows reference host provides it is to be checked; if not, that entry's Windows slice is unsupported there.
+The maintainer's review of this pull request resolved some of the concerns first raised here. Each item says where it stands.
+
+1. **Phase 8 is indicative only. Resolved.** The target is labelled indicative, and is "all OIDC entries match in hybrid mode" until the corpus has at least 30 OIDC entries. Five entries have the `oidc` feature today; reaching 30 needs 25 more, which needs a corpus change.
+2. **Phase 5 may be out of reach before phase 8. Resolved.** The phase 5 subset now leaves out the 36 Linux x64 entries with a phase 8 feature (33 call the API with `GITHUB_TOKEN`, 3 others use only `oidc`). With them, entry parity could reach at most 152 of 188, 80.9%, if none matched; without them, the subset is 152 entries and 85% is reachable. The 1.0 Linux target still uses all 188.
+3. **The phase 3 subset depends on the mapping, and is small workflows. Open.** It has 59 entries but only 64 job units: almost all are single-job workflows. With static matrices in phase 5 it would have 53 entries; with `permissions` in phase 8, 42. All stay above 30, but the alpha target says little about workflows with several jobs.
+4. **The 2-point drop rule is strict on macOS and Windows. Resolved.** The rule now counts entries, not points: no suite run in which more than 2 entries of an OS subset change from match to another category. Under the old rule, one entry (2.2 and 2.1 points) was already too many on macOS and Windows, while Linux allowed three.
+5. **"Job parity" is read as the entry-weighted job parity. Open.** The proposal says "job parity", and the specification makes the entry-weighted job parity the progress measure, so this document uses it. It has no Wilson interval, which the measurement rules ask for; the raw job parity's interval is reported instead. If raw job parity is meant, the large matrices weigh more: 315 of the 508 Linux x64 job units belong to phase 5 scope entries.
+6. **1.0 isn't the full corpus. Resolved.** The document now says that the Linux arm64, Windows arm64 and macOS x64 slices are reported with no target, and that macOS x64 (Intel) jobs may prove to be a hard limit, pending research R09.
+7. **Phases 4 to 8 state no run count. Open.** 7 consecutive suite runs is assumed.
+8. **macOS targets wait for hardware. Open.** Neither M1 Mac can host a GitHub-sized macOS VM, so phase 6 can't be assessed until a larger Mac is sourced.
+9. **A daily Linux suite run may not fit in a day. Passed to P2-14.** Targets now count consecutive suite runs, not nightly ones, and P2-14 sets the cadence. The estimate it starts from: at 3 VMs in parallel, the Linux host gets through 508 job units, plus 188 probe jobs, plus up to 2 confirmation runs of each mismatched entry. To finish within 24 hours, the mean job must take no more than about 6 minutes (3 × 1,440 minutes / 696 jobs), before confirmations. Job durations aren't known yet. Linux and Windows share the machine, so their suite runs need a schedule.
+10. **Reference run volume. Partly resolved.** The volume figures assume one suite run a night; the cadence P2-14 sets will change them. At that assumption: about 108 workflow runs a night at the assumed mismatch rate, 160 if baselines need 5 runs, and about 3,760 or 5,670 in 30 days ([Reference run volume](runs.md#reference-run-volume)). The R05 pilot adds about 531 runs over 5 weeks. Whether that is within R03's low-volume limit is for P0-16 to settle with GitHub.
+11. **Nested virtualisation on the Windows host is unchecked. Open.** The WSL 2 entry (`nix-community--nixos-wsl--on-push`) needs it inside a Windows guest. Whether the Windows reference host provides it is to be checked; if not, that entry's Windows slice is unsupported there.
 
 ## When a target is missed
 
