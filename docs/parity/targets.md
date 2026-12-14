@@ -45,7 +45,7 @@ Notes on the table:
 
 - **Fast mode**, on every subset.
 - **arm64 jobs**: Linux arm64 and Windows arm64 slices.
-- **x64 jobs on arm64 hosts** ([Measurement conditions](#x64-jobs-on-arm64-hosts)), which includes macOS x64 jobs on Apple silicon Macs.
+- **x64 jobs on arm64 hosts** ([Measurement conditions](#x64-jobs-on-arm64-hosts)), which includes macOS x64 jobs on Mac computers with Apple silicon.
 - **Linux x64 entries with phase 8 features**, until 1.0.
 
 ## Measurement conditions
@@ -60,9 +60,9 @@ Targets are measured on **reference hosts** that match the job's operating syste
 | --- | --- | --- |
 | Linux x64 | An x64 Linux host | AMD Ryzen 9 5900X, 12 cores and 24 threads, 64 GB of RAM, nested KVM on, running Arch Linux. This is the Linux parity reference host |
 | Windows x64 | An x64 Windows host | Windows 11 Pro, on a second SSD of the same machine, started instead of Linux (dual boot) |
-| macOS arm64 | An Apple silicon Mac | Two M1 Macs with 8 GB of RAM each. They are minimum-specification references only |
+| macOS arm64 | An Apple silicon Mac | Two Mac computers with the M1 chip and 8 GB of RAM each. They are minimum-specification references only |
 
-The 8 GB Macs can't run a GitHub-sized macOS virtual machine (7 GB, below) and leave room for the host, so **macOS targets can only be measured once a Mac able to host GitHub-sized macOS guests is available**. One will be sourced before phase 6. Until then, macOS results from the M1 Macs are reported, with their VM size, and don't count.
+The two 8 GB Mac computers can't run a GitHub-sized macOS virtual machine (7 GB, below) and leave room for the host, so **macOS targets can only be measured once a Mac able to host GitHub-sized macOS guests is available**. One will be sourced before phase 6. Until then, macOS results from the M1 Mac computers are reported, with their VM size, and don't count.
 
 Because the Linux and Windows hosts are one machine, a Linux suite run and a Windows suite run can't happen at the same time.
 
@@ -101,7 +101,7 @@ Results of x64 jobs on arm64 hosts are reported by path ([Breakdowns](parity-rat
 
 ### Virtualisation inside the job
 
-Entries that need `/dev/kvm` inside the job, such as Android emulator jobs, are measured only on hosts with nested virtualisation. Elsewhere, Hotstage declares the job skipped, so it counts as **unsupported**, and the fidelity report says why. On Macs, a Linux guest gets nested `/dev/kvm` only on M3 or later (R04); the Linux reference host has nested KVM on. One entry also needs WSL 2 inside a Windows job, which needs nested virtualisation on the Windows host in the same way; the same rule applies to it.
+Entries that need `/dev/kvm` inside the job, such as Android emulator jobs, are measured only on hosts with nested virtualisation. Elsewhere, Hotstage declares the job skipped, so it counts as **unsupported**, and the fidelity report says why. On Mac computers, a Linux guest gets nested `/dev/kvm` only on M3 or later (R04); the Linux reference host has nested KVM on. One entry also needs WSL 2 inside a Windows job, which needs nested virtualisation on the Windows host in the same way; the same rule applies to it.
 
 ## Subsets
 

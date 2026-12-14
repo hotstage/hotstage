@@ -102,7 +102,7 @@ Each suite run is also broken down by:
 
 ### Modes
 
-Hotstage has three modes: fast, full fidelity and hybrid ([charter, principle 5](../../CHARTER.md#design-principles)). Each suite run uses one mode, and rates from different modes are never pooled. An x64 job run through Rosetta on an arm64 host counts as fast mode, whatever mode the suite run uses ([By host and virtual machine](#by-host-and-virtual-machine)). A comparison of modes uses suite runs against the same baselines.
+Hotstage will have three modes: fast, full fidelity and hybrid ([charter, principle 5](../../CHARTER.md#design-principles)). Each suite run uses one mode, and rates from different modes are never pooled. An x64 job run through Rosetta on an arm64 host counts as fast mode, whatever mode the suite run uses ([By host and virtual machine](#by-host-and-virtual-machine)). A comparison of modes uses suite runs against the same baselines.
 
 ## The headline measure
 

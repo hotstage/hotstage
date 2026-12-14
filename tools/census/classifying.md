@@ -68,7 +68,7 @@ Pick the category for the root of the complaint, as far as the text shows. Use s
 - set-output, GITHUB_ENV, GITHUB_OUTPUT, step outputs, needs, if/status behaviour of steps: `runner-semantics`. Wrong values inside `${{ }}` or of contexts: `expressions-contexts`.
 - actions/checkout, copying the repository, file ownership in containers: `workspace-files`.
 - Cannot connect to the Docker daemon, socket paths, Podman, Colima: `container-engines`. Docker used by the job's own steps: `docker-in-job`.
-- Fails on arm64 or Apple Silicon: `cpu-arch`. Slow on Apple Silicon: `performance`.
+- Fails on arm64 or Apple silicon: `cpu-arch`. Slow on Apple silicon: `performance`.
 - runs-on macos or windows jobs: `os-jobs`. act itself on a Windows/macOS host (paths, WSL): `host-os`.
 - `if: ${{ !env.ACT }}` and editing workflows for local runs: `act-guards`.
 - Registration, job dispatch and runner protocol of runner services: `runner-service`.
