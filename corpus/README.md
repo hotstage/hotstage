@@ -69,7 +69,7 @@ Every field is required unless it says otherwise. No field may hold a username, 
 
 ### `schema-version`
 
-**String**, `MAJOR.MINOR`. Today `"1.0"` or `"1.1"`; write `"1.1"` in new entries. Write it in quotes, so that YAML doesn't read it as a number.
+**String**, `MAJOR.MINOR`. Today `"1.0"`, `"1.1"` or `"1.2"`; write `"1.2"` in new entries. Write it in quotes, so that YAML doesn't read it as a number.
 
 The format version the entry is written in. Tools use it to tell whether they can read the entry: see [Versions and changes](#versions-and-changes).
 
@@ -182,6 +182,22 @@ Features let tools select entries ("every entry with service containers") and le
 | `other` | list of strings | no | Anything else that makes the entry hard to run, one sentence each |
 
 `secrets` and `variables` are required, even when empty, so that "none" is stated rather than forgotten. A runner uses them to know which names it must provide before it starts.
+
+### `determinism`
+
+**List of strings**, optional, from format 1.2. Why the entry's results can change between runs with the same inputs, as one or more of these classes, each at most once:
+
+| Class | When it applies |
+| --- | --- |
+| `time-dependent` | The results depend on the date or time of the run: a check against today's date, durations written to outputs or summaries, timestamps in artifacts |
+| `external-content` | The results depend on content outside the pinned commit and the action references the run resolves, which changes over time: latest or nightly releases, vulnerability and advisory databases, links checked on the web, scripts or repositories fetched from a branch, public APIs. Installing pinned versions, or versions fixed by a lock file, doesn't count |
+| `moving-refs` | A covered job, or a local action or local reusable workflow it uses, references an action or reusable workflow by a branch name, such as `@main`. Check with `gh api repos/<owner>/<repo>/branches/<ref>`: some branches look like tags, such as `ruby/setup-ruby@v1` |
+
+Leave the field out when none applies: the entry is then treated as deterministic. Say what makes the entry depend on time or external content in `requirements.other`.
+
+The comparison rules use the field: entries that are `time-dependent` or `external-content` get a fresh set of reference runs every time the corpus runs, and every action reference is pinned to the commit GitHub resolved, whatever the class. See [Running the comparison](../docs/parity/runs.md#determinism).
+
+An entry with `determinism` must state `schema-version` `"1.2"` or later.
 
 ### `licence`
 
@@ -314,12 +330,13 @@ Feature ids are permanent: never rename, reuse or remove one, because results an
 
 ## Versions and changes
 
-The format has a version, `MAJOR.MINOR`, which each entry states in `schema-version`. It covers the entry schema and the meaning of every field. Today's version is **1.1**.
+The format has a version, `MAJOR.MINOR`, which each entry states in `schema-version`. It covers the entry schema and the meaning of every field. Today's version is **1.2**.
 
 | Version | Change |
 | --- | --- |
 | 1.0 | The first format |
 | 1.1 | Adds the optional [`variant`](#variant), so that one workflow can have several entries. The id gains the variant as a fourth part |
+| 1.2 | Adds the optional [`determinism`](#determinism), which says why an entry's results can change between runs |
 
 - **Backwards-compatible additions bump the minor version**, for example 1.0 to 1.1. These are a new optional field, or a new allowed value such as a new event name or operating system. The schema's `schema-version` enum gains the new version, and existing entries stay valid without change. A tool that reads 1.N reads every entry from 1.0 to 1.N. An entry that uses an addition must state the version that added it.
 - **Anything else needs a new major version**, for example 1.x to 2.0. That includes removing or renaming a field, adding a required field, narrowing what a field allows, or changing a field's meaning. The same pull request migrates every entry to the new version, so that all entries always share one major version.
