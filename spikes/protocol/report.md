@@ -266,7 +266,7 @@ The setters are `NodeScriptActionHandler.cs:54-92`, `ContainerActionHandler.cs:2
 
 ## 7. Cases: ran or skipped
 
-All 24 cases ran in 7 workflow runs. None was skipped.
+All 24 cases ran in 7 workflow runs (6 dispatches and 1 re-run of failed jobs). None was skipped.
 
 | Case | Fixture folder(s) | Result |
 | --- | --- | --- |
@@ -307,3 +307,16 @@ Self-hosted jobs use no GitHub-hosted minutes. actionlint 1.7.12 rejects the `ba
 - **Docker image pulls bypassed the proxy.** The guest's Docker daemon had no proxy settings, so registry traffic, including o09's ghcr login, isn't in the fixtures.
 - **No retry, refresh, update, OIDC, cache or artifact traffic happened**, so rows 19 and 22 to 25, and `X-Is-Retry`, are known from source only.
 - **The idle runners' session delete wasn't captured.** Their registrations were deleted and the VM was stopped while they polled.
+
+## 9. Raw captures and the spike CA
+
+- **The spike CA has been deleted.** It was trusted only inside the guest, which no longer exists, and never on the host. A rerun creates a new one.
+- **The raw captures stay in `~/hotstage-spike/protocol/raw/` (mode 0700) on the capture machine until the owner decides.** They are the only way to:
+  - rerun or fix the sanitiser and regenerate `fixtures/` byte for byte;
+  - repeat the known-value check;
+  - read a body that the fixtures omit or summarise.
+- **None of their credentials still works:**
+  - Every runner registration has been deleted, so the JIT configs and RSA keys are dead.
+  - The OAuth and job tokens and the SAS URLs expire by 16:32 UTC on 14 Dec 2026, the latest expiry in the capture.
+  - The test secret is a dummy value, and it has been deleted from the throwaway repository.
+- If the owner decides against keeping them, run `rm -r ~/hotstage-spike/protocol/raw`.
