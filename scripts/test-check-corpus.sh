@@ -165,5 +165,42 @@ add_entry example--repo--ci--dispatch-copy.yaml \
   '.variant = "dispatch" | .id = "example--repo--ci--dispatch"'
 expect fail "two entries with the same workflow and variant" "is also used by"
 
+new_corpus
+add_entry example--repo--ci.yaml '.schema-version = "1.2"'
+expect pass "a format 1.2 entry without determinism"
+
+new_corpus
+add_entry example--repo--ci.yaml \
+  '.schema-version = "1.2" | .determinism = ["time-dependent", "external-content", "moving-refs"]'
+expect pass "a format 1.2 entry with every determinism class"
+
+new_corpus
+add_entry example--repo--ci.yaml '.determinism = ["moving-refs"]'
+expect fail "determinism in an entry that states format 1.1" "schema-version"
+
+new_corpus
+add_entry example--repo--ci.yaml \
+  '.schema-version = "1.0" | .determinism = ["moving-refs"]'
+expect fail "determinism in an entry that states format 1.0" "schema-version"
+
+new_corpus
+add_entry example--repo--ci.yaml \
+  '.schema-version = "1.2" | .determinism = ["date-dependent"]'
+expect fail "a determinism class that doesn't exist" "determinism"
+
+new_corpus
+add_entry example--repo--ci.yaml \
+  '.schema-version = "1.2" | .determinism = ["moving-refs", "moving-refs"]'
+expect fail "a determinism class listed twice" "determinism"
+
+new_corpus
+add_entry example--repo--ci.yaml '.schema-version = "1.2" | .determinism = []'
+expect fail "an empty determinism list" "determinism"
+
+new_corpus
+add_entry example--repo--ci.yaml \
+  '.schema-version = "1.2" | .determinism = "moving-refs"'
+expect fail "determinism as a string, not a list" "determinism"
+
 printf '\n%d of %d cases passed.\n' "$((cases - failures))" "$cases"
 ((failures == 0))
