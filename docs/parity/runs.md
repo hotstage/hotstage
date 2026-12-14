@@ -2,7 +2,7 @@
 
 This document defines how an entry is prepared and run on both sides so that the runs can be compared: the prepared commit, the identity both sides present, how each trigger is simulated, how state is reset, how moving references and runner images are handled, the determinism classes, the safety requirements for reference runs, and how many reference runs the rules need. The reference collector (unit P3-03) and the local corpus runner implement it.
 
-The examples call the reference organisation `hotstage-corpus`. Its real name is for P3-03 to choose.
+The reference organisation is [`hotstage-reference`](https://github.com/hotstage-reference). Its settings, the rules for using it, its capacity and the smoke test that checked it are in [The reference organisation](../reference-org.md). The examples in this specification call it `hotstage-corpus`.
 
 ## The reference organisation
 
