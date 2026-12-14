@@ -57,7 +57,7 @@ Each excluded workflow counted once, under its first reason. `no-safe-job:<reaso
 
 | Reason | Workflows |
 | --- | ---: |
-| `not-representative` | 60 |
+| `not-representative` | 65 |
 | `repository-specific` | 20 |
 | `unsafe-comment` | 18 |
 | `unsafe-release` | 12 |
@@ -67,7 +67,6 @@ Each excluded workflow counted once, under its first reason. `no-safe-job:<reaso
 | `unsafe-deploy` | 8 |
 | `needs-secrets` | 7 |
 | `unsafe-external` | 6 |
-| `naming` | 5 |
 | `unsafe-notify` | 3 |
 | `too-heavy` | 2 |
 
@@ -75,11 +74,11 @@ Each excluded workflow counted once, under its first reason. `no-safe-job:<reaso
 
 | Measure | Entries | Target |
 | --- | ---: | ---: |
-| Entries with a macOS job | 45 | 30 |
-| Entries with a Windows job | 46 | 30 |
+| Entries with a macOS job | 46 | 30 |
+| Entries with a Windows job | 47 | 30 |
 | Entries with an arm64 job on Linux or Windows | 19 | 15 |
-| Entries with an arm64 job, macOS included | 50 | none |
-| Entries with Linux x64 jobs only | 136 | none |
+| Entries with an arm64 job, macOS included | 51 | none |
+| Entries with Linux x64 jobs only | 135 | none |
 
 Entries by operating system and architecture (an entry with several is counted under each):
 
@@ -87,10 +86,10 @@ Entries by operating system and architecture (an entry with several is counted u
 | --- | --- | ---: |
 | linux | arm64 | 17 |
 | linux | x64 | 188 |
-| macos | arm64 | 45 |
+| macos | arm64 | 46 |
 | macos | x64 | 10 |
 | windows | arm64 | 8 |
-| windows | x64 | 46 |
+| windows | x64 | 47 |
 
 Total entries: 200.
 
@@ -102,32 +101,32 @@ Entries that list each feature, by the operating systems and architectures of th
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | `job-dependencies` | 5 | 40 | 39 | 19 | 21 | 20 | yes |
 | `job-outputs` | 5 | 20 | 20 | 7 | 7 | 7 | yes |
-| `matrix` | 80 | 82 | 78 | 36 | 37 | 40 | yes |
-| `matrix-include-exclude` | 30 | 37 | 36 | 23 | 23 | 26 | yes |
+| `matrix` | 80 | 83 | 79 | 37 | 38 | 41 | yes |
+| `matrix-include-exclude` | 30 | 38 | 37 | 24 | 24 | 27 | yes |
 | `dynamic-matrix` | 10 | 11 | 11 | 2 | 3 | 2 | yes |
-| `matrix-controls` | 30 | 60 | 58 | 33 | 32 | 37 | yes |
+| `matrix-controls` | 30 | 61 | 59 | 34 | 33 | 38 | yes |
 | `reusable-workflow` | 15 | 25 | 25 | 3 | 6 | 5 | yes |
-| `conditionals` | 60 | 97 | 92 | 38 | 41 | 41 | yes |
-| `status-functions` | 5 | 42 | 40 | 15 | 18 | 16 | yes |
+| `conditionals` | 60 | 98 | 93 | 39 | 42 | 42 | yes |
+| `status-functions` | 5 | 43 | 41 | 16 | 19 | 17 | yes |
 | `continue-on-error` | 5 | 17 | 15 | 7 | 8 | 8 | yes |
 | `timeouts` | 5 | 37 | 33 | 18 | 15 | 18 | yes |
-| `concurrency` | 5 | 49 | 46 | 17 | 21 | 18 | yes |
-| `permissions` | 5 | 91 | 84 | 24 | 26 | 26 | yes |
+| `concurrency` | 5 | 50 | 47 | 18 | 22 | 19 | yes |
+| `permissions` | 5 | 92 | 85 | 25 | 27 | 27 | yes |
 | `environments` | 5 | 5 | 5 | 1 | 1 | 1 | yes |
 | `background-steps` | 5 | 5 | 5 | 0 | 1 | 0 | yes |
 | `run-defaults` | 5 | 17 | 16 | 9 | 10 | 9 | yes |
-| `shell-pwsh` | 5 | 42 | 37 | 26 | 37 | 27 | yes |
+| `shell-pwsh` | 5 | 43 | 38 | 27 | 38 | 28 | yes |
 | `shell-powershell` | 5 | 6 | 5 | 3 | 5 | 3 | yes |
 | `shell-cmd` | 5 | 8 | 6 | 4 | 8 | 4 | yes |
-| `shell-python` | 5 | 5 | 5 | 2 | 2 | 2 | yes |
+| `shell-python` | 5 | 6 | 6 | 3 | 3 | 3 | yes |
 | `shell-sh` | 5 | 6 | 5 | 4 | 5 | 4 | yes |
 | `custom-shell` | 5 | 11 | 11 | 6 | 8 | 6 | yes |
-| `workflow-commands` | 5 | 33 | 31 | 17 | 16 | 18 | yes |
+| `workflow-commands` | 5 | 34 | 32 | 18 | 17 | 19 | yes |
 | `step-outputs` | 5 | 67 | 63 | 22 | 28 | 24 | yes |
 | `github-env` | 5 | 35 | 33 | 20 | 22 | 20 | yes |
-| `github-path` | 60 | 125 | 118 | 41 | 42 | 43 | yes |
+| `github-path` | 60 | 126 | 119 | 42 | 43 | 44 | yes |
 | `step-summary` | 5 | 13 | 12 | 4 | 5 | 5 | yes |
-| `javascript-action` | 150 | 191 | 179 | 45 | 46 | 50 | yes |
+| `javascript-action` | 150 | 192 | 180 | 46 | 47 | 51 | yes |
 | `docker-action` | 15 | 20 | 20 | 4 | 4 | 5 | yes |
 | `composite-action` | 30 | 68 | 67 | 20 | 21 | 22 | yes |
 | `local-action` | 15 | 21 | 20 | 9 | 9 | 10 | yes |
@@ -140,8 +139,8 @@ Entries that list each feature, by the operating systems and architectures of th
 | `git-history` | 25 | 38 | 36 | 12 | 13 | 13 | yes |
 | `git-submodules` | 15 | 17 | 16 | 8 | 8 | 9 | yes |
 | `git-lfs` | 5 | 5 | 4 | 2 | 1 | 2 | yes |
-| `artifacts` | 25 | 46 | 42 | 25 | 23 | 27 | yes |
-| `cache` | 60 | 87 | 81 | 33 | 31 | 35 | yes |
+| `artifacts` | 25 | 47 | 43 | 26 | 24 | 28 | yes |
+| `cache` | 60 | 88 | 82 | 34 | 32 | 36 | yes |
 | `secrets` | 5 | 5 | 5 | 3 | 3 | 3 | yes |
 | `variables` | 5 | 5 | 5 | 2 | 0 | 2 | yes |
 | `github-token-api` | 5 | 34 | 33 | 11 | 13 | 13 | yes |
@@ -149,7 +148,7 @@ Entries that list each feature, by the operating systems and architectures of th
 | `services` | 20 | 20 | 20 | 1 | 1 | 2 | yes |
 | `container-job` | 10 | 11 | 11 | 6 | 6 | 8 | yes |
 | `docker-in-job` | 10 | 15 | 15 | 6 | 6 | 7 | yes |
-| `setup-toolchain` | 100 | 121 | 115 | 40 | 40 | 42 | yes |
+| `setup-toolchain` | 100 | 122 | 116 | 41 | 41 | 43 | yes |
 | `preinstalled-tools` | 60 | 90 | 85 | 38 | 32 | 42 | yes |
 | `system-packages` | 30 | 45 | 43 | 24 | 22 | 28 | yes |
 
@@ -160,7 +159,7 @@ By the repository's primary language, as GitHub reports it.
 | Language | Entries | Share |
 | --- | ---: | ---: |
 | Rust | 16 | 8.0% |
-| Python | 14 | 7.0% |
+| Python | 15 | 7.5% |
 | Go | 11 | 5.5% |
 | Swift | 8 | 4.0% |
 | PHP | 8 | 4.0% |
@@ -171,9 +170,9 @@ By the repository's primary language, as GitHub reports it.
 | Java | 6 | 3.0% |
 | C | 5 | 2.5% |
 | Lua | 5 | 2.5% |
-| C++ | 5 | 2.5% |
 | Haskell | 4 | 2.0% |
 | Shell | 4 | 2.0% |
+| C++ | 4 | 2.0% |
 | PowerShell | 3 | 1.5% |
 | Dart | 3 | 1.5% |
 | Emacs Lisp | 3 | 1.5% |
@@ -248,16 +247,16 @@ By the repository's primary language, as GitHub reports it.
 | Stars | Entries | Share |
 | --- | ---: | ---: |
 | <1k | 79 | 39.5% |
-| 1k-10k | 59 | 29.5% |
-| >=10k | 62 | 31.0% |
+| 1k-10k | 60 | 30.0% |
+| >=10k | 61 | 30.5% |
 
 ## Triggers
 
 | Event | Entries |
 | --- | ---: |
-| `push` | 119 |
+| `push` | 120 |
 | `pull_request` | 62 |
-| `workflow_dispatch` | 19 |
+| `workflow_dispatch` | 18 |
 
 ## Census categories
 
@@ -265,21 +264,21 @@ Entries that exercise at least one feature whose first census category is the ro
 
 | Census rank | Category | Census share | Features | Entries | Share of entries |
 | ---: | --- | ---: | --- | ---: | ---: |
-| 1 | Environment drift (`env-drift`) | 14.7% | `setup-toolchain`, `preinstalled-tools`, `system-packages` | 147 | 73.5% |
-| 2 | Action resolution and runtime (`action-runtime`) | 7.5% | `javascript-action`, `docker-action` | 191 | 95.5% |
-| 4 | Expressions and contexts (`expressions-contexts`) | 6.7% | `conditionals`, `expression-functions`, `hash-files` | 108 | 54.0% |
+| 1 | Environment drift (`env-drift`) | 14.7% | `setup-toolchain`, `preinstalled-tools`, `system-packages` | 148 | 74.0% |
+| 2 | Action resolution and runtime (`action-runtime`) | 7.5% | `javascript-action`, `docker-action` | 192 | 96.0% |
+| 4 | Expressions and contexts (`expressions-contexts`) | 6.7% | `conditionals`, `expression-functions`, `hash-files` | 109 | 54.5% |
 | 5 | Workspace checkout and files (`workspace-files`) | 5.1% | `git-history`, `git-submodules`, `git-lfs` | 53 | 26.5% |
 | 6 | Reusable workflows and composite actions (`reusable-composite`) | 4.1% | `reusable-workflow`, `composite-action`, `local-action` | 83 | 41.5% |
-| 8 | Step and job semantics (`runner-semantics`) | 4.4% | `job-dependencies`, `job-outputs`, `status-functions`, `background-steps`, `run-defaults`, `shell-pwsh`, `shell-powershell`, `shell-cmd`, `shell-python`, `shell-sh`, `custom-shell`, `workflow-commands`, `step-outputs`, `github-env`, `github-path`, `step-summary` | 148 | 74.0% |
-| 11 | Artifacts and cache (`artifacts-cache`) | 3.5% | `artifacts`, `cache` | 101 | 50.5% |
+| 8 | Step and job semantics (`runner-semantics`) | 4.4% | `job-dependencies`, `job-outputs`, `status-functions`, `background-steps`, `run-defaults`, `shell-pwsh`, `shell-powershell`, `shell-cmd`, `shell-python`, `shell-sh`, `custom-shell`, `workflow-commands`, `step-outputs`, `github-env`, `github-path`, `step-summary` | 149 | 74.5% |
+| 11 | Artifacts and cache (`artifacts-cache`) | 3.5% | `artifacts`, `cache` | 102 | 51.0% |
 | 13 | Event payloads and triggers (`event-payloads`) | 2.7% | `event-payload`, `event-filters`, `dispatch-inputs` | 134 | 67.0% |
-| 14 | Matrix and strategy (`matrix-strategy`) | 2.1% | `matrix`, `matrix-include-exclude`, `dynamic-matrix`, `matrix-controls` | 83 | 41.5% |
+| 14 | Matrix and strategy (`matrix-strategy`) | 2.1% | `matrix`, `matrix-include-exclude`, `dynamic-matrix`, `matrix-controls` | 84 | 42.0% |
 | 15 | Service containers and networking (`services-networking`) | 2.6% | `services`, `container-job` | 30 | 15.0% |
 | 17 | Secrets and variables (`secrets-vars`) | 2.4% | `secrets`, `variables` | 9 | 4.5% |
 | 18 | Docker inside jobs (`docker-in-job`) | 2.2% | `docker-in-job` | 15 | 7.5% |
 | 23 | GitHub token and API access (`tokens-api`) | 1.4% | `github-token-api` | 34 | 17.0% |
 | 25 | OIDC and cloud auth (`oidc-auth`) | 0.5% | `oidc` | 5 | 2.5% |
-| 27 | Permissions concurrency timeouts environments (`workflow-controls`) | 0.7% | `continue-on-error`, `timeouts`, `concurrency`, `permissions`, `environments` | 114 | 57.0% |
+| 27 | Permissions concurrency timeouts environments (`workflow-controls`) | 0.7% | `continue-on-error`, `timeouts`, `concurrency`, `permissions`, `environments` | 115 | 57.5% |
 | 28 | Workflow changes for local runs (`act-guards`) | 0.6% | `local-run-guard` | 5 | 2.5% |
 
 ## Entries that need secrets
