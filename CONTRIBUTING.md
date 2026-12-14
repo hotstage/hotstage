@@ -209,7 +209,7 @@ RFCs will live in the `docs/rfcs/` folder, with a template. That folder is not i
 
 Hotstage is licensed under the [Apache License 2.0](LICENSE). By signing off your commits under the [DCO](DCO), you submit your contributions under that licence. You keep the copyright in your contributions; there is no copyright assignment.
 
-If your contribution includes material you didn't write, say so in the pull request: what it is, where it comes from and its licence. Keep its copyright and licence notices. Its licence must be compatible with Apache-2.0.
+If your contribution includes material you didn't write, say so in the pull request: what it is, where it comes from and its licence. Keep its copyright and licence notices. Its licence must be compatible with Apache-2.0. If the material will be included in what Hotstage publishes, add an entry for it to [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), which explains when one is needed and what it holds.
 
 ## Code of conduct
 
