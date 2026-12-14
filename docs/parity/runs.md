@@ -50,11 +50,17 @@ Only step 5 may start the entry's workflow. P3-03 must verify that events during
 
 ### Choosing the base commit
 
-Push and pull request triggers compare two commits, and workflows with path filters only run if the change touches a matching path. The collector chooses the **base commit** *B*:
+Push and pull request triggers compare two commits, and workflows with path filters only run if the change touches a matching path. GitHub's rules, from its [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) page, checked on 2026-12-13 (research R05):
+
+- Path filters are evaluated against at most **3,000 changed files** on github.com. If more files changed and the matching ones fall outside the first 3,000, the workflow doesn't run.
+- A push of more than **1,000 commits**, or a diff that times out, always runs the workflow, whatever its path filters.
+- A **tag push** skips path filters.
+
+Hotstage must apply the same rules when it decides locally. The collector chooses the **base commit** *B* so that the filters are actually evaluated:
 
 1. Start with *B* = the first parent of *P*.
 2. If the workflow's `paths` or `paths-ignore` filters for the event don't let the change *B*..*P′* through, move *B* to its own first parent, and repeat.
-3. Stop at the first *B* that lets the change through and changes at most 300 files (GitHub evaluates path filters against at most 300 changed files). If none is found within 1,000 commits, the entry can't be triggered: a reference error, which needs a change to the entry.
+3. Stop at the first *B* that lets the change through, with at most 3,000 changed files and at most 1,000 commits in *B*..*P′*. If there is none, the entry can't be triggered: a reference error, which needs a change to the entry.
 
 The change *B*..*P′* always includes the edits of the prepared commit, so a filter that lists the workflow file itself is satisfied by the first *B*. That is the case for `cli--cli--lint`, which P0-10 noted because its push trigger only fires for Go files and a few other paths: the list includes `.github/workflows/lint.yml`. A filter such as starship's, which lists only `Cargo.toml` and `Cargo.lock` files, moves *B* back until the change includes one. *B* is recorded in the baseline, and the local run uses the same *B*, so Hotstage must reach the same decision from the same two commits.
 
@@ -74,7 +80,7 @@ The default title must not make common checks fail for reasons that have nothing
 
 ### workflow_dispatch
 
-- **GitHub:** in quiet setup, the branch named by `trigger.ref` points at *P′*. The trigger is `POST /repos/{owner}/{repo}/actions/workflows/{workflow}/dispatches` with that ref and the entry's `inputs` (at most 25), which returns the run's id.
+- **GitHub:** in quiet setup, the branch named by `trigger.ref` points at *P′*. The trigger is `POST /repos/{owner}/{repo}/actions/workflows/{workflow}/dispatches` with that ref and the entry's `inputs` (at most 25). Under REST API version `2026-03-10`, which the collector pins ([Units and signals](units-and-signals.md)), it answers 200 with the run's id, `workflow_run_id`; under `2022-11-28` it does so only when the request sets `return_run_details: true` (R05, verified).
 - **Locally:** Hotstage is given the event, the ref and the inputs, and applies the inputs' defaults and types itself.
 
 ## Caches and state
@@ -143,7 +149,7 @@ The reference collector (P3-03) must meet these requirements. Reference runs use
 
 ## Reference run volume
 
-How many runs on GitHub the rules above need, as input for unit P0-16 (the questions to GitHub) and research run R06. Prices and minute allowances are deliberately left out. The counts are from [the subset tables](targets.md#subsets), for the 200 active entries of corpus v1.
+How many runs on GitHub the rules above need, as input for unit P0-16 (the questions to GitHub) and research run R06. Prices and minute allowances are deliberately left out. The counts are from [the subset tables](targets.md#subsets), for the 200 active entries of corpus v1. The figures are given for the current rule, 3 reference runs per baseline, and for 5, which the empirical pilot may require for some strata ([Decisions](targets.md#decisions)).
 
 **What a workflow run holds.** Each reference run runs the entry's job units plus the probe job, which runs on `ubuntu-latest` and so counts as Linux x64. The 200 entries have 722 job units whose platform is known, so one reference run of every entry is 922 jobs. 11 entries have matrices built at run time, whose job units can't be counted in advance, so every job count below is a lower bound.
 
@@ -151,9 +157,10 @@ How many runs on GitHub the rules above need, as input for unit P0-16 (the quest
 
 - Every reference run is valid. Each invalid run adds one more, up to 5 attempts per baseline ([Taking a baseline](baselines.md#taking-a-baseline)), and a baseline whose runs resolved references differently is taken again.
 - 26 entries are volatile (`time-dependent` or `external-content`) and need a fresh baseline in every suite run; the other 174 are refreshed every 30 days. Other refresh triggers (a run key change, a label moving, a new spec version) are left out.
-- **Mismatch rate:** 20% of entries mismatch after their first local run, the level of the phase 3 target. Confirmation runs are local, so they cost GitHub nothing. Extension runs (3 more reference runs) are needed only where the local or reference values vary ([The procedure](results.md#the-procedure), step 6): assumed to be 1 mismatch in 4, so 5% of entries, 10 a night. The upper bound, every mismatch extended, is 40 entries.
+- **Mismatch rate:** 20% of entries mismatch after their first local run, the level of the phase 3 target. Confirmation runs are local, so they cost GitHub nothing. Extension runs (3 more reference runs) are needed only where the local or reference values vary ([The procedure](results.md#the-procedure), step 6): assumed to be 1 mismatch in 4, so 5% of entries, 10 a night. The upper bound, every mismatch extended, is 40 entries. With 5 reference runs, extension is still counted as 3 more runs, so the limit of 6 valid runs would have to rise to 8; if it stays at 6, extensions add 1 run, not 3.
 - Extension runs have the corpus's average jobs per run: 4.61 (722 job units and 200 probe jobs over 200 entries).
 - One suite run a night; reference runs aren't shared between modes.
+- These figures depend on how often GitHub disagrees with itself, and will be restated with intervals from the pilot.
 
 **Job units by operating system,** for all entries and for the volatile ones:
 
@@ -163,23 +170,46 @@ How many runs on GitHub the rules above need, as input for unit P0-16 (the quest
 | Job units, all entries | 508 | 20 | 84 | 10 | 92 | 8 | 722 |
 | Job units, volatile entries | 107 | 7 | 21 | 1 | 29 | 0 | 165 |
 
-**(i) One full baseline:** 3 runs of each of the 200 entries: **600 workflow runs, 2,766 jobs.**
+**Totals:**
 
-**(ii) One nightly suite run:** fresh baselines for the 26 volatile entries, 78 runs and 573 jobs, plus extension runs for 10 entries, 30 runs and about 138 jobs: **about 108 workflow runs and 711 jobs.** At the upper bound, 40 entries extended: 198 runs and about 1,126 jobs.
+| | Workflow runs, 3 per baseline | Jobs, 3 per baseline | Workflow runs, 5 per baseline | Jobs, 5 per baseline |
+| --- | ---: | ---: | ---: | ---: |
+| (i) One full baseline | 600 | 2,766 | 1,000 | 4,610 |
+| (ii) One nightly suite run: volatile baselines | 78 | 573 | 130 | 955 |
+| (ii) One nightly suite run: extension runs | 30 | 138 | 30 | 138 |
+| (ii) One nightly suite run, total | 108 | 711 | 160 | 1,093 |
+| (ii) Upper bound, 40 entries extended | 198 | 1,126 | 250 | 1,508 |
+| (iii) 30 days: refresh of the 174 deterministic baselines | 522 | 2,193 | 870 | 3,655 |
+| (iii) 30 days, total: 30 nightly runs and one refresh | 3,762 | 23,532 | 5,670 | 36,454 |
+| (iii) Upper bound | 6,462 | 35,979 | 8,370 | 48,901 |
 
-**(iii) 30 days:** 30 nightly suite runs, and one refresh of the 174 deterministic baselines, 522 runs and 2,193 jobs: **about 3,762 workflow runs and 23,500 jobs.** At the upper bound: 6,462 runs and about 36,000 jobs. The first 30 days also take the first baseline of every entry, which the refresh replaces.
+The first 30 days also take the first baseline of every entry, which the refresh replaces.
 
-**Jobs by operating system:**
+**Jobs by operating system,** with 3 and then 5 reference runs per baseline:
 
 | | Linux x64 | Linux arm64 | macOS arm64 | macOS x64 | Windows x64 | Windows arm64 | All |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| (i) One full baseline | 2,124 | 60 | 252 | 30 | 276 | 24 | 2,766 |
-| (ii) Nightly: volatile baselines | 399 | 21 | 63 | 3 | 87 | 0 | 573 |
-| (ii) Nightly: extension runs | 106 | 3 | 13 | 2 | 14 | 1 | 138 |
-| (ii) Nightly, total | 505 | 24 | 76 | 5 | 101 | 1 | 711 |
-| (iii) 30 days: deterministic refresh | 1,725 | 39 | 189 | 27 | 189 | 24 | 2,193 |
-| (iii) 30 days, total | 16,881 | 759 | 2,457 | 162 | 3,213 | 60 | 23,532 |
+| (i) One full baseline, 3 runs | 2,124 | 60 | 252 | 30 | 276 | 24 | 2,766 |
+| (i) One full baseline, 5 runs | 3,540 | 100 | 420 | 50 | 460 | 40 | 4,610 |
+| (ii) Nightly, 3 runs | 505 | 24 | 76 | 5 | 101 | 1 | 711 |
+| (ii) Nightly, 5 runs | 771 | 38 | 118 | 7 | 159 | 1 | 1,093 |
+| (iii) 30 days, 3 runs | 16,881 | 759 | 2,457 | 162 | 3,213 | 60 | 23,532 |
+| (iii) 30 days, 5 runs | 26,011 | 1,205 | 3,843 | 240 | 5,079 | 76 | 36,454 |
 
-Linux x64 includes the probe jobs: 600 in a full baseline, 78 for the volatile baselines of a night, 30 for its extension runs. Extension jobs are split by the corpus's average per run and rounded, so the nightly rows add up to one more than their totals. A workflow run usually has jobs on one operating system, but 49 entries have jobs on more than one, so runs aren't split by operating system.
+Linux x64 includes the probe jobs. Extension jobs are split by the corpus's average per run and rounded, so the nightly rows add up to one more than their totals. A workflow run usually has jobs on one operating system, but 49 entries have jobs on more than one, so runs aren't split by operating system.
 
-Volatile baselines are most of the volume: 2,340 of the 3,762 runs in 30 days. Judging volatile entries weekly rather than nightly would cut that share to about 330 runs, but targets would then be held over weekly runs for them. The empirical pilot that R05 designs may also show whether fewer reference runs per baseline classify flakiness well enough.
+Volatile baselines are most of the volume: 2,340 of the 3,762 runs in 30 days with 3 runs per baseline. Judging volatile entries weekly rather than nightly would cut that share to about 330 runs, but targets would then be held over weekly runs for them.
+
+### The R05 pilot
+
+The empirical pilot that research run R05 designs is a separate, one-off volume, before the corpus runs at scale: **about 531 runs on GitHub over 5 weeks.**
+
+| Stage | What | Runs | Linux | macOS | Windows |
+| --- | --- | ---: | ---: | ---: | ---: |
+| A | 60 entries, 5 runs each on the same day | 300 | 219 | 39 | 42 |
+| B | 40 entries, 4 more runs each over 30 days | 160 | 117 | 21 | 22 |
+| C | Egress-audit runs | 40 | 29 | 5 | 6 |
+| Spikes | Runs to check single assumptions, about 31 | 31 | 23 | 4 | 4 |
+| All | | 531 | 388 | 69 | 74 |
+
+R05 assumed 70% Linux, 15% macOS and 15% Windows (372, 80 and 79 runs). The split above uses the corpus's real mix instead, by job units: 528 Linux (73.1%), 94 macOS (13.0%) and 100 Windows (13.9%) of 722, rounded so each stage adds up. It is a proportional split, not a count of particular runs. If egress is recorded on Linux only at first ([Safety](#safety-requirements-for-reference-runs)), stage C's 40 runs would all be Linux.

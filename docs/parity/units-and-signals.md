@@ -2,7 +2,7 @@
 
 This document defines what is compared: the units of comparison, how units on the two sides are paired, and each signal, with how it is observed on GitHub and locally. How values are normalised before comparison is in [Normalisation](normalisation.md); how differences become a verdict is in [Results](results.md).
 
-GitHub's REST API facts below were checked against GitHub's documentation on 2026-12-13, API version `2026-03-10`: [workflow runs](https://docs.github.com/en/rest/actions/workflow-runs), [workflow jobs](https://docs.github.com/en/rest/actions/workflow-jobs), [workflows](https://docs.github.com/en/rest/actions/workflows), [artifacts](https://docs.github.com/en/rest/actions/artifacts), [check runs](https://docs.github.com/en/rest/checks/runs), [workflow commands](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands), [limits](https://docs.github.com/en/actions/reference/limits) and [retention](https://docs.github.com/en/organizations/managing-organization-settings/configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization).
+GitHub's REST API facts below were checked against GitHub's documentation on 2026-12-13, API version `2026-03-10`: [workflow runs](https://docs.github.com/en/rest/actions/workflow-runs), [workflow jobs](https://docs.github.com/en/rest/actions/workflow-jobs), [workflows](https://docs.github.com/en/rest/actions/workflows), [artifacts](https://docs.github.com/en/rest/actions/artifacts), [check runs](https://docs.github.com/en/rest/checks/runs), [workflow commands](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands), [limits](https://docs.github.com/en/actions/reference/limits) and [retention](https://docs.github.com/en/organizations/managing-organization-settings/configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization). Research run R05 confirmed `2026-03-10` as the latest version on 2026-12-13. The collector pins it in every request (`X-GitHub-Api-Version: 2026-03-10`), and every baseline records the API version it was taken with: some answers differ between versions, such as the dispatch endpoint's ([workflow_dispatch](runs.md#workflow_dispatch)).
 
 ## Units of comparison
 
@@ -39,7 +39,7 @@ GitHub's API doesn't expose a job's matrix values: the only field that reflects 
 
 Before that, one repair: if, in some run, a job has a fallback key that occurs in no reference run, and exactly one job of the [primary reference run](baselines.md#what-a-baseline-holds) has the same path and display name, the job takes that job's key. A local job that failed before its probe ran is then still paired with its reference counterpart.
 
-GitHub may list a matrix job that is skipped as one job, without expanding the matrix ([Open questions](open-questions.md)); its fallback key then covers it, on both sides.
+GitHub lists a matrix job that is skipped as one job, with an unexpanded name, according to secondary reports that R05 found ([Open questions](open-questions.md), item 17); its fallback key then covers it, on both sides.
 
 ### Step
 
@@ -108,7 +108,14 @@ For example, the probe can't run in the jobs of a remote reusable workflow, so t
 
 **GitHub.** The job object's `conclusion`: one of `success`, `failure`, `cancelled`, `skipped`, `timed_out`, `neutral`, `action_required`. A job whose `status` isn't `completed` when the run has completed makes the reference run [not valid](results.md#valid-reference-runs).
 
-**Locally.** The conclusion in Hotstage's job record, using the same values. Hotstage must report each value in the cases where GitHub does: for example `skipped` for a job whose `if:` is false, and whichever of `cancelled` and `timed_out` GitHub reports for a job that exceeds `timeout-minutes` (to be checked by P3-03; see [Open questions](open-questions.md)).
+**Locally.** The conclusion in Hotstage's job record, using the same values. Hotstage must report each value in the cases where GitHub does: for example `skipped` for a job whose `if:` is false.
+
+**Timeouts and cancellation** (R05):
+
+- A job that exceeds its `timeout-minutes` is **cancelled** (verified in GitHub's documentation).
+- A step that exceeds its own `timeout-minutes` **fails**: to be confirmed by spike (from the runner's source on its main branch).
+- `timed_out` stays a possible value, but isn't expected.
+- When a run is cancelled, steps and jobs whose `if:` still evaluates to true, such as with `always()`, keep running, and the server force-ends anything still running after 5 minutes (verified). Hotstage must do the same.
 
 **Normalisation.** None: values are compared as they are.
 
@@ -116,7 +123,7 @@ For example, the probe can't run in the jobs of a remote reusable workflow, so t
 
 **Definition.** The job's steps in order, as the list of their normalised names, including skipped steps, post steps and system steps, and without the probe's step. It records which steps the job had and in what order; which of them ran is in each step's conclusion (`skipped` means it didn't).
 
-**GitHub.** The job object's `steps` array, ordered by `number`, using each step's `name`.
+**GitHub.** The job object's `steps` array, ordered by `number`, using each step's `name`. Step numbers are sparse: post steps take numbers reserved for them, so gaps are normal and aren't compared.
 
 **Locally.** Hotstage's step records for the job, in order. The runner names the steps, so names come from the same code on both sides.
 
@@ -156,7 +163,7 @@ Only steps with an `id` appear in the `steps` context. That is not a gap in obse
 
 **Definition.** For a step that runs a process, the exit code the runner reports when the process fails: the `N` in the runner's log line `Process completed with exit code N.`. A step without that line has no exit code (value: none). Steps that succeed have no such line.
 
-**GitHub.** Not in the REST API. Taken from the job's log: `GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs`, which redirects to a plain-text file, split into steps at the runner's step markers.
+**GitHub.** Not in the REST API. Taken from the job's log: `GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs`, which redirects to a plain-text file, split into steps at the runner's step markers. A per-step log endpoint also exists, `GET /repos/{owner}/{repo}/actions/jobs/{job_id}/steps/{step_number}/logs`, but its parameter is described as zero-based while the job object's step numbers start at 1: whether it can replace the split is to be confirmed by spike.
 
 **Locally.** The same line in the job's log, which the same runner writes.
 
@@ -164,7 +171,7 @@ Only steps with an `id` appear in the `steps` context. That is not a gap in obse
 
 **Definition.** For a step with an `id`, the map of its outputs as later steps see them: `steps.<id>.outputs`, after values set with `GITHUB_OUTPUT`, by an action, or by the deprecated `set-output` command.
 
-**GitHub.** Not in the REST API. The probe records the `steps` context. Values that contain a registered secret are masked by the runner on both sides, and compared masked.
+**GitHub.** Not in the REST API. The probe records the `steps` context. Values that contain a registered secret are masked by the runner on both sides, and compared as one masked class (rule [N9](normalisation.md#n9-masked-outputs)).
 
 **Locally.** The probe.
 
@@ -175,6 +182,8 @@ Only steps with an `id` appear in the `steps` context. That is not a gap in obse
 **GitHub.** Not in the REST API. The probe job, which needs every covered job, records the `needs` context ([The probe](#the-probe)).
 
 **Locally.** The probe job.
+
+**Masking.** The runner drops a job output that contains a masked value, with the warning `Skip output '<name>' since it may contain secret` (verified in GitHub's documentation). That it drops the whole output, not just the masked part, comes from the runner's source on its main branch: to be confirmed by spike. A dropped output and an output with `***` in it are one masked class on both sides (rule [N9](normalisation.md#n9-masked-outputs)).
 
 **Unit.** For a job id with one job unit, the job outputs are a signal of that job. For a job id with several legs, they are an entry signal. Jobs inside called reusable workflows have no job outputs of their own here: the caller job's outputs, which the reusable workflow maps, are what the probe job sees.
 
@@ -190,7 +199,7 @@ Only steps with an `id` appear in the `steps` context. That is not a gap in obse
 
 **Definition.** The artifacts the run uploaded: for each artifact, its name, and the list of files inside it, each with its path, size in bytes and SHA-256 of its content.
 
-**GitHub.** `GET /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts` lists them (`name`, `size_in_bytes`, `digest`, `expired`, `expires_at`). Each is downloaded as a zip (`GET .../artifacts/{artifact_id}/zip`, a redirect valid for one minute) and unpacked to list its files. The archive's own size and digest are not compared ([Normalisation](normalisation.md#ignored-differences)). Artifacts and logs are kept for 90 days by default, and at most 90 days for a public repository, so the collector must read them within that time.
+**GitHub.** `GET /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts` lists them (`name`, `size_in_bytes`, `digest`, `expired`, `expires_at`). Each is downloaded as a zip (`GET .../artifacts/{artifact_id}/zip`, a redirect valid for one minute) and unpacked to list its files. Files are compared by the SHA-256 of each file after unzipping, never by the `digest` the API reports or the `artifact-digest` output of `actions/upload-artifact`, which cover the zip ([Normalisation](normalisation.md#ignored-differences)). Log download links also expire after 1 minute, and a public repository keeps runs, logs and artifacts for at most 90 days, so the collector archives everything a baseline holds as soon as each run finishes ([Baselines](baselines.md#what-a-baseline-holds)).
 
 **Locally.** Hotstage's artifact service, read through the same interface, and unpacked the same way.
 
@@ -200,7 +209,7 @@ Only steps with an `id` appear in the `steps` context. That is not a gap in obse
 
 **Definition.** The Markdown a step wrote to `GITHUB_STEP_SUMMARY`, as the job summary shows it.
 
-**GitHub.** **Not available through the REST API.** GitHub's documentation describes no endpoint for summaries; each step's summary is limited to 1 MiB. Another route is needed, and P3-03 must choose and verify one ([Open questions](open-questions.md)): for example, the probe reading the runner's summary files before the job ends, if the runner keeps them until then. Until a route is verified, step summaries are unobserved on the reference side and aren't compared.
+**GitHub.** **No route found.** Neither the REST API nor the GraphQL API reads step summaries (R05); each step's summary is limited to 1 MiB. The probe can't read them at the end of the job either: the runner deletes each step's summary file before the next step starts. A `-scrubbed` copy of the file may survive: to be confirmed by spike ([Open questions](open-questions.md), item 5). Until a spike finds a route, step summaries are unobserved on the reference side, aren't compared, and are left out of the [targets](targets.md).
 
 **Locally.** The summary the runner uploads to Hotstage after each step.
 
@@ -212,6 +221,7 @@ These are observed for every run, but they are not signals: they don't decide a 
 | --- | --- | --- |
 | Runner image: operating system and image version | The `Runner Image` group in the `Set up job` section of each job's log (`Image:` and `Version:` lines) | The same group, from the local image's own description |
 | Runner version | `Current runner version` in each job's log | The same line |
+| Runner name | The job object's `runner_name`. Standard hosted runners don't print `Runner name:` or `Machine name:` in the job log: to be confirmed by spike (from the runner's source on its main branch) | Hotstage's job record |
 | Resolved actions: each action reference and the commit SHA it resolved to | `Download action repository '<action>@<ref>' (SHA:<sha>)` lines in each job's log | The same lines |
 | Resolved reusable workflows | The run object's `referenced_workflows` (`path`, `sha`, `ref`) | Hotstage's run record, same fields |
 | Container images and their digests | The `Initialize containers` step's log, and Docker action steps' logs | The same logs |

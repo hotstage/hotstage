@@ -21,12 +21,12 @@ A field that isn't one of the [signals](units-and-signals.md#signals) is never c
 | Generated temporary names | The runner's script files (`_temp/<guid>.sh`), file command files, `mktemp` names, macOS per-user temporary folders | They are random on every run, on both sides | Replaced with placeholders (rule N6). The rest of each path is compared |
 | Timestamps and formatting in logs | The timestamp before each log line on GitHub; ANSI colour codes; `##[group]` and other markers; line endings; byte order marks | Logs are a source of signals, not a signal: only the values extracted from them are compared | Removed before signals are extracted (rules N1 to N4) |
 | The rest of the log text | Progress bars, download speeds, tool banners, debug lines | Too noisy to compare, and what matters reaches a user through conclusions, outputs, annotations, artifacts and summaries | Not compared. Logs are kept for diagnosis |
-| Artifact archive details | `size_in_bytes` and `digest` of the zip, the zip's entry timestamps, order and compression, `expires_at` | They depend on when and how the archive was packed, not on what the workflow uploaded | The files inside are compared instead |
+| Artifact archive details | `size_in_bytes` and `digest` of the zip, the `artifact-digest` output of `actions/upload-artifact` (also of the zip), the zip's entry timestamps, order and compression, `expires_at` | They depend on when and how the archive was packed, not on what the workflow uploaded | The files inside are compared instead |
 | Retention and expiry dates | Artifacts, logs, caches | Settings of the service, not behaviour of the workflow | Not read |
 | Platform notices | Annotations GitHub adds about its own platform, such as a deprecated Node.js version for actions or a runner label moving to a new image | They describe GitHub's service lifecycle, not the workflow. Hotstage reports its own notices in the fidelity report | Removed from annotations by the [platform notice list](results.md#maintained-lists) |
 | Cache internals | Cache ids, sizes, versions, the cache service's URLs | Every run starts with an empty cache ([Running the comparison](runs.md#caches-and-state)); what a workflow sees, such as `cache-hit`, is compared as a step output | Not read |
 | Traces of the probe | The probe step and job, their logs and the extra action download | The probe is the same on both sides ([The probe](units-and-signals.md#the-probe)) | Removed before comparison |
-| Values masked as secrets | `***` in outputs and messages | Both sides mask the same registered values | Compared as `***`; whether a value is masked still counts |
+| Values masked as secrets | `***` in outputs and messages; job outputs the runner dropped because they may contain a secret | Both sides mask the same registered values | In step and job outputs, one masked class (rule N9); elsewhere compared as `***`. Whether a value is masked still counts |
 
 ## Differences that are never ignored
 
@@ -44,7 +44,7 @@ These can look like noise, but a workflow can depend on them, so they are compar
 
 The rules apply to every text value of a signal: step names, job display names, output values, annotation titles, messages and paths, summary lines, and artifact names and file paths. Rules N1 to N4 also apply to logs before values are extracted from them. Integers (exit codes, line numbers) and enumerated values (conclusions, levels) are compared as they are.
 
-The rules run in order, N1 to N8, on each side separately. Each side uses its own run identity (rule N5). The only values one side takes from the other are GitHub's service URLs, which the local side replaces too (rule N8).
+The rules run in order, N1 to N9, on each side separately. Each side uses its own run identity (rule N5). The only values one side takes from the other are GitHub's service URLs, which the local side replaces too (rule N8).
 
 ### N1: decode
 
@@ -81,8 +81,8 @@ Each side builds a **run identity table** from its own records: every value that
 | Node ids of the above | `<node-id>` | `node_id` fields | Run record |
 | Merge commit SHA (pull requests only) | `<merge-sha>` | `github.sha`, as the probe job records it | The same |
 | Pull request number (pull requests only) | `<pr-number>` | The probe job's `github.event.number` | The same |
-| Runner names | `<runner-name>` | Job objects `runner_name`; `Runner name:` in each job log | Job records; job logs |
-| Machine names | `<machine-name>` | `Machine name:` in each job log | Job logs |
+| Runner names | `<runner-name>` | Job objects `runner_name` | Job records |
+| Machine names | `<machine-name>` | `Machine name:` in each job log, if the runner prints it: to be confirmed by spike, because standard hosted runners may not ([Open questions](open-questions.md), item 6). If it doesn't, machine names are left to stability masking | Job logs |
 | Actions service URLs | `<runtime-url>`, `<results-url>`, `<cache-url>`, `<id-token-url>` | `ACTIONS_RUNTIME_URL`, `ACTIONS_RESULTS_URL`, `ACTIONS_CACHE_URL`, `ACTIONS_ID_TOKEN_REQUEST_URL`, as the probe job records them | The same |
 
 Matching rules:
@@ -134,6 +134,17 @@ On the reference side the two sets are the same. Matching rules:
 *What it hides:* whether a value used the URL the run presented or a GitHub URL written into the workflow. That is the choice P2-18 makes, so it isn't held against Hotstage. Instead, **Hotstage's fidelity report must name the server, API and GraphQL URLs the run presented**, so that a user knows which URLs the workflow saw.
 
 *A limit for P2-18:* if a URL Hotstage presents also occurs in a value for another reason, such as a loopback address and port that a step's own test server uses, the rule would replace it on the local side only. P2-18 must choose URLs for which that can't happen.
+
+### N9: masked outputs
+
+This rule applies to step outputs and job outputs, as the probe records them, on each side separately:
+
+1. An output whose value contains `***` becomes `<masked>`, as a whole.
+2. An output that the runner dropped because it may contain a secret, with the warning `Skip output '<name>' since it may contain secret` in the job's log, counts as present, with the value `<masked>`.
+
+A masked value and a dropped output are therefore one equivalence class on both sides: if one side masks an output and the other drops it, they agree, and it isn't a mismatch. An output that is `<masked>` on one side and readable on the other still differs, because whether a value is masked is compared.
+
+*Why:* neither side can see a masked value's content, so only the fact that it is masked can be compared. Whether the runner drops a job output or masks it depends on details of the runner: GitHub's documentation describes the warning, and that the whole output is dropped comes from the runner's source on its main branch, to be confirmed by spike ([Job outputs](units-and-signals.md#job-outputs)).
 
 ## Worked examples
 
